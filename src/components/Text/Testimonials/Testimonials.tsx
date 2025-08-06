@@ -205,9 +205,12 @@ export default function TestimonialSlider(): JSX.Element {
   useEffect(() => {
     if (liveRegionRef.current) {
       const current = testimonials[currentIndex];
-      liveRegionRef.current.textContent = `Testimonial ${currentIndex + 1} of ${
-        testimonials.length
-      } from ${current.name}, ${current.role} at ${current.company}`;
+      const element = liveRegionRef.current;
+      if (element && 'textContent' in element) {
+        element.textContent = `Testimonial ${currentIndex + 1} of ${
+          testimonials.length
+        } from ${current.name}, ${current.role} at ${current.company}`;
+      }
     }
   }, [currentIndex]);
 
