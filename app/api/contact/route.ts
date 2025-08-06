@@ -23,6 +23,19 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Check environment variables
+    if (!process.env.EMAIL_USER || !process.env.EMAIL_APP_PASSWORD || !process.env.RECIPIENT_EMAIL) {
+      console.error('Missing environment variables:', {
+        EMAIL_USER: !!process.env.EMAIL_USER,
+        EMAIL_APP_PASSWORD: !!process.env.EMAIL_APP_PASSWORD,
+        RECIPIENT_EMAIL: !!process.env.RECIPIENT_EMAIL
+      });
+      return NextResponse.json(
+        { error: 'Server configuration error' },
+        { status: 500 }
+      );
+    }
+
     // Create transporter
     const transporter = nodemailer.createTransport({
       service: 'gmail',
@@ -58,6 +71,9 @@ export async function POST(request: NextRequest) {
       replyTo: email,
     };
 
+    // Verify transporter connection
+    await transporter.verify();
+    
     await transporter.sendMail(mailOptions);
     
     return NextResponse.json(
@@ -67,6 +83,25 @@ export async function POST(request: NextRequest) {
     
   } catch (error) {
     console.error('Contact form error:', error);
+    
+    // More specific error messages
+    if (error instanceof Error) {
+      if (error.message.includes('Invalid login')) {
+        console.error('Gmail authentication failed - check app password');
+        return NextResponse.json(
+          { error: 'Email service authentication failed' },
+          { status: 500 }
+        );
+      }
+      if (error.message.includes('Network')) {
+        console.error('Network error:', error.message);
+        return NextResponse.json(
+          { error: 'Network connection failed' },
+          { status: 500 }
+        );
+      }
+    }
+    
     return NextResponse.json(
       { error: 'Failed to send email' },
       { status: 500 }
