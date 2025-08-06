@@ -22,7 +22,7 @@ const TextBox = () => {
         <p className="paragraph">
           I&apos;m Mourad Saleh — a passionate visual designer with a degree in
           Visual Communication from the School of Fine Arts, Casablanca, and a
-          Bachelor&apos;s in Digital Media from Harvard Extension School.I also hold two graduate certificates from Harvard: Front-End Web Development and Learning, Design &amp; Technology
+          Bachelor&apos;s in Digital Media from Harvard Extension School. I also hold two graduate certificates from saem institution: Front-End Web Development and Learning, Design &amp; Technology
           <br />
           <br />
           My knowledge of the web development ecosystem helps me approach design
