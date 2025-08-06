@@ -63,7 +63,7 @@ export default function HostnameChecker({ children }: { children: React.ReactNod
         alignItems: 'center',
         justifyContent: 'center',
         minHeight: '100vh',
-        backgroundColor: '#1a1a1a',
+        backgroundColor: '#120f3fff',
         color: '#ffffff',
         textAlign: 'center',
         padding: '20px',

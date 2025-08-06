@@ -59,15 +59,15 @@ const testimonials = [
     role: "Marketing Strategist",
     company: "BrightPixel",
     quote:
-      "Mourad combines creativity with strategic thinking. His designs not only look stunning but also drive results. He’s a rare talent who understands both aesthetics and functionality.",
+        "From concept to final delivery, Mourad brought our vision to life with professionalism and care. His digital media work gave our startup a polished, confident look right from launch.",
   },
   {
     id: 3,
-    name: "Imane Bakkali",
-    role: "Founder",
-    company: "Bloom Education",
+    name: "Abdelghani Bhala",
+    role: "Principal Software Engineer",
+    company: "LastPass",
     quote:
-      "From concept to final delivery, Mourad brought our vision to life with professionalism and care. His digital media work gave our startup a polished, confident look right from launch.",
+        "Mourad combines creativity with strategic thinking. His designs not only look stunning but also drive results. He’s a rare talent who understands both aesthetics and functionality.",
   },
   {
     id: 4,
