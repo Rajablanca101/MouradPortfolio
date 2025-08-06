@@ -21,10 +21,8 @@ const TextBox = () => {
         <h1>Welcome to my world</h1>
         <p className="paragraph">
           I&apos;m Mourad Saleh — a passionate visual designer with a degree in
-          Visual Communication from the School of Fine Arts and a
-          Bachelor&apos;s in Digital Media from Harvard Extension School. I also
-          hold two graduate certificates from Harvard in Learning Design &amp;
-          Technology and Front-End Web Development.
+          Visual Communication from the School of Fine Arts, Casablanca, and a
+          Bachelor&apos;s in Digital Media from Harvard Extension School.I also hold two graduate certificates from Harvard: Front-End Web Development and Learning, Design &amp; Technology
           <br />
           <br />
           My knowledge of the web development ecosystem helps me approach design
