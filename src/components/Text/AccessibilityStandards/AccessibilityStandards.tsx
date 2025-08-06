@@ -24,7 +24,6 @@ export default function AccessibilityStandards() {
       }
     );
 
-    // Store the current ref value in a variable
     const currentContainer = containerRef.current;
 
     if (currentContainer) {
