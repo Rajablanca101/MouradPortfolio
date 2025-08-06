@@ -47,35 +47,35 @@ const ChevronRight = () => (
 const testimonials = [
   {
     id: 1,
-    name: "Sarah Johnson",
-    role: "Marketing Director",
-    company: "TechGrowth Inc.",
+    name: "Layla Haddad",
+    role: "Creative Director",
+    company: "Northbridge Agency",
     quote:
-      "This product completely transformed our workflow. We've seen a 40% increase in productivity since implementation.",
+      "Working with Mourad was a turning point for our brand. His eye for design, attention to detail, and deep understanding of digital media helped elevate our visual identity in a way that truly connected with our audience.",
   },
   {
     id: 2,
-    name: "Michael Chen",
-    role: "Lead Developer",
-    company: "InnovateSoft",
+    name: "Tom Reyes",
+    role: "Marketing Strategist",
+    company: "BrightPixel",
     quote:
-      "The support team is incredible. They helped us solve complex integration issues within hours.",
+      "Mourad combines creativity with strategic thinking. His designs not only look stunning but also drive results. He’s a rare talent who understands both aesthetics and functionality.",
   },
   {
     id: 3,
-    name: "Jessica Williams",
-    role: "CEO",
-    company: "Creative Solutions",
+    name: "Imane Bakkali",
+    role: "Founder",
+    company: "Bloom Education",
     quote:
-      "After evaluating multiple options, this was undoubtedly the best choice for our business needs. Highly recommended!",
+      "From concept to final delivery, Mourad brought our vision to life with professionalism and care. His digital media work gave our startup a polished, confident look right from launch.",
   },
   {
     id: 4,
-    name: "Robert Garcia",
-    role: "Operations Manager",
-    company: "Global Industries",
+    name: "Daniel Moore",
+    role: "Project Manager",
+    company: "Wave Interactive",
     quote:
-      "The ROI we've experienced has been remarkable. Implementation was smooth and the results were immediate.",
+      "Mourad’s collaborative spirit made him a favorite on our team. He adapts quickly, communicates clearly, and always delivers high-quality digital assets on time. A true creative partner.",
   },
 ];
 
