@@ -27,13 +27,29 @@ export default function HostnameChecker({ children }: { children: React.ReactNod
         padding: '20px',
         fontFamily: 'Arial, sans-serif'
       }}>
-        <h1 style={{ fontSize: '5rem', marginBottom: '2rem' }}>🚧</h1>
+        {/* Animated SVG Logo */}
+        <div style={{ marginBottom: '2rem', width: '200px', height: '120px' }}>
+          <object
+            type="image/svg+xml"
+            data="/images/logo/mourad-logo.svg"
+            style={{
+              width: '100%',
+              height: '100%',
+              pointerEvents: 'none'
+            }}
+            aria-label="Mourad Portfolio Animated Logo"
+          >
+            {/* Fallback if SVG doesn't load */}
+            <div style={{ fontSize: '4rem', color: '#ffd700' }}>M</div>
+          </object>
+        </div>
+        
         <h1 style={{ fontSize: '3rem', marginBottom: '1rem', color: '#ffd700' }}>
-          Under Construction
+          Coming Soon
         </h1>
         <p style={{ fontSize: '1.2rem', color: '#cccccc', marginBottom: '2rem', maxWidth: '600px' }}>
           We're working hard to bring you something amazing. 
-          Our website is currently under construction and will be launching soon!
+          Our website will be launching soon!
         </p>
         <div style={{
           width: '300px',
@@ -45,11 +61,18 @@ export default function HostnameChecker({ children }: { children: React.ReactNod
         }}>
           <div style={{
             height: '100%',
-            width: '65%',
-            backgroundColor: '#ffd700'
+            width: '75%',
+            backgroundColor: '#ffd700',
+            animation: 'pulse 2s ease-in-out infinite'
           }} />
         </div>
-        <p style={{ color: '#888' }}>Expected launch: Coming Soon</p>
+        <p style={{ color: '#888' }}>Stay tuned!</p>
+        <style dangerouslySetInnerHTML={{__html: `
+          @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+          }
+        `}} />
       </div>
     );
   }
