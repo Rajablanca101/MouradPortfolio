@@ -122,13 +122,9 @@ export default function HostnameChecker({ children }: { children: React.ReactNod
           </span>
         </div>
         
-        <h1 style={{ fontSize: '3rem', marginBottom: '1rem', color: '#ffd700' }}>
+        <h1 style={{ fontSize: '2rem', marginBottom: '2rem', color: '#ffd700' }}>
           Coming Soon
         </h1>
-        <p style={{ fontSize: '1.2rem', color: '#cccccc', marginBottom: '2rem', maxWidth: '600px' }}>
-          We're working hard to bring you something amazing. 
-          Our website will be launching soon!
-        </p>
         <div style={{
           width: '300px',
           height: '20px',
