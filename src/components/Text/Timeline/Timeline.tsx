@@ -136,7 +136,7 @@ export default function Timeline() {
   }, [animateProgressLine]);
 
   // WCAG FIXES: CRITICAL WCAG FIX - Keyboard navigation support
-  const handleKeyDown = (event: React.KeyboardEvent, stepId: string) => {
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLLIElement>, stepId: string) => {
     const currentIndex = timelineData.findIndex((item) => item.id === stepId);
     let targetIndex = currentIndex;
 

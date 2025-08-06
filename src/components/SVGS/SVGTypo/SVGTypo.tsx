@@ -69,12 +69,12 @@ const SVGTypo = () => {
     );
 
     if (containerElement) {
-      observer.observe(containerElement);
+      observer.observe(containerElement as Element);
     }
 
     return () => {
       if (containerElement) {
-        observer.unobserve(containerElement);
+        observer.unobserve(containerElement as Element);
       }
     };
   }, [isPaused]);

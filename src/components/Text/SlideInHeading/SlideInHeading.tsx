@@ -19,10 +19,10 @@ function SlideInHeading({ children, className }: SlideInHeadingProps): JSX.Eleme
     );
 
     const current = headingRef.current;
-    if (current) observer.observe(current);
+    if (current) observer.observe(current as Element);
 
     return () => {
-      if (current) observer.unobserve(current);
+      if (current) observer.unobserve(current as Element);
     };
   }, []);
 

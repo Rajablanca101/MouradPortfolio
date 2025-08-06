@@ -57,10 +57,12 @@ declare global {
     addEventListener(type: string, listener: EventListener, options?: boolean | AddEventListenerOptions): void;
     removeEventListener(type: string, listener: EventListener, options?: boolean | EventListenerOptions): void;
     remove(): void;
+    textContent: string | null;
   }
   
   interface HTMLDivElement {
     getBoundingClientRect(): DOMRect;
+    textContent: string | null;
   }
   
   interface Element {
@@ -69,6 +71,7 @@ declare global {
     querySelectorAll<K extends keyof SVGElementTagNameMap>(selectors: K): NodeListOf<SVGElementTagNameMap[K]>;
     querySelectorAll<E extends Element = Element>(selectors: string): NodeListOf<E>;
     classList: DOMTokenList;
+    textContent: string | null;
   }
   
   // Ensure NodeListOf has forEach

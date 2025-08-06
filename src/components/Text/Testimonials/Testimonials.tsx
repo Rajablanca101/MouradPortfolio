@@ -1,5 +1,8 @@
 import { useState, useEffect, useRef } from "react";
-import { useAnimation, useControlledTimeout } from "../../../contexts/AnimationContext";
+import {
+  useAnimation,
+  useControlledTimeout,
+} from "../../../contexts/AnimationContext";
 import { useDarkMode } from "../../Hooks/useDarkMode"; // Import the custom hook
 import styles from "./Testimonials.module.css";
 
@@ -87,7 +90,7 @@ export default function TestimonialSlider(): JSX.Element {
   const liveRegionRef = useRef<HTMLDivElement>(null);
   const skipToDataSourcesRef = useRef<HTMLAnchorElement>(null);
 
-  const { isPaused } = useAnimation();
+  useAnimation();
 
   // Auto-advance testimonials using controlled timeout
   useControlledTimeout(() => {
@@ -114,7 +117,9 @@ export default function TestimonialSlider(): JSX.Element {
           // Remove the glow class after an even longer delay
           setTimeout(() => {
             if (containerRef.current) {
-              (containerRef.current as any).classList.remove(styles.maintainGlow);
+              (containerRef.current as any).classList.remove(
+                styles.maintainGlow
+              );
             }
           }, 2000); // Keep glow for 2 more seconds after skip link is focused
         }, 1500); // Wait 1.5 seconds before moving focus to skip link
@@ -122,7 +127,9 @@ export default function TestimonialSlider(): JSX.Element {
     };
 
     // Listen for focus on the testimonials heading
-    const testimonialsHeading = (document as any).getElementById("testimonials-heading");
+    const testimonialsHeading = (document as any).getElementById(
+      "testimonials-heading"
+    );
     if (testimonialsHeading) {
       testimonialsHeading.addEventListener("focus", handleFocus);
 
@@ -205,7 +212,8 @@ export default function TestimonialSlider(): JSX.Element {
   useEffect(() => {
     if (liveRegionRef.current) {
       const current = testimonials[currentIndex];
-      liveRegionRef.current.textContent = `Testimonial ${currentIndex + 1} of ${
+      const element = liveRegionRef.current as HTMLElement;
+      element.textContent = `Testimonial ${currentIndex + 1} of ${
         testimonials.length
       } from ${current.name}, ${current.role} at ${current.company}`;
     }
@@ -218,14 +226,18 @@ export default function TestimonialSlider(): JSX.Element {
     // Hide the skip link by blurring it
     (e.target as any).blur();
 
-    const dataSourcesSection = (document as any).getElementById("data-sources-section");
+    const dataSourcesSection = (document as any).getElementById(
+      "data-sources-section"
+    );
     if (dataSourcesSection) {
       dataSourcesSection.scrollIntoView({ behavior: "smooth", block: "start" });
 
       // After scrolling, focus on the data sources toggle button to trigger glow
       setTimeout(() => {
         // Focus the toggle button first to show glow
-        const dataSourcesToggle = (document as any).getElementById("sources-heading");
+        const dataSourcesToggle = (document as any).getElementById(
+          "sources-heading"
+        );
         if (dataSourcesToggle) {
           (dataSourcesToggle as any).focus();
         }
