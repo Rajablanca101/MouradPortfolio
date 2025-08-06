@@ -122,7 +122,7 @@ export default function HostnameChecker({ children }: { children: React.ReactNod
           </span>
         </div>
         
-        <h1 style={{ fontSize: '2rem', marginBottom: '2rem', color: '#ffd700' }}>
+        <h1 style={{ fontSize: '2rem', marginBottom: '1rem', color: '#ffd700' }}>
           Coming Soon
         </h1>
         <div style={{
@@ -131,7 +131,7 @@ export default function HostnameChecker({ children }: { children: React.ReactNod
           backgroundColor: '#333',
           borderRadius: '10px',
           overflow: 'hidden',
-          margin: '2rem 0'
+          margin: '1rem 0'
         }}>
           <div style={{
             height: '100%',
