@@ -3,6 +3,7 @@ import Header from '../src/components/HeaderFooter/Header/Header'
 import Footer from '../src/components/HeaderFooter/Footer/Footer'
 import WideColorfulScrollbar from '../src/components/HeaderFooter/WideColorfulScrollbar/WideColorfulScrollbar'
 import AnimationToggle from '../src/components/AnimationToggle/AnimationToggle'
+import HostnameChecker from './components/HostnameChecker'
 import './globals.css'
 
 export const metadata = {
@@ -58,19 +59,21 @@ export default function RootLayout({
         `}} />
       </head>
       <body>
-        <AnimationProvider>
-          <div className="app">
-            <WideColorfulScrollbar />
-            <Header />
-            <div className="main">
-              <div className="content-container">
-                {children}
+        <HostnameChecker>
+          <AnimationProvider>
+            <div className="app">
+              <WideColorfulScrollbar />
+              <Header />
+              <div className="main">
+                <div className="content-container">
+                  {children}
+                </div>
               </div>
+              <AnimationToggle />
+              <Footer />
             </div>
-            <AnimationToggle />
-            <Footer />
-          </div>
-        </AnimationProvider>
+          </AnimationProvider>
+        </HostnameChecker>
       </body>
     </html>
   )
