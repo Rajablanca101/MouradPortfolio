@@ -1,0 +1,198 @@
+/* SVGUXCOMP.module.css */
+
+/* Container styles */
+.svgUX {
+  width: 80%;
+  max-width: 1200px;
+  margin: 2rem auto 6rem;
+  position: relative;
+  /* Debug border - remove in production */
+  /* border: 2px solid red; */
+}
+
+/* Mobile styles - full width on screens smaller than 768px */
+@media (max-width: 767px) {
+  .svgUX {
+    width: 100%;
+    padding: 0 1rem;
+  }
+}
+
+/* Desktop styles - 80% width on screens 768px and wider */
+@media (min-width: 768px) {
+  .svgUX {
+    width: 80%;
+  }
+}
+
+/* Base styles for all image elements */
+.svgObject,
+.svgImage,
+.svgComponent,
+.svgWrapper {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-width: 100%;
+}
+
+/* Ensure object tag behaves properly */
+.svgObject {
+  pointer-events: none; /* Prevent interaction issues */
+}
+
+/* SVG wrapper for component-based SVGs */
+.svgWrapper {
+  position: relative;
+  width: 100%;
+  height: auto;
+}
+
+/* SVG component styles */
+.svgComponent {
+  width: 100%;
+  height: auto;
+}
+
+/* Loading state styles */
+.svgUX[data-loading="true"] .svgImage,
+.svgUX[data-loading="true"] .svgObject {
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.svgUX[data-loading="false"] .svgImage,
+.svgUX[data-loading="false"] .svgObject {
+  opacity: 1;
+}
+
+/* Error state styles */
+.svgUX[data-error="true"] {
+  background-color: #f0f0f0;
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Dark mode styles - Default (no filter) */
+@media (prefers-color-scheme: dark) {
+  .svgObject,
+  .svgImage,
+  .svgComponent {
+    filter: none;
+  }
+}
+
+/* Light mode styles - Invert colors for dark SVGs */
+@media (prefers-color-scheme: light) {
+  .svgObject,
+  .svgImage,
+  .svgComponent {
+    /* Commented out by default - uncomment if your SVGs need inversion */
+    /* filter: invert(1); */
+  }
+}
+
+/* Class-based theme system overrides */
+/* Light theme */
+body.light-theme .svgUX .svgObject,
+body.light-theme .svgUX .svgImage,
+body.light-theme .svgUX .svgComponent,
+body.light .svgUX .svgObject,
+body.light .svgUX .svgImage,
+body.light .svgUX .svgComponent,
+[data-theme="light"] .svgUX .svgObject,
+[data-theme="light"] .svgUX .svgImage,
+[data-theme="light"] .svgUX .svgComponent {
+  /* Uncomment if needed */
+  /* filter: invert(1); */
+}
+
+/* Dark theme */
+body.dark-theme .svgUX .svgObject,
+body.dark-theme .svgUX .svgImage,
+body.dark-theme .svgUX .svgComponent,
+body.dark .svgUX .svgObject,
+body.dark .svgUX .svgImage,
+body.dark .svgUX .svgComponent,
+[data-theme="dark"] .svgUX .svgObject,
+[data-theme="dark"] .svgUX .svgImage,
+[data-theme="dark"] .svgUX .svgComponent {
+  filter: none;
+}
+
+/* Animation control styles */
+@media (prefers-reduced-motion: reduce) {
+  .svgObject,
+  .svgImage,
+  .svgComponent {
+    animation-play-state: paused !important;
+  }
+}
+
+/* Accessibility improvements */
+.svgUX:focus-within {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* Hide decorative content from screen readers */
+.svgUX[aria-hidden="true"] {
+  /* Ensures content is truly decorative */
+}
+
+/* Print styles */
+@media print {
+  .svgUX {
+    display: none; /* Hide decorative animations in print */
+  }
+}
+
+/* Debug styles - remove in production */
+.debug-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 0.5rem;
+  font-size: 0.75rem;
+  font-family: monospace;
+  z-index: 1000;
+}
+
+/* Fallback styles for broken images */
+.svgImage[alt]::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #f0f0f0;
+}
+
+.svgImage[alt]::after {
+  content: "Image failed to load";
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #666;
+  font-size: 0.875rem;
+}
+
+/* Performance optimization */
+.svgUX {
+  will-change: contents;
+}
+
+.svgObject,
+.svgImage,
+.svgComponent {
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}

@@ -1,0 +1,44 @@
+/* Container styles */
+.wrapper {
+  width: 70%;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.container {
+  width: 50%;
+  margin: 0 auto;
+}
+.GalleryHeading {
+  font-size: 1rem;
+}
+
+.heading {
+  color: #7efe89;
+  text-transform: uppercase;
+  font-weight: 300;
+  text-align: center;
+  margin-top: 7rem;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .container {
+    width: 90%;
+  }
+
+  .heading {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .wrapper {
+    width: 100%;
+    margin-top: 15rem;
+  }
+
+  .GalleryText .GalleryHeading {
+    font-size: 2rem;
+  }
+}

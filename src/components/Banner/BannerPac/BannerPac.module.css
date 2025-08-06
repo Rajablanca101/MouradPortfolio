@@ -1,0 +1,106 @@
+/* BannerPac.module.css */
+
+/* ===================
+   LAYOUT & STRUCTURE
+   =================== */
+
+.section {
+  background-color: rgba(141, 141, 141, 0.1);
+  min-height: 700px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 70%;
+  margin: 4rem auto;
+  overflow: hidden;
+}
+
+.content {
+  width: 40%;
+  padding: 20px;
+}
+
+.imageWrapper {
+  width: 40%;
+  opacity: 0;
+  transform: perspective(1000px) scaleY(0.1) rotateX(90deg);
+  transform-origin: bottom left;
+  transition: all 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ===================
+   ANIMATION STATES
+   =================== */
+
+.imageWrapper.visible {
+  opacity: 1;
+  transform: perspective(1000px) scaleY(1) rotateX(0deg);
+}
+
+/* ===================
+   THEME SUPPORT
+   =================== */
+
+.section[data-theme="dark"] {
+  background-color: transparent;
+}
+
+/* ===================
+   RESPONSIVE DESIGN
+   =================== */
+
+/* Tablets and below */
+@media (max-width: 768px) {
+  .section {
+    flex-direction: column;
+    min-height: auto;
+    padding: 1rem;
+    margin: 2rem auto 3rem;
+    width: 90%;
+  }
+
+  .content {
+    width: 100%;
+    padding: 1rem;
+    text-align: left;
+  }
+
+  .imageWrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    transform: perspective(800px) scaleY(0.1) rotateX(-75deg);
+    transform-origin: bottom center;
+    transition: all 2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .imageWrapper.visible {
+    transform: perspective(800px) scaleY(1) rotateX(0deg);
+  }
+
+  .image {
+    max-width: 300px;
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+  .section {
+    padding: 0.8rem;
+    margin: 1.5rem auto 2rem;
+  }
+
+  .content {
+    padding: 0.8rem;
+  }
+
+  .image {
+    max-width: 250px;
+  }
+}

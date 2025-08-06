@@ -1,0 +1,374 @@
+/* general.module.css - General styles and utilities */
+
+/* ===========================
+   ACCESSIBILITY UTILITIES
+   =========================== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link styles matching Header component */
+.skipContent {
+  position: fixed !important;
+  left: -9999px !important;
+  top: 20px !important;
+  z-index: 99999 !important;
+  padding: 12px 20px !important;
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  border-radius: 4px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, sans-serif !important;
+  white-space: nowrap !important;
+  transition: none !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important;
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+}
+
+/* Show skip link when focused (tab key pressed) */
+.skipContent:focus {
+  left: 5px !important;
+  outline-offset: 2px !important;
+}
+
+/* ===========================
+   OVERRIDE GLOBAL FOCUS STYLES FROM APP.CSS
+   =========================== */
+/* Block ALL focus indicators from App.css for the app container */
+.appContainer::after,
+.appContainer:focus::after,
+.appContainer:focus-visible::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* ===========================
+   APP CONTAINER FOCUS GLOW
+   =========================== */
+/* Default state - ensure no glow */
+.appContainer {
+  border: 2px solid transparent !important;
+  box-shadow: none !important;
+}
+
+/* CRITICAL: Only show glow for keyboard focus when tabIndex exists */
+.appContainer[tabindex]:focus-visible {
+  outline: none !important;
+  border: 2px solid #2563eb !important;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1), 0 0 20px rgba(37, 99, 235, 0.4),
+    0 0 40px rgba(37, 99, 235, 0.2), inset 0 0 15px rgba(37, 99, 235, 0.1) !important;
+  animation: glowPulse 2s ease-in-out infinite !important;
+  border-radius: 0.5rem !important;
+}
+
+.darkMode.appContainer[tabindex]:focus-visible {
+  outline: none !important;
+  border: 2px solid #03eeff !important;
+  box-shadow: 0 0 0 4px rgba(3, 238, 255, 0.1), 0 0 20px rgba(3, 238, 255, 0.4),
+    0 0 40px rgba(3, 238, 255, 0.2), inset 0 0 15px rgba(3, 238, 255, 0.1) !important;
+  animation: glowPulseDark 2s ease-in-out infinite !important;
+  border-radius: 0.5rem !important;
+}
+
+/* Block ALL focus styles when no tabindex */
+.appContainer:not([tabindex]):focus,
+.appContainer:not([tabindex]):focus-visible {
+  outline: none !important;
+  border: 2px solid transparent !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+
+/* Regular :focus (mouse click) gets no styles */
+.appContainer:focus:not(:focus-visible) {
+  outline: none !important;
+  border: 2px solid transparent !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+
+/* Class to maintain glow effect programmatically (for skip links) */
+.appContainer.maintainGlow,
+.appContainer.forceShowGlow {
+  outline: none !important;
+  border: 2px solid #2563eb !important;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1), 0 0 20px rgba(37, 99, 235, 0.4),
+    0 0 40px rgba(37, 99, 235, 0.2), inset 0 0 15px rgba(37, 99, 235, 0.1) !important;
+  animation: glowPulse 2s ease-in-out infinite !important;
+  border-radius: 0.5rem !important;
+}
+
+.darkMode.appContainer.maintainGlow,
+.darkMode.appContainer.forceShowGlow {
+  outline: none !important;
+  border: 2px solid #03eeff !important;
+  box-shadow: 0 0 0 4px rgba(3, 238, 255, 0.1), 0 0 20px rgba(3, 238, 255, 0.4),
+    0 0 40px rgba(3, 238, 255, 0.2), inset 0 0 15px rgba(3, 238, 255, 0.1) !important;
+  animation: glowPulseDark 2s ease-in-out infinite !important;
+  border-radius: 0.5rem !important;
+}
+
+/* Ensure no focus on general focus */
+.appContainer:focus {
+  outline: none !important;
+  border: 2px solid transparent !important;
+}
+
+/* ===========================
+   MAIN LAYOUT
+   =========================== */
+.appContainer {
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, sans-serif;
+  width: 85%;
+  margin: 0 auto;
+  max-width: 100vw;
+  padding: 40px 20px;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  margin-bottom: 15rem;
+  position: relative;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 0.5rem;
+  /* Add a transparent border by default to prevent layout shift */
+  border: 2px solid transparent;
+  /* Make sure the container can receive focus */
+  outline: none;
+  /* Ensure no box-shadow by default */
+  box-shadow: none;
+}
+
+/* Focus glow container wrapper */
+.focusGlowContainer {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ===========================
+   MODAL
+   =========================== */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.95);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  padding: 40px;
+}
+
+.modalOverlay:focus {
+  outline: none;
+}
+
+.modalImageWrapper {
+  position: relative;
+  display: inline-block;
+  max-width: 90vw;
+  max-height: 90vh;
+}
+
+.modalImage {
+  width: 100%;
+  height: 100%;
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 0;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  display: block;
+}
+
+.modalCloseButton {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 1001;
+}
+
+.modalCloseButton:hover {
+  transform: scale(1.1);
+}
+
+/* ===========================
+   ANIMATIONS
+   =========================== */
+@keyframes glowPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1),
+      0 0 20px rgba(37, 99, 235, 0.4), 0 0 40px rgba(37, 99, 235, 0.2),
+      inset 0 0 15px rgba(37, 99, 235, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2),
+      0 0 30px rgba(37, 99, 235, 0.6), 0 0 50px rgba(37, 99, 235, 0.3),
+      inset 0 0 20px rgba(37, 99, 235, 0.15);
+  }
+}
+
+@keyframes glowPulseDark {
+  0%,
+  100% {
+    box-shadow: 0 0 0 4px rgba(3, 238, 255, 0.1),
+      0 0 20px rgba(3, 238, 255, 0.4), 0 0 40px rgba(3, 238, 255, 0.2),
+      inset 0 0 15px rgba(3, 238, 255, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(3, 238, 255, 0.2),
+      0 0 30px rgba(3, 238, 255, 0.6), 0 0 50px rgba(3, 238, 255, 0.3),
+      inset 0 0 20px rgba(3, 238, 255, 0.15);
+  }
+}
+
+@keyframes focusSlideIn {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+  to {
+    width: 100%;
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInOut {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes swipeGesture {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-20px);
+  }
+  75% {
+    transform: translateX(20px);
+  }
+}
+
+/* ===========================
+   RESPONSIVE DESIGN - GENERAL
+   =========================== */
+
+/* Large tablets and small desktops */
+@media (max-width: 1024px) {
+  .appContainer {
+    padding: 32px 16px;
+  }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+  .appContainer {
+    padding: 24px 16px;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+
+  .modalCloseButton {
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 480px) {
+  .appContainer {
+    text-align: center;
+  }
+
+  .modalOverlay {
+    padding: 20px;
+  }
+
+  .modalImage {
+    max-width: 95vw;
+    max-height: 85vh;
+  }
+
+  .modalCloseButton {
+    top: 5px;
+    right: 5px;
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* Extra small mobile devices */
+@media (max-width: 430px) {
+  .appContainer {
+    margin-top: 7rem;
+  }
+}
+
+/* Landscape orientation on mobile */
+@media (max-height: 600px) and (orientation: landscape) {
+  .modalImage {
+    max-height: 80vh;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  /* Disable animations for reduced motion users */
+  .appContainer:focus,
+  .appContainer:focus-visible,
+  .appContainer.maintainGlow,
+  .appContainer.forceShowGlow {
+    animation: none;
+  }
+
+  .darkMode.appContainer:focus,
+  .darkMode.appContainer:focus-visible,
+  .darkMode.appContainer.maintainGlow,
+  .darkMode.appContainer.forceShowGlow {
+    animation: none;
+  }
+}

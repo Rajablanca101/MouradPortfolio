@@ -1,0 +1,24 @@
+.svgBranding {
+  width: 70%;
+  max-width: 100%;
+  margin: 0 auto 10rem auto;
+}
+
+.svgWrapper {
+  width: 100%;
+}
+
+.svgObject,
+.svgImage {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Mobile styles */
+@media (max-width: 768px) {
+  .svgBranding {
+    width: 100%;
+    margin: 5rem auto 3rem auto;
+  }
+}

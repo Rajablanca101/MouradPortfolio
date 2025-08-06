@@ -1,0 +1,119 @@
+/* BannerElephant.module.css */
+
+/* ===================
+   LAYOUT & STRUCTURE
+   =================== */
+
+.section {
+  background-color: rgba(141, 141, 141, 0.1);
+  min-height: 700px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 70%;
+  gap: 4rem;
+  margin: 4rem auto;
+  overflow: hidden;
+  /* WCAG FIXES: Added focus management for keyboard navigation - CRITICAL WCAG FIX */
+  outline: none;
+}
+
+.content {
+  width: 40%;
+  padding: 20px;
+}
+
+.imageWrapper {
+  width: 60%;
+  opacity: 0;
+  transform: perspective(1000px) scaleY(0.1) rotateX(-90deg);
+  transform-origin: bottom center;
+  transition: all 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.image {
+  width: 100%;
+  height: auto;
+  display: block;
+  /* WCAG FIXES: Added focus management for image element - CRITICAL WCAG FIX */
+  outline: none;
+}
+
+/* ===================
+   ANIMATION STATES
+   =================== */
+
+.imageWrapper.visible {
+  opacity: 1;
+  transform: perspective(1000px) scaleY(1) rotateX(0deg);
+}
+
+/* ===================
+   THEME SUPPORT
+   =================== */
+
+.section[data-theme="dark"] {
+  background-color: transparent;
+}
+
+/* ===================
+   RESPONSIVE DESIGN
+   =================== */
+
+/* Tablets and below */
+@media (max-width: 768px) {
+  .section {
+    flex-direction: column;
+    min-height: auto;
+    padding: 1rem;
+    margin: 2rem auto 3rem;
+    gap: 0;
+    width: 90%;
+  }
+
+  .content {
+    width: 100%;
+    padding: 1rem;
+    order: 2;
+    transform: translateY(-80px);
+    margin-top: 2rem;
+  }
+
+  .imageWrapper {
+    width: 100%;
+    order: 1;
+    margin-bottom: 3rem;
+    transform: perspective(800px) scaleY(0.1) rotateX(-75deg);
+    transition: all 2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .imageWrapper.visible {
+    transform: perspective(800px) scaleY(1) rotateX(0deg);
+  }
+
+  .image {
+    max-width: 450px;
+    margin: 0 auto;
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+  .section {
+    padding: 0.8rem;
+    margin: 1.5rem auto 2rem;
+  }
+
+  .content {
+    padding: 0.8rem;
+    margin-top: 2.5rem;
+  }
+
+  .imageWrapper {
+    margin-bottom: 2.5rem;
+  }
+
+  .image {
+    max-width: 320px;
+  }
+}

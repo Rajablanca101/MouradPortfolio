@@ -1,0 +1,129 @@
+/* Container */
+.container {
+  width: 80%;
+  max-width: 80%;
+  /* background-color: red; */
+  margin: 0 auto;
+  padding: 1rem;
+  display: grid;
+  grid-template-columns: 20% 60% 20%;
+  gap: 2rem;
+  opacity: 1;
+  justify-content: center;
+}
+
+/* Box components */
+.box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  position: relative;
+  width: 100%;
+}
+
+/* WCAG FIXES: CRITICAL WCAG FIX - Added focus indicator for keyboard navigation */
+.box:focus-within {
+  outline: 2px solid #0066cc;
+  outline-offset: 2px;
+}
+
+.box.animate {
+  opacity: 1;
+}
+
+/* Images */
+.image {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+/* WCAG FIXES: CRITICAL WCAG FIX - Added focus indicator for images */
+.image:focus {
+  outline: 2px solid #0066cc;
+  outline-offset: 2px;
+}
+
+/* Text content */
+.title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  text-transform: uppercase;
+}
+
+.paragraph {
+  /* WCAG FIXES: CRITICAL WCAG FIX - Fixed invalid CSS color value */
+  color: inherit;
+  line-height: 1.625;
+  text-align: left;
+}
+
+/* Tablet responsive - 768px and below */
+@media (max-width: 768px) {
+  .container {
+    width: 95%;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 1rem 0.5rem;
+  }
+
+  .image {
+    max-width: 200px;
+    margin: 0 auto;
+  }
+
+  .title {
+    font-size: 1.3rem;
+  }
+
+  .paragraph {
+    font-size: 0.95rem;
+  }
+}
+
+/* Mobile responsive - 480px and below */
+@media (max-width: 480px) {
+  .container {
+    width: 100%;
+    gap: 1rem;
+    padding: 0.5rem;
+  }
+
+  .image {
+    max-width: 150px;
+  }
+
+  .title {
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .paragraph {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+}
+
+/* Large screens - 1400px and above */
+@media (min-width: 1400px) {
+  .container {
+    width: 80%;
+    max-width: 1400px;
+  }
+
+  .title {
+    font-size: 3rem;
+    font-weight: 400;
+  }
+
+  .paragraph {
+    font-size: 1.1rem;
+  }
+}

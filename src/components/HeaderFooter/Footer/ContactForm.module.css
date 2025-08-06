@@ -1,0 +1,275 @@
+/* ContactForm.module.css - Simplified Contact Form Styling */
+
+.footerContactForm {
+  width: 100%;
+  position: relative; /* Added to contain the skip link */
+  outline: none; /* Remove default outline */
+  padding: 10px;
+  border-radius: 0.5rem;
+}
+
+/* Class to maintain glow effect programmatically */
+.footerContactForm.maintainGlow {
+  outline: none !important;
+  border: 2px solid #2563eb !important;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1), 0 0 20px rgba(37, 99, 235, 0.4),
+    0 0 40px rgba(37, 99, 235, 0.2), inset 0 0 15px rgba(37, 99, 235, 0.1) !important;
+  animation: glowPulse 2s ease-in-out infinite !important;
+}
+
+body.dark-mode .footerContactForm.maintainGlow,
+.darkMode .footerContactForm.maintainGlow {
+  border: 2px solid #03eeff !important;
+  box-shadow: 0 0 0 4px rgba(3, 238, 255, 0.1), 0 0 20px rgba(3, 238, 255, 0.4),
+    0 0 40px rgba(3, 238, 255, 0.2), inset 0 0 15px rgba(3, 238, 255, 0.1) !important;
+  animation: glowPulseDark 2s ease-in-out infinite !important;
+}
+
+/* Glow animations - matching Footer */
+@keyframes glowPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1),
+      0 0 20px rgba(37, 99, 235, 0.4), 0 0 40px rgba(37, 99, 235, 0.2),
+      inset 0 0 15px rgba(37, 99, 235, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2),
+      0 0 30px rgba(37, 99, 235, 0.6), 0 0 50px rgba(37, 99, 235, 0.3),
+      inset 0 0 20px rgba(37, 99, 235, 0.15);
+  }
+}
+
+@keyframes glowPulseDark {
+  0%,
+  100% {
+    box-shadow: 0 0 0 4px rgba(3, 238, 255, 0.1),
+      0 0 20px rgba(3, 238, 255, 0.4), 0 0 40px rgba(3, 238, 255, 0.2),
+      inset 0 0 15px rgba(3, 238, 255, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(3, 238, 255, 0.2),
+      0 0 30px rgba(3, 238, 255, 0.6), 0 0 50px rgba(3, 238, 255, 0.3),
+      inset 0 0 20px rgba(3, 238, 255, 0.15);
+  }
+}
+
+/* Skip to top link styling - Matching Header style */
+.skipContent {
+  position: fixed !important; /* Changed to fixed like Header */
+  left: -9999px !important; /* This hides it off-screen */
+  top: 20px !important; /* Position from top of viewport */
+  z-index: 99999 !important; /* Maximum z-index to ensure it's always on top */
+  padding: 12px 20px !important; /* Increased padding like Header */
+  background-color: #000000 !important; /* Black background for contrast */
+  color: #ffffff !important; /* White text color */
+  text-decoration: none !important;
+  border-radius: 4px !important;
+  font-size: 12px !important; /* Larger for better visibility */
+  font-weight: 600 !important; /* Bolder weight */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, sans-serif !important; /* System font stack */
+  white-space: nowrap !important; /* Prevents text wrapping */
+  transition: none !important; /* Prevents animation when appearing */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important; /* Added shadow */
+  display: block !important; /* Ensure it's displayed as block */
+  width: auto !important; /* Auto width based on content */
+  height: auto !important; /* Auto height based on content */
+  margin: 0 !important; /* Reset any margins */
+}
+
+/* Show skip link when focused (tab key pressed) */
+.skipContent:focus {
+  left: 5px !important; /* Position close to left edge with small margin */
+  outline-offset: 2px !important;
+}
+
+/* Skip link now inherits the standard bottom border on focus */
+
+/* ===========================
+   FOCUS STATES - Matching Header Style
+   =========================== */
+/* .footerContactForm *:focus-visible::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #1d45c7;
+  animation: focusSlideIn 0.3s ease-out;
+  pointer-events: none;
+  z-index: 9999;
+} */
+
+/* Dark mode focus states */
+/* body.dark-mode .footerContactForm *:focus-visible::after,
+.darkMode .footerContactForm *:focus-visible::after,
+[class*="darkMode"] .footerContactForm *:focus-visible::after {
+  background: #ff00bb;
+} */
+
+/* Buttons and interactive elements - bottom border removed */
+/* .footerContactForm button:focus-visible::after,
+.footerContactForm a:focus-visible::after,
+.footerContactForm [role="button"]:focus-visible::after,
+.footerContactForm [role="switch"]:focus-visible::after,
+.footerContactForm label:focus-visible::after,
+.footerContactForm [tabindex]:focus-visible::after {
+  bottom: -4px;
+} */
+
+.formTitle {
+  color: #ffffff !important;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 15px 0;
+  font-family: roboto, Arial, sans-serif;
+  text-transform: uppercase;
+}
+
+.contactForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.formGroup input,
+.formGroup textarea {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4); /* Increased opacity for better contrast */
+  padding: 10px 0;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-family: roboto, Arial, sans-serif;
+  transition: all 0.3s ease;
+}
+
+.formGroup input::placeholder,
+.formGroup textarea::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+  transition: all 0.3s ease;
+}
+
+/* Focus styles - applying the same gradient style from App.css with higher specificity */
+.formGroup input:focus-visible,
+.formGroup textarea:focus-visible {
+  outline: none;
+  border-bottom: 2px solid transparent !important;
+  background-image: linear-gradient(90deg, #9796fb 0%, #3c64e7 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 2px;
+  background-position: 0 100%;
+}
+
+.formGroup textarea {
+  resize: vertical;
+  min-height: 60px;
+  font-family: inherit;
+}
+
+.submitBtn {
+  background: transparent;
+  border: 1px solid #aaaaaa;
+  padding: 12px 24px;
+  color: #aaaaaa;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: roboto, Arial, sans-serif;
+  margin-top: 15px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+/* Gradient border effect on hover */
+.submitBtn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #ffffff;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.1);
+}
+
+.submitBtn:active {
+  transform: translateY(0);
+}
+
+/* WCAG FIXES: Disabled button styling - CRITICAL WCAG FIX */
+.submitBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.submitBtn:disabled:hover {
+  background: transparent;
+  border-color: #aaaaaa;
+  color: #aaaaaa;
+  transform: none;
+  box-shadow: none;
+}
+
+/* WCAG FIXES: Accessible error message styling - CRITICAL WCAG FIX */
+.errorMessage {
+  color: #ff6b6b;
+  font-size: 0.75rem;
+  margin-top: 14px;
+}
+
+.successMessage{
+
+  color: #2dff25;
+   font-size: 1rem;
+     margin-top: 14px;
+
+}
+
+/* WCAG FIXES: Screen reader only content - CRITICAL WCAG FIX */
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ===========================
+   ANIMATIONS
+   =========================== */
+@keyframes focusSlideIn {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+  to {
+    width: 100%;
+    opacity: 1;
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+  .formTitle {
+    font-size: 1rem;
+  }
+
+  /* WCAG FIXES: Ensure error messages are readable on mobile - CRITICAL WCAG FIX */
+  .errorMessage {
+    font-size: 0.8rem;
+  }
+
+  .submitBtn {
+    margin-top: 6rem;
+  }
+}

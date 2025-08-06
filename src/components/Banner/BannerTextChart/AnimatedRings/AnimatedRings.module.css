@@ -1,0 +1,205 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3rem 1rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.title {
+  font-size: 1rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  /* CRITICAL WCAG FIX: Changed color to meet 4.5:1 contrast ratio for light mode */
+  color: #2d2d2d;
+}
+
+/* CRITICAL WCAG FIX: Improved dark mode contrast to meet 4.5:1 ratio */
+.titleDark {
+  color: #aba3ff;
+}
+
+.ringsWrapper {
+  margin-bottom: 2rem;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 300px;
+}
+
+.progressRing {
+  transition: stroke-dashoffset 1.2s ease-out;
+}
+
+/* Individual ring delays */
+.ring0 {
+  transition-delay: 0s;
+}
+
+.ring1 {
+  transition-delay: 0.2s;
+}
+
+.ring2 {
+  transition-delay: 0.4s;
+}
+
+.ring3 {
+  transition-delay: 0.6s;
+}
+
+.ring4 {
+  transition-delay: 0.8s;
+}
+
+.ring5 {
+  transition-delay: 1s;
+}
+
+.legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  width: 100%;
+  max-width: 500px;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.5s ease-out;
+  /* CRITICAL WCAG FIX: Added border-radius for better focus visibility */
+  border-radius: 4px;
+}
+
+/* Individual legend item delays */
+.item0 {
+  transition-delay: 0.5s;
+}
+
+.item1 {
+  transition-delay: 0.6s;
+}
+
+.item2 {
+  transition-delay: 0.7s;
+}
+
+.item3 {
+  transition-delay: 0.8s;
+}
+
+.item4 {
+  transition-delay: 0.9s;
+}
+
+.item5 {
+  transition-delay: 1s;
+}
+
+.legendItem.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.colorBox {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.skillName {
+  flex: 1;
+  font-weight: 600;
+  font-size: 0.8rem;
+  /* CRITICAL WCAG FIX: Improved color contrast for light mode */
+  color: #2d2d2d;
+}
+
+/* CRITICAL WCAG FIX: Improved dark mode contrast */
+.skillNameDark {
+  color: #e0e0e0;
+}
+
+.percentage {
+  font-weight: 500;
+  font-size: 0.9rem;
+  /* CRITICAL WCAG FIX: Improved color contrast for light mode */
+  color: #4d4d4d;
+}
+
+/* CRITICAL WCAG FIX: Improved dark mode contrast */
+.percentageDark {
+  color: #cccccc;
+}
+
+/* Responsive design */
+@media (max-width: 640px) {
+  .title {
+    font-size: 1.5rem;
+  }
+
+  .legend {
+    grid-template-columns: 1fr;
+    max-width: 300px;
+  }
+}
+
+/* Hover effects */
+.legendItem:hover {
+  transform: translateY(-2px);
+}
+
+/* CRITICAL WCAG FIX: Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .progressRing {
+    transition: none;
+  }
+
+  .legendItem {
+    transition: none;
+  }
+
+  .legendItem:hover {
+    transform: none;
+  }
+}
+
+/* Responsive design */
+@media (max-width: 640px) {
+  .title {
+    font-size: 1.5rem;
+  }
+
+  .legend {
+    grid-template-columns: 1fr;
+    /* max-width: 300px; */
+    gap: 0.7rem; /* Reduced from 1rem (30% smaller) */
+  }
+
+  .legendItem {
+    padding: 0.35rem; /* Reduced from 0.5rem (30% smaller) */
+    gap: 0.35rem; /* Reduced from 0.5rem (30% smaller) */
+  }
+
+  .colorBox {
+    width: 14px; /* Reduced from 20px (30% smaller) */
+    height: 14px; /* Reduced from 20px (30% smaller) */
+  }
+
+  .skillName {
+    font-size: 0.7rem; /* Reduced from 0.8rem (30% smaller) */
+  }
+
+  .percentage {
+    font-size: 0.8rem; /* Reduced from 0.9rem (30% smaller) */
+  }
+}

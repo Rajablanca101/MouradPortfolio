@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "imageDark": "/images/UX/Framework/Dark/ux-framework1.webp",
+    "imageLight": "/images/UX/Framework/Light/ux-framework1.webp",
+    "description": "phase 1 : user research,  methods, user Research, user study"
+  },
+  {
+    "id": 2,
+    "imageDark": "/images/UX/Framework/Dark/ux-framework2.webp",
+    "imageLight": "/images/UX/Framework/Light/ux-framework2.webp",
+    "description": "phase 2: analysis and planing (empathy map)"
+  },
+  {
+    "id": 3,
+    "imageDark": "/images/UX/Framework/Dark/ux-framework3.webp",
+    "imageLight": "/images/UX/Framework/Light/ux-framework3.webp",
+    "description": "phase 2: Persona"
+  },
+  {
+    "id": 4,
+    "imageDark": "/images/UX/Framework/Dark/ux-framework4.webp",
+    "imageLight": "/images/UX/Framework/Light/ux-framework4.webp",
+    "description": "Phase 2: user journey map"
+  },
+  {
+    "id": 5,
+    "imageDark": "/images/UX/Framework/Dark/ux-framework5.webp",
+    "imageLight": "/images/UX/Framework/Light/ux-framework5.webp",
+    "description": "phase 3: brainstorming and ideation"
+  },
+  {
+    "id": 6,
+    "imageDark": "/images/UX/Framework/Dark/ux-framework6.webp",
+    "imageLight": "/images/UX/Framework/Light/ux-framework6.webp",
+    "description": "phase 3: user task"
+  },
+  {
+    "id": 7,
+    "imageDark": "/images/UX/Framework/Dark/ux-framework7.webp",
+    "imageLight": "/images/UX/Framework/Light/ux-framework7.webp",
+    "description": "phase 3: user flow"
+  },
+  {
+    "id": 8,
+    "imageDark": "/images/UX/Framework/Dark/ux-framework8.webp",
+    "imageLight": "/images/UX/Framework/Light/ux-framework8.webp",
+    "description": "phase 4: design"
+  },
+  {
+    "id": 9,
+    "imageDark": "/images/UX/Framework/Dark/ux-framework9.webp",
+    "imageLight": "/images/UX/Framework/Light/ux-framework9.webp",
+    "description": "phase5: post launch"
+  }
+]

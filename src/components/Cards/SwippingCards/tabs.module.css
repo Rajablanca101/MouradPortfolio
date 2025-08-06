@@ -1,0 +1,141 @@
+/* tabs.module.css - Tab navigation styles */
+
+/* ===========================
+   TAB NAVIGATION
+   =========================== */
+.tabsContainer {
+  display: flex;
+  gap: 0;
+  background-color: transparent;
+  padding: 0;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.tabsContainer::-webkit-scrollbar {
+  display: none;
+}
+
+.tabButton {
+  padding: 16px 32px;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  color: #353535;
+  font-size: 16px;
+  font-weight: 300;
+  cursor: pointer;
+  position: relative;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin: 0;
+  transition: all 0.3s ease;
+  border-bottom: 2px solid transparent;
+  background-image: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  background-repeat: no-repeat;
+  background-size: 0% 2px;
+  background-position: 50% 100%;
+}
+
+.tabButton:focus-visible {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.tabButton:hover {
+  color: #314ce2;
+}
+
+.tabButton.active {
+  color: #314ce2;
+  font-weight: 400;
+  border-bottom: 2px solid transparent;
+  background-size: 70% 2px;
+  transition: all 0.3s ease;
+}
+
+/* ===========================
+   DARK MODE - TABS
+   =========================== */
+.darkMode .tabsContainer {
+  border-bottom-color: #444;
+}
+
+.darkMode .tabButton {
+  color: #a5a5a5;
+  background-image: linear-gradient(90deg, #9f7aea 0%, #6b46c1 100%);
+}
+
+.darkMode .tabButton:hover {
+  color: #7efe89;
+}
+
+.darkMode .tabButton.active {
+  color: #ffffff;
+}
+
+/* ===========================
+   RESPONSIVE DESIGN - TABS
+   =========================== */
+
+/* Tablets */
+@media (max-width: 768px) {
+  .tabsContainer {
+    width: 100%;
+    justify-content: center;
+    margin: 0 auto;
+  }
+
+  .tabButton {
+    padding: 14px 24px;
+    font-size: 15px;
+    min-width: 120px;
+    text-align: center;
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 480px) {
+  .tabsContainer {
+    border-bottom: 1px solid #e8e8e8;
+  }
+
+  .darkMode .tabsContainer {
+    border-bottom-color: #444;
+  }
+
+  .tabButton {
+    padding: 12px 20px;
+    font-size: 14px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tabButton.active {
+    background-size: 80% 2px;
+  }
+}
+
+/* Extra small mobile devices */
+@media (max-width: 430px) {
+  .tabButton {
+    padding: 10px 16px;
+    min-width: 90px;
+    font-size: 13px;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .tabButton {
+    transition: none;
+  }
+}

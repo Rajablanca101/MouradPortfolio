@@ -1,0 +1,68 @@
+/* Main container */
+.container {
+  display: flex;
+  width: 75%;
+  margin: 0 auto;
+  align-items: flex-start;
+  margin-top: 4rem;
+  margin-bottom: 8rem;
+  /* background-color: yellow; */
+}
+
+
+
+/* Left section - 50% width */
+.leftSection {
+  width: 50%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem;
+}
+
+/* Right section - 50% width */
+.rightSection {
+  width: 50%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem;
+}
+
+/* Responsive Design */
+/* Tablets and below (768px) */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    width: 90%;
+  }
+
+  .leftSection {
+    padding: 0;
+  }
+
+  .rightSection {
+    padding: 0;
+  }
+
+  .leftSection,
+  .rightSection {
+    width: 100%;
+  }
+}
+
+/* Mobile (480px and below) */
+@media (max-width: 480px) {
+  .container {
+    width: 100%;
+  }
+
+  .leftSection {
+    box-sizing: border-box;
+    padding: 0.5rem 1.5rem;
+  }
+
+  .rightSection {
+    padding: 0;
+  }
+}

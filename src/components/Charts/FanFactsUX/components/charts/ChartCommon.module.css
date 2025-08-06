@@ -1,0 +1,241 @@
+/* ChartCommon.module.css - Common styles for all charts */
+
+/* Dark mode background */
+.darkModeBody {
+  background: transparent;
+}
+
+/* Light mode background */
+.lightModeBody {
+  background: #f9f9f9;
+}
+
+/* Base card styles for dark mode */
+.chartCard {
+  background: linear-gradient(#132138, #0f1b2e) padding-box,
+    linear-gradient(
+        135deg,
+        rgba(70, 130, 180, 0.4) 0%,
+        rgba(70, 130, 180, 0.15) 25%,
+        rgba(0, 0, 0, 0.3) 50%,
+        rgba(0, 0, 0, 0.5) 75%,
+        rgba(70, 130, 180, 0.2) 100%
+      )
+      border-box;
+  box-shadow: 20px 20px 40px rgba(0, 0, 0, 1),
+    -12px -12px 24px rgba(70, 130, 180, 0.4);
+  border-radius: 16px;
+  padding: 1.5rem;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Light mode card with neumorphism */
+.lightMode .chartCard {
+  background: #f9f9f9;
+  box-shadow: 12px 12px 24px #d6d6d6, -12px -12px 24px #ffffff;
+  border: none;
+}
+
+.chartCard:hover {
+  transform: translateY(-6px) scale(1.005);
+}
+
+.lightMode .chartCard:hover {
+  box-shadow: 6px 6px 12px #d6d6d6, -6px -6px 12px #ffffff;
+  transform: translateY(-2px);
+}
+
+/* ========================================
+   UNIFIED METRIC STYLES - MAXIMUM SPECIFICITY
+   ======================================== */
+
+/* Dark mode metric values - default */
+.chartCard .metricValue,
+.chartCard .metricValueDark,
+.chartCard .container .metricValue,
+.chartCard .container .metric .metricValue,
+.chartCard .chartCard .metricValue,
+.chartCard .chartCard .container .metricValue,
+.chartCard .chartCard .container .metric .metricValue,
+.chartCard div[class*="container"] div[class*="metric"] div[class*="metricValue"],
+.chartCard div[class*="metric"] div[class*="metricValue"] {
+  font-size: 2rem !important;
+  font-weight: 700 !important;
+  color: #7aff97 !important;
+}
+
+/* Light mode metric values - CRITICAL: Must override everything */
+body:not(.dark-mode) .chartCard .metricValue,
+body:not(.dark-mode) .chartCard .metricValueLight,
+body:not(.dark-mode) .chartCard .container .metricValue,
+body:not(.dark-mode) .chartCard .container .metric .metricValue,
+body:not(.dark-mode) .chartCard .chartCard .metricValue,
+body:not(.dark-mode) .chartCard .chartCard .container .metricValue,
+body:not(.dark-mode) .chartCard .chartCard .container .metric .metricValue,
+body:not(.dark-mode) .chartCard div[class*="container"] div[class*="metric"] div[class*="metricValue"],
+body:not(.dark-mode) .chartCard div[class*="metric"] div[class*="metricValue"],
+.lightMode .chartCard .metricValue,
+.lightMode .chartCard .metricValueLight,
+.lightMode .chartCard .container .metricValue,
+.lightMode .chartCard .container .metric .metricValue,
+.lightMode .chartCard .chartCard .metricValue,
+.lightMode .chartCard .chartCard .container .metricValue,
+.lightMode .chartCard .chartCard .container .metric .metricValue,
+.lightMode .chartCard div[class*="container"] div[class*="metric"] div[class*="metricValue"],
+.lightMode .chartCard div[class*="metric"] div[class*="metricValue"] {
+  color: #f032e0 !important;
+  font-weight: 800 !important;
+}
+
+/* Dark mode metric labels - default */
+.chartCard .metricLabel,
+.chartCard .metricLabelDark,
+.chartCard .container .metricLabel,
+.chartCard .container .metric .metricLabel,
+.chartCard .chartCard .metricLabel,
+.chartCard .chartCard .container .metricLabel,
+.chartCard .chartCard .container .metric .metricLabel,
+.chartCard div[class*="container"] div[class*="metric"] div[class*="metricLabel"],
+.chartCard div[class*="metric"] div[class*="metricLabel"] {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #d1d5db !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+}
+
+/* Light mode metric labels */
+body:not(.dark-mode) .chartCard .metricLabel,
+body:not(.dark-mode) .chartCard .metricLabelLight,
+body:not(.dark-mode) .chartCard .container .metricLabel,
+body:not(.dark-mode) .chartCard .container .metric .metricLabel,
+body:not(.dark-mode) .chartCard .chartCard .metricLabel,
+body:not(.dark-mode) .chartCard .chartCard .container .metricLabel,
+body:not(.dark-mode) .chartCard .chartCard .container .metric .metricLabel,
+body:not(.dark-mode) .chartCard div[class*="container"] div[class*="metric"] div[class*="metricLabel"],
+body:not(.dark-mode) .chartCard div[class*="metric"] div[class*="metricLabel"],
+.lightMode .chartCard .metricLabel,
+.lightMode .chartCard .metricLabelLight,
+.lightMode .chartCard .container .metricLabel,
+.lightMode .chartCard .container .metric .metricLabel,
+.lightMode .chartCard .chartCard .metricLabel,
+.lightMode .chartCard .chartCard .container .metricLabel,
+.lightMode .chartCard .chartCard .container .metric .metricLabel,
+.lightMode .chartCard div[class*="container"] div[class*="metric"] div[class*="metricLabel"],
+.lightMode .chartCard div[class*="metric"] div[class*="metricLabel"] {
+  color: #64748b !important;
+}
+
+/* ========================================
+   UNIFIED LEGEND STYLES - MAXIMUM SPECIFICITY
+   ======================================== */
+
+/* Dark mode legend text - default */
+.chartCard .legendText,
+.chartCard .legendTextDark,
+.chartCard .legend .legendText,
+.chartCard .legend .legendItem .legendText,
+.chartCard .chartCard .legend .legendText,
+.chartCard .chartCard .legend .legendItem .legendText,
+.chartCard div[class*="legend"] div[class*="legendItem"] span[class*="legendText"],
+.chartCard div[class*="legend"] span[class*="legendText"] {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: #e2e8f0 !important;
+  white-space: nowrap !important;
+  letter-spacing: 0.025em !important;
+  line-height: 1.2 !important;
+}
+
+/* Light mode legend text */
+body:not(.dark-mode) .chartCard .legendText,
+body:not(.dark-mode) .chartCard .legendTextLight,
+body:not(.dark-mode) .chartCard .legend .legendText,
+body:not(.dark-mode) .chartCard .legend .legendItem .legendText,
+body:not(.dark-mode) .chartCard .chartCard .legend .legendText,
+body:not(.dark-mode) .chartCard .chartCard .legend .legendItem .legendText,
+body:not(.dark-mode) .chartCard div[class*="legend"] div[class*="legendItem"] span[class*="legendText"],
+body:not(.dark-mode) .chartCard div[class*="legend"] span[class*="legendText"],
+.lightMode .chartCard .legendText,
+.lightMode .chartCard .legendTextLight,
+.lightMode .chartCard .legend .legendText,
+.lightMode .chartCard .legend .legendItem .legendText,
+.lightMode .chartCard .chartCard .legend .legendText,
+.lightMode .chartCard .chartCard .legend .legendItem .legendText,
+.lightMode .chartCard div[class*="legend"] div[class*="legendItem"] span[class*="legendText"],
+.lightMode .chartCard div[class*="legend"] span[class*="legendText"] {
+  color: #475569 !important;
+}
+
+/* ========================================
+   SPECIAL CASES FOR SPECIFIC CHARTS
+   ======================================== */
+
+/* TaskCompletionChart uses .value and .label instead of .metricValue and .metricLabel */
+.chartCard .value,
+.chartCard .valueDark,
+.chartCard div[class*="value"]:not([class*="metric"]) {
+  font-size: 2rem !important;
+  font-weight: 700 !important;
+  color: #7aff97 !important;
+}
+
+body:not(.dark-mode) .chartCard .value,
+body:not(.dark-mode) .chartCard .valueLight,
+body:not(.dark-mode) .chartCard div[class*="value"]:not([class*="metric"]),
+.lightMode .chartCard .value,
+.lightMode .chartCard .valueLight,
+.lightMode .chartCard div[class*="value"]:not([class*="metric"]) {
+  color: #f032e0 !important;
+  font-weight: 800 !important;
+}
+
+.chartCard .label:not(.metricLabel),
+.chartCard .labelDark,
+.chartCard div[class*="label"]:not([class*="metric"]) {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #d1d5db !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+}
+
+body:not(.dark-mode) .chartCard .label:not(.metricLabel),
+body:not(.dark-mode) .chartCard .labelLight,
+body:not(.dark-mode) .chartCard div[class*="label"]:not([class*="metric"]),
+.lightMode .chartCard .label:not(.metricLabel),
+.lightMode .chartCard .labelLight,
+.lightMode .chartCard div[class*="label"]:not([class*="metric"]) {
+  color: #64748b !important;
+}
+
+/* ========================================
+   TOOLTIP STYLES
+   ======================================== */
+
+.tooltip {
+  background-color: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 8px;
+  padding: 12px 16px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  backdrop-filter: blur(8px);
+}
+
+.tooltip.light {
+  background-color: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  color: #1e293b;
+}
+
+.tooltip.dark {
+  background-color: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  color: #f1f5f9;
+}
+
+.tooltipYear {
+  font-size: 14px;
+  font-weight: 600;
+}

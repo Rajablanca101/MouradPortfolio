@@ -1,0 +1,241 @@
+/* search.module.css - Search section styles */
+
+/* ===========================
+   SEARCH SECTION
+   =========================== */
+.searchSectionCompact {
+  max-width: 1200px;
+  margin: 32px auto 0 auto;
+  padding: 0;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.searchTitleCompact {
+  font-size: 20px;
+  font-weight: 450;
+  color: #4753c4;
+  margin-bottom: 16px;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+
+.searchInputContainerCompact {
+  margin-bottom: 0;
+  max-width: 600px;
+  width: 320px;
+}
+
+.searchInputCompact {
+  width: 100%;
+  padding: 12px 0;
+  border: none;
+  border-bottom: 1px solid #a8a8a8;
+  border-radius: 0;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.3s ease;
+  box-sizing: border-box;
+  background-color: transparent;
+  font-weight: 300;
+  color: #333;
+}
+
+.searchInputCompact::placeholder {
+  color: #bbb;
+  font-weight: 300;
+  opacity: 1;
+}
+
+.searchInputCompact:focus {
+  border-bottom: 2px solid transparent;
+  background-image: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 2px;
+  background-position: 0 100%;
+  transition: all 0.3s ease;
+}
+
+.searchInputCompact:focus::placeholder {
+  color: #999;
+  transform: translateY(-2px);
+  transition: transform 0.3s ease;
+}
+
+/* Search Results */
+.searchResultsInfo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 16px;
+  width: 100%;
+  max-width: 600px;
+}
+
+.resultsCount {
+  font-size: 14px;
+  color: #999;
+  margin: 0;
+}
+
+.noResults {
+  color: #666;
+  font-style: italic;
+}
+
+.clearFiltersButton {
+  padding: 8px 16px;
+  background-color: transparent;
+  border: 1px solid #e8e8e8;
+  border-radius: 0;
+  font-size: 12px;
+  color: #999;
+  cursor: pointer;
+  font-weight: 300;
+  transition: all 0.3s ease;
+}
+
+.clearFiltersButton:hover {
+  border-color: #f86868;
+  color: #f86868;
+}
+
+/* ===========================
+   DARK MODE - SEARCH
+   =========================== */
+.darkMode .searchTitleCompact {
+  color: #8d8bff !important;
+}
+
+.darkMode .searchInputCompact {
+  color: #a0a0a0;
+  border-bottom-color: #666;
+}
+
+.darkMode .searchInputCompact::placeholder {
+  color: #9c9c9c;
+}
+
+.darkMode .searchInputCompact:focus {
+  background-image: linear-gradient(90deg, #9f7aea 0%, #6b46c1 100%);
+}
+
+.darkMode .resultsCount {
+  color: #b0b0b0;
+}
+
+.darkMode .noResults {
+  color: #888;
+}
+
+.darkMode .clearFiltersButton {
+  border-color: #666;
+  color: #aaa;
+}
+
+.darkMode .clearFiltersButton:hover {
+  border-color: #ff7b7b;
+  color: #ff7b7b;
+}
+
+/* ===========================
+   RESPONSIVE DESIGN - SEARCH
+   =========================== */
+
+/* Large tablets and small desktops */
+@media (max-width: 1024px) {
+  .searchInputContainerCompact {
+    width: 500px;
+  }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+  .searchSectionCompact {
+    margin: 24px auto 0 auto;
+    padding: 0 16px;
+  }
+
+  .searchInputContainerCompact {
+    max-width: 90%;
+    margin: 0 auto;
+  }
+
+  .searchResultsInfo {
+    flex-direction: column;
+    gap: 12px;
+    max-width: 90%;
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 480px) {
+  .searchSectionCompact {
+    padding: 0;
+    margin: 20px auto 0 auto;
+  }
+
+  .searchTitleCompact {
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+
+  .searchInputContainerCompact {
+    max-width: 100%;
+  }
+
+  .searchInputCompact {
+    font-size: 14px;
+    padding: 12px 0;
+  }
+
+  .searchInputCompact::placeholder {
+    font-size: 13px;
+  }
+
+  .searchResultsInfo {
+    max-width: calc(100% - 24px);
+    margin: 16px auto 0 auto;
+  }
+
+  .clearFiltersButton {
+    padding: 10px 16px;
+    font-size: 13px;
+    min-height: 44px;
+    margin: 0 auto;
+    display: block;
+  }
+}
+
+/* Extra small mobile devices */
+@media (max-width: 430px) {
+  .searchInputContainerCompact {
+    width: 300px;
+  }
+
+  .searchInputContainerCompact {
+    padding: 0 8px;
+  }
+
+  .searchInputCompact {
+    font-size: 12px;
+    padding: 10px 0;
+  }
+
+  .searchInputCompact::placeholder {
+    font-size: 12px;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .searchInputCompact,
+  .clearFiltersButton {
+    transition: none;
+  }
+}

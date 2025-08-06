@@ -1,0 +1,271 @@
+/* Banner wrapper for horizontal layout */
+.bannerWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2vw;
+  padding: 2rem;
+  width: 70%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Main stamp container */
+.stampContainer {
+  position: relative;
+  width: 18%;
+  flex-shrink: 0;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: #0f172a;
+  box-shadow: 15px 15px 30px #050a11, -15px -15px 30px #1a2443,
+    inset 0 0 0 2px rgba(255, 255, 255, 0.03);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: scale(1) rotate(-10deg);
+  padding: 0;
+}
+
+/* Pressed state */
+.stampContainer.pressed {
+  box-shadow: inset 10px 10px 20px #050a11, inset -10px -10px 20px #1a2443;
+  transform: scale(0.98) rotate(-10deg);
+}
+
+/* Outer decorative ring */
+.outerRing {
+  position: absolute;
+  width: 93.33%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #0f172a;
+  box-shadow: inset 5px 5px 10px #050a11, inset -5px -5px 10px #1a2443;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Inner circle */
+.innerCircle {
+  position: relative;
+  width: 85.71%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #0f172a;
+  box-shadow: 8px 8px 16px #050a11, -8px -8px 16px #1a2443;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* SVG text positioning */
+.svgText {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: center;
+}
+
+/* Curved text styling */
+.curvedText {
+  fill: #94a3b8;
+  fill-opacity: 0.3;
+  font-size: 0.975vw;
+  font-weight: 900;
+  font-family: "Arial Black", sans-serif;
+  letter-spacing: 0.24vw;
+  text-shadow: 2px 2px 4px #050a11;
+}
+
+/* MOURAD text - 30% bigger */
+.mouradText .curvedText {
+  font-size: 1.2675vw;
+  letter-spacing: 0.312vw;
+}
+
+/* PORTFOLIO text - 20% bigger */
+.portfolioText .curvedText {
+  font-size: 1.17vw;
+  letter-spacing: 0.288vw;
+}
+
+/* Center rectangle */
+.centerRectangle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 133.33%;
+  height: auto;
+  border-radius: 0px;
+  background: #0f172a;
+  box-shadow: inset 8px 8px 16px #050a11, inset -8px -8px 16px #1a2443,
+    12px 12px 24px #050a11, -12px -12px 24px #1a2443;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  padding: 0.325vw 0;
+}
+
+/* CERTIFIED text */
+.certifiedText {
+  font-size: 1.56vw;
+  font-weight: 800;
+  letter-spacing: 0.26vw;
+  text-transform: uppercase;
+  margin: 0;
+  color: #94a3b8;
+  text-shadow: 4px 4px 8px #050a11, -4px -4px 8px #1a2443;
+}
+
+/* Animated glow effect */
+.glowEffect {
+  position: absolute;
+  width: 106.67%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    transparent 60%,
+    rgba(3, 238, 255, 0.1) 100%
+  );
+  animation: pulse 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Text section styling */
+.textSection {
+  flex: 1;
+  text-align: left;
+  max-width: 50%;
+}
+
+.textSection .heading {
+  color: #7efe89;
+  font-size: 1.6rem;
+  text-transform: uppercase;
+}
+
+.textSection .description {
+  color: #e9e9e9ff;
+  font-size: 1rem;
+  line-height: 1.8rem;
+}
+
+/* Image section styling */
+.imageSection {
+  width: 20%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.showcaseImage {
+  width: 100%;
+  height: auto;
+}
+
+/* Animations */
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+  /* Banner wrapper mobile */
+  .bannerWrapper {
+    flex-direction: column;
+    gap: 2rem;
+    align-items: stretch;
+    width: 100%;
+    padding: 0;
+    max-width: 100%;
+  }
+
+  /* Stamp container mobile */
+  .stampContainer {
+    width: 50%;
+    margin: 2rem auto;
+  }
+
+  /* Curved text mobile */
+  .curvedText {
+    font-size: 2.5vw;
+    letter-spacing: 0.6vw;
+  }
+
+  .mouradText .curvedText {
+    font-size: 6vw;
+    letter-spacing: 0.78vw;
+  }
+
+  .portfolioText .curvedText {
+    font-size: 6vw;
+    letter-spacing: 0.72vw;
+  }
+
+  /* Center rectangle mobile */
+  .centerRectangle {
+    width: 120%;
+    padding: 0.8vw 0;
+  }
+
+  /* Certified text mobile */
+  .certifiedText {
+    font-size: 4vw;
+    letter-spacing: 0.67vw;
+  }
+
+  /* Text section mobile */
+  .textSection {
+    text-align: left;
+    padding: 0 1rem;
+    margin: 0;
+    width: 90%;
+    max-width: 90%;
+    margin: 0 auto;
+  }
+
+  .textSection .heading {
+    font-size: 1.5rem;
+    margin: 0 0 0.75rem 0;
+  }
+
+  .textSection .description {
+    font-size: 1rem;
+    line-height: 1.5;
+    line-height: 1.8rem;
+  }
+
+  /* Image section mobile */
+  .imageSection {
+    width: 100%;
+    padding: 1rem;
+    margin-top: 1rem;
+  }
+
+  .showcaseImage {
+    max-width: 200px;
+    margin: 0 auto;
+    display: block;
+  }
+}

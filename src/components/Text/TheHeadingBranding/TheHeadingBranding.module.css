@@ -1,0 +1,52 @@
+/* Container styles */
+.wrapper {
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.container {
+  width: 50%;
+  margin: 0 auto;
+}
+
+/* Typography */
+.heading {
+  /* WCAG FIXES: CRITICAL WCAG FIX - Updated color to ensure WCAG AA contrast compliance */
+  /* Original: #f86868 - Updated to pass contrast requirements */
+  color: #d63031; /* Darker red for better contrast on light backgrounds */
+  text-transform: uppercase;
+  /* WCAG FIXES: CRITICAL WCAG FIX - Added line-height for better readability */
+  line-height: 1.4;
+}
+
+/* WCAG FIXES: CRITICAL WCAG FIX - Dark mode styles using class instead of body selector */
+.headingDark {
+  color: #7efe89;
+  font-size: 1.8rem;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .container {
+    width: 90%;
+  }
+
+  .heading {
+    font-size: 1.5rem;
+    /* WCAG FIXES: CRITICAL WCAG FIX - Ensure line-height is maintained in responsive design */
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 760px) {
+  .wrapper {
+    width: 100%;
+  }
+
+  .heading {
+    font-size: 2rem;
+    /* WCAG FIXES: CRITICAL WCAG FIX - Ensure line-height is maintained in responsive design */
+    line-height: 1.4;
+  }
+}

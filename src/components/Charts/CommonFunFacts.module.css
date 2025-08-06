@@ -1,0 +1,825 @@
+/* =====================================================
+   COMMON FUN FACTS STYLES - SHARED ACROSS ALL COMPONENTS
+   Enhanced with additional specificity level
+   ===================================================== */
+
+/* =====================================================
+   ACCESSIBILITY UTILITIES
+   ===================================================== */
+
+/* Screen reader only content */
+.container .srOnly,
+.container .visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =====================================================
+   BASE CONTAINER
+   ===================================================== */
+
+.container {
+  width: 100%;
+  margin: 0 auto;
+  background: transparent;
+}
+
+.container.container.darkMode {
+  width: 100%;
+  background: transparent;
+}
+
+/* =====================================================
+   PAGE LAYOUT
+   ===================================================== */
+
+.container .pageContainer {
+  max-width: 90%;
+  margin: 0 auto;
+  padding: 2rem;
+  padding-bottom: 2rem;
+  min-height: 100vh;
+}
+
+.container .pageContainer.pageContainerMobile {
+  max-width: 95%;
+  padding: 1rem;
+  padding-bottom: 1rem;
+}
+
+/* =====================================================
+   HEADER STYLES
+   ===================================================== */
+
+.container .pageContainer .pageHeader {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.container .pageContainer .pageTitle {
+  font-size: 5rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #7967ff !important;
+}
+
+.container .pageContainer .pageTitle.lightMode {
+  color: #f86868 !important;
+  font-weight: 900;
+}
+
+.container .pageContainer .pageSubtitle {
+  font-size: 1rem;
+  margin-top: 0.5rem;
+  max-width: 600px;
+  margin: 0 auto;
+  color: #e2e8f0;
+}
+
+.container .pageContainer .pageSubtitle.lightMode {
+  color: #64748b;
+}
+
+/* =====================================================
+   CHARTS GRID
+   ===================================================== */
+
+.container .pageContainer .chartsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-bottom: 4rem;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.container .pageContainer .chartsGrid.chartsGridMobile {
+  grid-template-columns: 1fr;
+}
+
+/* =====================================================
+   CHART CARDS - NEUMORPHIC DESIGN
+   ===================================================== */
+
+.container .pageContainer .chartCard {
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  min-height: 380px;
+  isolation: isolate;
+  border-radius: 15px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: fadeInUp 0.6s ease-out;
+
+  /* Dark mode neumorphism */
+  background: #1a1f3a;
+  box-shadow: 8px 8px 16px #0d1021, -8px -8px 16px #272f59,
+    inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+  border: none;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Light mode chart cards */
+.container .pageContainer .chartCard.lightMode {
+  background: #e0e5ec;
+  border: none;
+  box-shadow: inset 4px 4px 8px #a3b1c6, inset -4px -4px 8px #ffffff;
+}
+
+/* Chart card hover states */
+.container .pageContainer .chartCard:hover,
+.container .pageContainer .chartCard.chartCardHover {
+  transform: translateY(-2px);
+  box-shadow: 10px 10px 20px #0d1021, -10px -10px 20px #272f59,
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 0 20px rgba(3, 238, 255, 0.05);
+}
+
+.container .pageContainer .chartCard.lightMode:hover,
+.container .pageContainer .chartCard.chartCardHover.lightMode {
+  box-shadow: inset 2px 2px 4px #a3b1c6, inset -2px -2px 4px #ffffff;
+  transform: translateY(-2px);
+}
+
+/* =====================================================
+   CHART HEADERS
+   ===================================================== */
+
+.container .chartCard .chartHeader {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.container .chartCard .chartTitle {
+  font-size: 1.125rem;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #03eeff;
+}
+
+.container .chartCard .chartTitle.lightMode {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+/* Chart title color variants */
+.container .chartCard .chartTitle.chartTitleRed {
+  color: #fb7185;
+}
+
+.container .chartCard .chartTitle.chartTitleRed.lightMode {
+  color: #dc2626;
+}
+
+.container .chartCard .chartTitle.chartTitleBlue {
+  color: #60a5fa;
+}
+
+.container .chartCard .chartTitle.chartTitleBlue.lightMode {
+  color: #2563eb;
+}
+
+.container .chartCard .chartTitle.chartTitleGreen {
+  color: #34d399;
+}
+
+.container .chartCard .chartTitle.chartTitleGreen.lightMode {
+  color: #059669;
+}
+
+.container .chartCard .chartTitle.chartTitleViolet {
+  color: #a78bfa;
+}
+
+.container .chartCard .chartTitle.chartTitleViolet.lightMode {
+  color: #7c3aed;
+}
+
+.container .chartCard .chartSubtitle {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: #e2e8f0;
+}
+
+.container .chartCard .chartSubtitle.lightMode {
+  color: #475569;
+}
+
+.container .chartCard .chartContainer {
+  margin-top: 0px;
+}
+
+/* =====================================================
+   STATISTICS SECTION
+   ===================================================== */
+
+.container .statsSection {
+  padding-top: 4rem;
+}
+
+.container .statsSection .statsTitle {
+  font-size: 1.5rem;
+  font-weight: 300;
+  text-align: center;
+  margin-bottom: 3rem;
+  letter-spacing: 0.025em;
+  color: #03eeff;
+  text-transform: uppercase;
+  margin-top: 6rem;
+}
+
+.container .statsSection .statsTitle.lightMode {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.container .statsSection .statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.container .statsSection .statsGrid.statsGridMobile {
+  grid-template-columns: 1fr;
+}
+
+/* =====================================================
+   STAT CARDS - NEUMORPHIC DESIGN
+   ===================================================== */
+
+.container .statsGrid .statCard {
+  text-align: center;
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 1.25rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  animation: fadeIn 0.6s ease-out;
+
+  /* Dark mode neumorphism */
+  background-color: #1a1f3a;
+  box-shadow: inset 8px 8px 16px #0d1021, inset -8px -8px 16px #272f59,
+    3px 3px 6px #0d1021, -3px -3px 6px #272f59;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+/* Light mode stat cards */
+.container .statsGrid .statCard.lightMode {
+  background-color: #e0e5ec;
+  box-shadow: inset 4px 4px 8px #a3b1c6, inset -4px -4px 8px #ffffff;
+  border: none;
+}
+
+/* Stat card hover states */
+.container .statsGrid .statCard:hover {
+  box-shadow: 10px 10px 20px #0d1021, -10px -10px 20px #272f59,
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 0 20px rgba(3, 238, 255, 0.05);
+  transform: translateY(-2px);
+}
+
+.container .statsGrid .statCard.lightMode:hover {
+  box-shadow: 10px 10px 20px #a3b1c6, -10px -10px 20px #ffffff,
+    0 0 20px rgba(37, 99, 235, 0.05);
+  transform: translateY(-2px);
+}
+
+/* =====================================================
+   STAT NUMBER STYLES
+   ===================================================== */
+
+.container .statCard .statNumber {
+  font-size: 1.875rem;
+  font-weight: 300;
+  margin-bottom: 0.5rem;
+}
+
+/* Stat number color variants */
+.container .statCard .statNumber.statNumberRed {
+  color: #fb7185;
+}
+
+.container .statCard .statNumber.statNumberRed.lightMode {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.container .statCard .statNumber.statNumberBlue {
+  color: #60a5fa;
+}
+
+.container .statCard .statNumber.statNumberBlue.lightMode {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.container .statCard .statNumber.statNumberGreen {
+  color: #34d399;
+}
+
+.container .statCard .statNumber.statNumberGreen.lightMode {
+  color: #059669;
+  font-weight: 600;
+}
+
+.container .statCard .statNumber.statNumberViolet {
+  color: #a78bfa;
+}
+
+.container .statCard .statNumber.statNumberViolet.lightMode {
+  color: #7c3aed;
+  font-weight: 600;
+}
+
+.container .statCard .statNumber.statNumberAmber {
+  color: #fbbf24;
+}
+
+.container .statCard .statNumber.statNumberAmber.lightMode {
+  color: #d97706;
+  font-weight: 600;
+}
+
+.container .statCard .statNumber.statNumberIndigo {
+  color: #818cf8;
+}
+
+.container .statCard .statNumber.statNumberIndigo.lightMode {
+  color: #4f46e5;
+  font-weight: 600;
+}
+
+.container .statCard .statNumber.statNumberTeal {
+  color: #2dd4bf;
+}
+
+.container .statCard .statNumber.statNumberTeal.lightMode {
+  color: #0d9488;
+  font-weight: 600;
+}
+
+.container .statCard .statNumber.statNumberCyan {
+  color: #22d3ee;
+}
+
+.container .statCard .statNumber.statNumberCyan.lightMode {
+  color: #0891b2;
+  font-weight: 600;
+}
+
+/* =====================================================
+   STAT TEXT & FOOTNOTE
+   ===================================================== */
+
+.container .statCard .statText {
+  font-size: 1rem;
+  line-height: 1.625;
+  margin-bottom: 1rem;
+  color: #f1f5f9;
+}
+
+.container .statCard .statText.lightMode {
+  color: #1e293b;
+}
+
+.container .statCard .statFootnote {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: #94a3b8;
+}
+
+.container .statCard .statFootnote.lightMode {
+  color: #64748b;
+}
+
+/* =====================================================
+   DATA SOURCES SECTION
+   ===================================================== */
+
+.container .dataSourcesSection {
+  margin-top: 2rem;
+  padding: 2rem;
+  margin-bottom: 10rem;
+}
+
+.container .dataSourcesSection .dataSourcesWrapper {
+  max-width: 100%;
+  margin: 0;
+}
+
+.container .dataSourcesSection .dataSourcesToggle {
+  width: 400px;
+  margin: 0 auto;
+  font-size: 1rem;
+  font-weight: 300;
+  letter-spacing: 0.025em;
+  text-align: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  color: #60a5fa;
+}
+
+.container .dataSourcesSection .dataSourcesToggle:hover {
+  background-color: rgba(59, 130, 246, 0.1);
+}
+
+.container .dataSourcesSection .dataSourcesToggle.lightMode {
+  color: #2563eb;
+  background: #e0e5ec;
+  box-shadow: 4px 4px 8px #a3b1c6, -4px -4px 8px #ffffff;
+  font-weight: 500;
+}
+
+.container .dataSourcesSection .dataSourcesToggle.lightMode:hover {
+  background-color: #e0e5ec;
+  box-shadow: inset 2px 2px 4px #a3b1c6, inset -2px -2px 4px #ffffff;
+}
+
+.container .dataSourcesSection .dataSourcesToggle.dataSourcesToggleExpanded {
+  margin-bottom: 1.5rem;
+}
+
+.container .dataSourcesSection .dataSourcesArrow {
+  transition: transform 0.3s ease;
+  font-size: 0.875rem;
+  color: #60a5fa;
+}
+
+.container .dataSourcesSection .dataSourcesArrow.lightMode {
+  color: #2563eb;
+}
+
+.container .dataSourcesSection .dataSourcesArrow.dataSourcesArrowExpanded {
+  transform: rotate(90deg);
+}
+
+.container .dataSourcesSection .dataSourcesContent {
+  display: none;
+  margin: 0 auto!important;
+  gap: 2rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  opacity: 0;
+  transition: all 0.3s ease;
+  color: rgb(184, 191, 255);
+  margin: 0 auto;
+  margin-bottom: 0.5em;
+}
+
+.container .dataSourcesSection .dataSourcesContent.lightMode {
+  color: rgb(71, 85, 105);
+}
+
+.container .dataSourcesSection .dataSourcesContent.dataSourcesContentExpanded {
+  display: grid;
+  opacity: 1;
+  max-height: 1000px;
+}
+
+.container .dataSourcesSection .dataSourcesContent.dataSourcesContentMobile {
+  grid-template-columns: 1fr;
+}
+
+.container .dataSourcesSection .dataSourcesContent.dataSourcesContentDesktop {
+  grid-template-columns: 1fr 1fr;
+}
+
+.container .dataSourcesContent h3 {
+  color: rgb(112, 245, 255);
+  font-size: 1rem;
+  margin: 0 0 0.75rem 0;
+  font-weight: 600;
+}
+
+.container .dataSourcesContent.lightMode h3 {
+  color: #a502a5;
+  font-weight: 400;
+}
+
+.container .dataSourcesContent p {
+  margin: 0 0 0.75rem 0;
+  font-weight: 400;
+  color: rgb(214, 214, 214);
+  font-size: 10pt;
+}
+
+.container .dataSourcesContent.lightMode p {
+  color: #222222;
+}
+
+.container .dataSourcesContent .footenotebold {
+  font-weight: bold;
+  color: rgb(156, 171, 255);
+}
+
+.container .dataSourcesContent .footenotebold.lightMode {
+  color: #2563eb;
+}
+
+/* =====================================================
+   FOCUS STATES - UNIFIED ACROSS ALL COMPONENTS
+   ===================================================== */
+
+/* Primary focus style for interactive elements */
+.container .focusable:focus {
+  outline: 3px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.container .focusable.lightMode:focus {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* Focus style for chart cards */
+.container .chartCard:focus {
+  outline: 3px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.container .chartCard.lightMode:focus {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* Focus style for stat cards */
+.container .statCard:focus {
+  outline: 3px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.container .statCard.lightMode:focus {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* Focus style for buttons and toggles */
+.container .dataSourcesToggle:focus {
+  outline: 3px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.container .dataSourcesToggle.lightMode:focus {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* Focus-within for containers */
+.container .focusWithin:focus-within {
+  outline: 3px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.container .focusWithin.lightMode:focus-within {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* Round focus for circular elements */
+.container .focusRound:focus-within {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
+.container .focusRound.lightMode:focus-within {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
+/* =====================================================
+   TOOLTIPS - UNIFIED ACROSS ALL COMPONENTS
+   ===================================================== */
+
+.container .tooltip {
+  background-color: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 8px;
+  padding: 12px 16px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  backdrop-filter: blur(8px);
+}
+
+.container .tooltip.lightMode {
+  background-color: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.container .tooltipSmall {
+  background-color: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 8px;
+  padding: 8px 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  backdrop-filter: blur(8px);
+}
+
+.container .tooltipSmall.lightMode {
+  background-color: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.container .tooltipLabel {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  margin: 0 0 4px 0;
+}
+
+.container .tooltipLabel.lightMode {
+  color: #1e293b;
+}
+
+.container .tooltipEntry {
+  color: #ffffff;
+  font-size: 13px;
+  margin: 2px 0;
+}
+
+.container .tooltipEntry.lightMode {
+  color: #64748b;
+}
+
+.container .tooltipText {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.container .tooltipText.lightMode {
+  color: #1e293b;
+}
+
+.container .tooltipValue {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.container .tooltipValue.lightMode {
+  color: #059669;
+}
+
+/* =====================================================
+   ANIMATIONS
+   ===================================================== */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    width: 0;
+  }
+}
+
+/* =====================================================
+   RESPONSIVE STYLES
+   ===================================================== */
+
+@media (max-width: 1024px) {
+  .container .pageContainer .chartsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  .container .statsSection .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .container .pageContainer {
+    max-width: 95%;
+    padding: 1rem;
+  }
+  .container .pageContainer .pageTitle {
+    font-size: 1.875rem;
+    margin-bottom: 2rem;
+  }
+  .container .pageContainer .chartCard {
+    padding: 1rem;
+    min-height: 300px;
+    box-shadow: 6px 6px 12px #0d1021, -6px -6px 12px #272f59;
+  }
+  .container .pageContainer .chartsGrid {
+    grid-template-columns: 1fr;
+  }
+  .container .statsSection .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+  .container .statsGrid .statCard {
+    padding: 1.5rem;
+    min-height: 100px;
+  }
+  .container .statCard .statNumber {
+    font-size: 1.5rem;
+  }
+  .container .statCard .statText {
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+  .container .chartCard .chartTitle {
+    font-size: 0.875rem;
+  }
+  .container .dataSourcesSection .dataSourcesToggle {
+    font-size: 0.875rem;
+    width: auto;
+    max-width: 300px;
+    margin: 0 auto;
+    display: flex;
+  }
+  .container .dataSourcesSection .dataSourcesToggle.dataSourcesToggleExpanded {
+    margin-bottom: 1rem;
+  }
+  .container .dataSourcesSection .dataSourcesContent {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    font-size: 0.5rem;
+  }
+  .container .dataSourcesSection {
+    padding: 1rem;
+    margin-top: 0;
+    margin-bottom: 5rem;
+  }
+  .container .statsSection {
+    padding-top: 1rem;
+  }
+  .container .pageContainer .pageHeader {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .container .dataSourcesSection .dataSourcesWrapper {
+    margin: 0 auto;
+  }
+  .container .pageContainer .chartCard {
+    box-shadow: 5px 5px 10px #0d1021, -5px -5px 10px #272f59;
+  }
+  .container .statsSection .statsGrid {
+    gap: 0.5rem;
+  }
+  .container .statsGrid .statCard {
+    padding: 1rem;
+    min-height: 90px;
+  }
+  .container .statCard .statNumber {
+    font-size: 1.25rem;
+  }
+  .container .statCard .statText {
+    font-size: 0.75rem;
+  }
+  .container .statCard .statFootnote {
+    font-size: 0.625rem;
+  }
+}

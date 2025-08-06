@@ -1,0 +1,492 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+
+/* Container with isolation to prevent inheritance */
+.container {
+  width: 87% !important;
+  margin: 0 auto !important;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Create a new stacking context and isolate styles */
+  isolation: isolate;
+  position: relative;
+  z-index: 1;
+}
+
+/* Header */
+.header {
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+/* Title - Override App.css h2 styles completely */
+.container .header .title {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, sans-serif;
+  font-size: 1.6rem;
+  font-weight: 400;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  margin: 0;
+  margin-top: 10rem;
+  display: block;
+  line-height: 1.2;
+}
+
+/* Dark mode title with higher specificity */
+body.dark-mode .container[data-theme="dark"] .header .title,
+.container[data-theme="dark"] .header .title {
+  color: #03eeff;
+  font-weight: 400;
+}
+
+/* Light mode title with higher specificity */
+body:not(.dark-mode) .container[data-theme="light"] .header .title,
+.container[data-theme="light"] .header .title {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+/* WCAG FIXES: CRITICAL WCAG FIX - Added visually hidden class for screen reader only content */
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Grid Layouts */
+.firstRow {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  align-items: stretch;
+}
+
+.secondRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+/* Cards - Neumorphic Style from FunFactsBranding */
+.card {
+  text-align: center;
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 1.25rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  animation: fadeIn 0.6s ease-out;
+  min-height: 120px;
+}
+
+/* Dark mode card styles with higher specificity */
+.container[data-theme="dark"] .firstRow .card,
+.container[data-theme="dark"] .secondRow .card {
+  background-color: #1a1f3a;
+  box-shadow: inset 8px 8px 16px #0d1021, inset -8px -8px 16px #272f59,
+    3px 3px 6px #0d1021, -3px -3px 6px #272f59;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+/* Light mode card styles with higher specificity */
+.container[data-theme="light"] .firstRow .card,
+.container[data-theme="light"] .secondRow .card {
+  background-color: #e0e5ec;
+  box-shadow: inset 4px 4px 8px #a3b1c6, inset -4px -4px 8px #ffffff;
+  border: none;
+}
+
+/* Hover effects matching FunFactsBranding */
+.container[data-theme="dark"] .card:hover {
+  box-shadow: 10px 10px 20px #0d1021, -10px -10px 20px #272f59,
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 0 20px rgba(3, 238, 255, 0.05);
+  transform: translateY(-2px);
+}
+
+.container[data-theme="light"] .card:hover {
+  box-shadow: 10px 10px 20px #a3b1c6, -10px -10px 20px #ffffff,
+    0 0 20px rgba(37, 99, 235, 0.05);
+  transform: translateY(-2px);
+}
+
+/* WCAG FIXES: CRITICAL WCAG FIX - Enhanced focus styles for better keyboard navigation visibility */
+/* .container[data-theme="dark"] .card:focus {
+  outline: 3px solid #03eeff;
+  outline-offset: 3px;
+  box-shadow: 10px 10px 20px #0d1021, -10px -10px 20px #272f59,
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 0 20px rgba(3, 238, 255, 0.05);
+  transform: translateY(-2px);
+} */
+
+/* .container[data-theme="light"] .card:focus {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+  box-shadow: 10px 10px 20px #a3b1c6, -10px -10px 20px #ffffff,
+    0 0 20px rgba(37, 99, 235, 0.05);
+  transform: translateY(-2px);
+} */
+
+/* Card Content */
+.cardContent {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 100%;
+  text-align: center;
+  justify-content: center;
+}
+
+/* Card Title - Override App.css h3 styles */
+.container[data-theme="dark"] .card .cardContent .cardTitle {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem 0;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  color: #60a5fa;
+}
+
+.container[data-theme="light"] .card .cardContent .cardTitle {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem 0;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  color: #2563eb;
+}
+
+/* Card Fact - Override App.css p styles */
+.container[data-theme="dark"] .card .cardContent .cardFact {
+  font-size: 0.875rem;
+  font-weight: 400;
+  margin: 0;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.container[data-theme="light"] .card .cardContent .cardFact {
+  font-size: 0.875rem;
+  font-weight: 400;
+  margin: 0;
+  line-height: 1.5;
+  color: #475569;
+}
+
+/* Star Numbers - CRITICAL WCAG FIX: Updated colors for sufficient contrast */
+.container[data-theme="dark"] .card .starNumber {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: #9ca3af;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.container[data-theme="light"] .card .starNumber {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: #6b7280;
+  z-index: 15;
+  pointer-events: none;
+}
+
+/* Speedometer Card */
+.speedometerCard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.speedometerContainer {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding-top: 0.5rem;
+}
+
+/* Highlighted Text with proper specificity */
+.container[data-theme="dark"] .card .cardContent .cardFact .highlighted {
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: #34d399;
+}
+
+.container[data-theme="light"] .card .cardContent .cardFact .highlighted {
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: #059669;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card:nth-child(1) {
+  animation-delay: 0ms;
+}
+.card:nth-child(2) {
+  animation-delay: 100ms;
+}
+.card:nth-child(3) {
+  animation-delay: 200ms;
+}
+.card:nth-child(4) {
+  animation-delay: 300ms;
+}
+.card:nth-child(5) {
+  animation-delay: 400ms;
+}
+.card:nth-child(6) {
+  animation-delay: 500ms;
+}
+
+/* Focus styles for keyboard navigation */
+/* .card:focus-visible {
+  outline: 2px solid;
+  outline-offset: 4px;
+} */
+
+/* .container[data-theme="light"] .card:focus-visible {
+  outline-color: #2563eb;
+} */
+
+/* .container[data-theme="dark"] .card:focus-visible {
+  outline-color: #03eeff;
+} */
+
+/* Responsive Design */
+@media (max-width: 1300px) {
+  .firstRow {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .secondRow {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    width: auto;
+    margin-left: 3rem;
+    margin-right: 3rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .secondRow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .firstRow .card:nth-child(1) {
+    order: 2;
+  }
+  .firstRow .card:nth-child(2) {
+    order: 1;
+  }
+  .firstRow .card:nth-child(3) {
+    order: 3;
+  }
+
+  .starNumber {
+    bottom: 10px;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    margin-top: 5rem;
+    width: 90%;
+  }
+
+  .firstRow {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .speedometerCard {
+    grid-column: 1 / -1;
+    order: 1;
+  }
+
+  .firstRow .card:not(.speedometerCard) {
+    grid-column: span 1;
+  }
+
+  .secondRow {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .card {
+    padding: 1.5rem;
+    min-height: 100px;
+  }
+
+  .container[data-theme="dark"] .card .cardContent .cardTitle,
+  .container[data-theme="light"] .card .cardContent .cardTitle {
+    font-size: 0.875rem;
+  }
+
+  .container[data-theme="dark"] .card .cardContent .cardFact,
+  .container[data-theme="light"] .card .cardContent .cardFact {
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .starNumber {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    width: 90%;
+  }
+
+  .container .header .title {
+    font-size: 1.875rem;
+  }
+
+  .card {
+    padding: 1.5rem;
+  }
+
+  .container[data-theme="dark"] .card .cardContent .cardTitle,
+  .container[data-theme="light"] .card .cardContent .cardTitle {
+    font-size: 0.875rem;
+  }
+
+  .container[data-theme="dark"] .card .cardContent .cardFact,
+  .container[data-theme="light"] .card .cardContent .cardFact {
+    font-size: 0.8rem;
+  }
+
+  .container[data-theme="dark"] .card .cardContent .cardFact .highlighted,
+  .container[data-theme="light"] .card .cardContent .cardFact .highlighted {
+    font-size: 0.8rem;
+  }
+
+  .starNumber {
+    font-size: 0.75rem;
+  }
+
+  .firstRow,
+  .secondRow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .speedometerCard {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    width: 90%;
+  }
+
+  .firstRow,
+  .secondRow {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+  }
+
+  .speedometerCard {
+    grid-column: 1 / -1;
+  }
+
+  .card {
+    padding: 1rem;
+    min-height: 90px;
+  }
+
+  .container[data-theme="dark"] .card .cardContent .cardTitle,
+  .container[data-theme="light"] .card .cardContent .cardTitle {
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+  }
+
+  .container[data-theme="dark"] .card .cardContent .cardFact,
+  .container[data-theme="light"] .card .cardContent .cardFact {
+    font-size: 0.75rem;
+  }
+
+  .container[data-theme="dark"] .card .cardContent .cardFact .highlighted,
+  .container[data-theme="light"] .card .cardContent .cardFact .highlighted {
+    font-size: 0.75rem;
+  }
+
+  .starNumber {
+    font-size: 0.625rem;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .cardTitle {
+    transition: none;
+  }
+
+  .card {
+    animation: none;
+  }
+}
+
+@media (prefers-contrast: high) {
+  .container[data-theme="light"] .card {
+    box-shadow: inset 4px 4px 8px #a3b1c6, inset -4px -4px 8px #ffffff,
+      0 0 0 2px #5e5e5e;
+  }
+
+  .container[data-theme="dark"] .card {
+    box-shadow: inset 8px 8px 16px #0d1021, inset -8px -8px 16px #272f59,
+      0 0 0 2px rgba(255, 255, 255, 0.2);
+  }
+}

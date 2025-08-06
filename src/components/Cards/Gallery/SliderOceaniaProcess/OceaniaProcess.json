@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "title": "User Persona",
+    "category": "user",
+    "image": "/images/UX/Oceania-Process/user/user1.webp",
+    "description": "Deep dive into our target users' needs, goals, and pain points"
+  },
+  {
+    "id": 2,
+    "title": "Brainstorming",
+    "category": "user",
+    "image": "/images/UX/Oceania-Process/user/user2.webp",
+    "description": "Creative sessions to explore innovative solutions and app mapping"
+  },
+  {
+    "id": 3,
+    "title": "User Journey Map",
+    "category": "user",
+    "image": "/images/UX/Oceania-Process/user/user3.webp",
+    "description": "Mapping the complete user experience from start to finish"
+  },
+  {
+    "id": 4,
+    "title": "User Research Insights",
+    "category": "user",
+    "image": "/images/UX/Oceania-Process/user/user4.webp",
+    "description": "Key findings and insights from user research activities"
+  },
+  {
+    "id": 5,
+    "title": "Wireframe 1",
+    "category": "wireframe",
+    "image": "/images/UX/Oceania-Process/wireframe/wireframe1.webp",
+    "description": "Initial blueprint focusing on the landing page structure"
+  },
+  {
+    "id": 6,
+    "title": "Wireframe 2",
+    "category": "wireframe",
+    "image": "/images/UX/Oceania-Process/wireframe/wireframe2.webp",
+    "description": "Wireframe development for the next step in the user flow"
+  },
+  {
+    "id": 7,
+    "title": "Wireframe 3",
+    "category": "wireframe",
+    "image": "/images/UX/Oceania-Process/wireframe/wireframe3.webp",
+    "description": "Incorporating statistics and data visualization in the app"
+  },
+  {
+    "id": 8,
+    "title": "Wireframe 4",
+    "category": "wireframe",
+    "image": "/images/UX/Oceania-Process/wireframe/wireframe4.webp",
+    "description": "Wireframing the shopping section and commerce features"
+  },
+  {
+    "id": 9,
+    "title": "Mockup 1",
+    "category": "mockup",
+    "image": "/images/UX/Oceania-Process/mockup/mockup1.webp",
+    "description": "Visualizing the whale scan functionality and user interface"
+  },
+  {
+    "id": 10,
+    "title": "Mockup 2",
+    "category": "mockup",
+    "image": "/images/UX/Oceania-Process/mockup/mockup2.webp",
+    "description": "Diving deeper into the whale tracking features and capabilities"
+  },
+  {
+    "id": 11,
+    "title": "Mockup 3",
+    "category": "mockup",
+    "image": "/images/UX/Oceania-Process/mockup/mockup3.webp",
+    "description": "Enhanced visualization of the shopping section pages"
+  },
+  {
+    "id": 12,
+    "title": "Mockup 4",
+    "category": "mockup",
+    "image": "/images/UX/Oceania-Process/mockup/mockup4.webp",
+    "description": "Dark mode mockup to enhance contrast for bright daylight usage"
+  }
+]

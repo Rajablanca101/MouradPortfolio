@@ -1,0 +1,428 @@
+/* Skip Content Link - matching Header styles */
+.skipContent {
+  position: fixed !important; /* Important to override any other styles */
+  left: -9999px !important; /* This hides it off-screen */
+  top: 20px !important; /* Position from top of viewport */
+  z-index: 99999 !important; /* Maximum z-index to ensure it's always on top */
+  padding: 12px 20px !important;
+  background-color: #000000 !important; /* Black background for contrast */
+  color: #ffffff !important; /* White text color */
+  text-decoration: none !important;
+  border-radius: 4px !important;
+  font-size: 12px !important; /* Slightly larger for better visibility */
+  font-weight: 600 !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, sans-serif !important; /* System font stack */
+  white-space: nowrap !important; /* Prevents text wrapping */
+  transition: none !important; /* Prevents animation when appearing */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important; /* Added shadow for better visibility */
+  display: block !important; /* Ensure it's displayed as block */
+  width: auto !important; /* Auto width based on content */
+  height: auto !important; /* Auto height based on content */
+  margin: 0 !important; /* Reset any margins */
+}
+
+/* Show skip link when focused (tab key pressed) */
+.skipContent:focus {
+  left: 5px !important; /* Position close to left edge with small margin */
+  outline-offset: 2px !important;
+}
+
+/* Remove focus effects for mouse clicks */
+.dataSourcesSection *:focus:not(:focus-visible)::after {
+  display: none !important;
+}
+
+/* Footer glow animation - specific to DataSourcesSection */
+@keyframes footerGlow {
+  0% {
+    outline-width: 0;
+    outline-offset: 0;
+    box-shadow: 0 0 0 rgba(29, 69, 199, 0), 0 0 0 rgba(29, 69, 199, 0);
+    transform: scale(0.98);
+  }
+  50% {
+    outline-width: 3px;
+    outline-offset: 8px;
+    box-shadow: 0 0 30px rgba(29, 69, 199, 0.7), 0 0 60px rgba(29, 69, 199, 0.4);
+    transform: scale(1.01);
+  }
+  100% {
+    outline-width: 3px;
+    outline-offset: 5px;
+    box-shadow: 0 0 20px rgba(29, 69, 199, 0.5), 0 0 40px rgba(29, 69, 199, 0.3);
+    transform: scale(1);
+  }
+}
+
+/* ===========================
+   FOCUS STATES - Matching Header Style
+   =========================== */
+/* Remove default outline for skip link */
+.skipContent:focus {
+  outline: none;
+}
+
+/* Hide bottom border focus when glowing */
+.glowing-focus:focus-visible::after,
+.dataSourcesToggle.glowing-focus:focus-visible::after {
+  display: none !important;
+}
+
+/* Screen reader only content */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Data Sources Section */
+.dataSourcesSection {
+  margin-top: 2rem;
+  padding: 2rem;
+  width: 80%;
+  margin: 0 auto;
+  margin-bottom: 10rem;
+  position: relative;
+  outline: none;
+}
+
+/* Remove all focus styles from the section container */
+.dataSourcesSection:focus {
+  outline: none !important;
+}
+
+.dataSourcesSection:focus-visible {
+  outline: none !important;
+}
+
+.dataSourcesSection:focus-visible::after {
+  display: none !important;
+}
+
+.dataSourcesWrapper {
+  max-width: 100%;
+  margin: 0;
+}
+
+/* Toggle button - matching FunFactsDesign */
+.dataSourcesToggle {
+  width: 400px;
+  margin: 0 auto;
+  font-size: 1rem;
+  font-weight: 300;
+  letter-spacing: 0.025em;
+  text-align: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  position: relative; /* For focus state positioning */
+}
+
+/* Remove focus effects for mouse clicks on toggle button */
+.dataSourcesToggle:focus:not(:focus-visible) {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  animation: none !important;
+  background: none !important;
+}
+
+/* Dark mode click focus protection */
+.dataSourcesToggleDark:focus:not(:focus-visible) {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  animation: none !important;
+  background: none !important;
+}
+
+/* Light mode click focus protection */
+.dataSourcesToggleLight:focus:not(:focus-visible) {
+  outline: none !important;
+  border: none !important;
+  box-shadow: 4px 4px 8px #a3b1c6, -4px -4px 8px #ffffff !important; /* Keep original shadow */
+  animation: none !important;
+  background: #e0e5ec !important; /* Keep original background */
+}
+
+/* ONLY keyboard focus (Tab navigation) shows glow effects */
+.dataSourcesToggle:focus-visible {
+  outline: none !important;
+  border: 2px solid #2563eb !important;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1), 0 0 20px rgba(37, 99, 235, 0.4),
+    0 0 40px rgba(37, 99, 235, 0.2), inset 0 0 15px rgba(37, 99, 235, 0.1) !important;
+  animation: glowPulse 2s ease-in-out infinite !important;
+  border-radius: 0.5rem !important;
+}
+
+/* Dark mode focus for toggle button - ONLY keyboard */
+body.dark-mode .dataSourcesToggle:focus-visible {
+  border: 2px solid #03eeff !important;
+  box-shadow: 0 0 0 4px rgba(3, 238, 255, 0.1), 0 0 20px rgba(3, 238, 255, 0.4),
+    0 0 40px rgba(3, 238, 255, 0.2), inset 0 0 15px rgba(3, 238, 255, 0.1) !important;
+  animation: glowPulseDark 2s ease-in-out infinite !important;
+}
+
+/* Maintain glow class for toggle button - programmatic glow effect */
+.dataSourcesToggle.maintainGlow {
+  outline: none !important;
+  border: 2px solid #2563eb !important;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1), 0 0 20px rgba(37, 99, 235, 0.4),
+    0 0 40px rgba(37, 99, 235, 0.2), inset 0 0 15px rgba(37, 99, 235, 0.1) !important;
+  animation: glowPulse 2s ease-in-out infinite !important;
+  border-radius: 0.5rem !important;
+}
+
+body.dark-mode .dataSourcesToggle.maintainGlow {
+  border: 2px solid #03eeff !important;
+  box-shadow: 0 0 0 4px rgba(3, 238, 255, 0.1), 0 0 20px rgba(3, 238, 255, 0.4),
+    0 0 40px rgba(3, 238, 255, 0.2), inset 0 0 15px rgba(3, 238, 255, 0.1) !important;
+  animation: glowPulseDark 2s ease-in-out infinite !important;
+}
+
+/* Remove the bottom border focus style for toggle button */
+.dataSourcesToggle:focus-visible::after {
+  display: none !important;
+}
+
+/* Extended glow effect when glowing-focus class is present */
+.dataSourcesToggle.glowing-focus {
+  animation: glowPulse 2.5s ease-in-out !important;
+}
+
+/* Dark mode focus for toggle button */
+.dataSourcesToggleDark:focus-visible::after {
+  background: #9f7aea;
+}
+
+.dataSourcesToggleDark {
+  color: #60a5fa;
+}
+
+.dataSourcesToggleDark:hover {
+  background-color: rgba(59, 130, 246, 0.1);
+}
+
+.dataSourcesToggleLight {
+  color: #2563eb;
+  background: #e0e5ec;
+  box-shadow: 4px 4px 8px #a3b1c6, -4px -4px 8px #ffffff;
+  font-weight: 500;
+}
+
+.dataSourcesToggleLight:hover {
+  background-color: #e0e5ec;
+  box-shadow: inset 2px 2px 4px #a3b1c6, inset -2px -2px 4px #ffffff;
+}
+
+.dataSourcesToggleExpanded {
+  margin-bottom: 1.5rem;
+}
+
+.dataSourcesArrow {
+  transition: transform 0.3s ease;
+  font-size: 0.875rem;
+}
+
+.dataSourcesArrowDark {
+  color: #60a5fa;
+}
+
+.dataSourcesArrowLight {
+  color: #2563eb;
+}
+
+.dataSourcesArrowExpanded {
+  transform: rotate(90deg);
+}
+
+/* Content area - matching FunFactsDesign typography */
+.dataSourcesContent {
+  display: none;
+  gap: 2rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  opacity: 0;
+  transition: all 0.3s ease;
+  margin: 0 auto 0.5em;
+}
+
+.dataSourcesContentDark {
+  color: rgb(184, 191, 255);
+}
+
+.dataSourcesContentLight {
+  color: rgb(71, 85, 105);
+}
+
+.dataSourcesContentExpanded {
+  display: grid;
+  opacity: 1;
+  max-height: 1000px;
+}
+
+.dataSourcesContentMobile {
+  grid-template-columns: 1fr;
+}
+
+.dataSourcesContentDesktop {
+  grid-template-columns: 1fr 1fr;
+}
+
+/* Heading styles - matching FunFactsDesign */
+.dataSourcesHeading {
+  font-size: 1rem;
+  margin: 0 0 0.5rem 0; /* Reduced from 0.75rem to 0.5rem */
+  color: rgb(118, 137, 243) !important; /* Cyan color for both light and dark modes */
+  font-weight: 500;
+}
+
+.dataSourcesHeadingDark {
+  color: rgb(112, 245, 255) !important;
+  font-weight: 500;
+}
+
+.dataSourcesHeadingLight {
+  color: #030303 !important;
+  font-weight: 500;
+}
+
+/* Paragraph styles - REDUCED SPACING */
+.dataSourcesParagraph {
+  margin: 0 0 0.35rem 0; /* Reduced from 0.75rem to 0.35rem */
+  font-weight: 400;
+  font-size: 10pt;
+  line-height: 1.8!important; /* Slightly tighter line height */
+}
+
+/* Add special styling for last paragraph in each section to avoid extra space */
+.dataSourcesParagraph:last-child {
+  margin-bottom: 0;
+}
+
+.dataSourcesParagraphDark {
+  color: #e9e9e9 !important; /* Changed to green to match chart metric values */
+}
+
+.dataSourcesParagraphLight {
+  color: #222222;
+}
+
+/* Strong text styles - matching FunFactsDesign */
+.footenotebold {
+  font-weight: bold;
+}
+
+.footenoteboldDark {
+  color: #9cabff;
+}
+
+.footenoteboldLight {
+  color: #2563eb;
+}
+
+/* ===========================
+   ANIMATIONS
+   =========================== */
+@keyframes focusSlideIn {
+  from {
+    width: 0;
+    opacity: 0;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  to {
+    width: 100%;
+    opacity: 1;
+    left: 0;
+    transform: translateX(0);
+  }
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1),
+      0 0 20px rgba(37, 99, 235, 0.4), 0 0 40px rgba(37, 99, 235, 0.2),
+      inset 0 0 15px rgba(37, 99, 235, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2),
+      0 0 30px rgba(37, 99, 235, 0.6), 0 0 50px rgba(37, 99, 235, 0.3),
+      inset 0 0 20px rgba(37, 99, 235, 0.15);
+  }
+}
+
+@keyframes glowPulseDark {
+  0%,
+  100% {
+    box-shadow: 0 0 0 4px rgba(3, 238, 255, 0.1),
+      0 0 20px rgba(3, 238, 255, 0.4), 0 0 40px rgba(3, 238, 255, 0.2),
+      inset 0 0 15px rgba(3, 238, 255, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(3, 238, 255, 0.2),
+      0 0 30px rgba(3, 238, 255, 0.6), 0 0 50px rgba(3, 238, 255, 0.3),
+      inset 0 0 20px rgba(3, 238, 255, 0.15);
+  }
+}
+
+/* ===========================
+   FALLBACK FOR BROWSERS WITHOUT :focus-visible
+   =========================== */
+@supports not selector(:focus-visible) {
+  .dataSourcesToggle:focus,
+  .skipContent:focus {
+    position: relative;
+  }
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .dataSourcesToggle {
+    font-size: 0.875rem;
+    width: auto;
+    max-width: 300px;
+    margin: 0 auto;
+    display: flex;
+  }
+
+  .dataSourcesToggleExpanded {
+    margin-bottom: 1rem;
+  }
+
+  .dataSourcesContent {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    font-size: 0.5rem;
+  }
+
+  .dataSourcesSection {
+    padding: 1rem;
+    margin-top: 0;
+    margin-bottom: 5rem;
+  }
+
+  /* Even tighter spacing on mobile */
+  .dataSourcesParagraph {
+    margin: 0 0 0.25rem 0; /* Even less space on mobile */
+  }
+
+  .dataSourcesHeading {
+    margin: 0 0 0.35rem 0; /* Less space under headings on mobile */
+  }
+}

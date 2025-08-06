@@ -1,0 +1,95 @@
+/* ChartsGrid.module.css */
+
+/* WCAG FIXES: Screen reader only content */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* WCAG FIXES: Charts section container */
+.chartsSection {
+  width: 93%;
+  margin: 0 auto;
+}
+
+/* Background colors for different modes */
+.chartsSectionDark {
+  background: transparent;
+}
+
+.chartsSectionLight {
+  /* background: #f9f9f9; */
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 0 auto;
+  width: 90%;
+  max-width: 1400px;
+  box-sizing: border-box;
+}
+
+/* Tablet - 2 columns */
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    width: calc(100% - 3rem);
+  }
+}
+
+/* Desktop - 3 columns */
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    width: calc(100% - 2rem);
+  }
+}
+
+/* Large screens */
+@media (min-width: 1280px) {
+  .grid {
+    gap: 1.5rem;
+    width: calc(100% - 3rem);
+  }
+}
+
+/* Extra large screens */
+@media (min-width: 1536px) {
+  .grid {
+    gap: 2rem;
+    margin: 2rem auto;
+    max-width: 1600px;
+  }
+}
+
+/* Ensure chart items don't break layout */
+.grid > * {
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* WCAG FIXES: Enhanced focus management for grid navigation */
+.grid:focus-within {
+  /* Subtle indication when grid contains focused elements */
+  outline: 1px solid transparent;
+}
+
+/* WCAG FIXES: High contrast mode support */
+@media (prefers-contrast: high) {
+  .grid {
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    padding: 0.5rem;
+  }
+}

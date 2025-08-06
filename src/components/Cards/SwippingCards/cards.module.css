@@ -1,0 +1,426 @@
+/* cards.module.css - Design cards and slider styles */
+
+/* ===========================
+   CARD SLIDER CONTAINER
+   =========================== */
+.sliderContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: visible;
+  padding: 0 60px;
+}
+
+/* Navigation Arrows */
+.navArrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.navArrow.left {
+  left: 0;
+}
+
+.navArrow.right {
+  right: 0;
+}
+
+.navArrow svg {
+  color: #9899f8;
+  width: 80%;
+}
+
+.navArrow:hover {
+  transform: translateY(-50%) scale(1.05);
+  background: rgba(103, 166, 254, 0.05);
+}
+
+/* Cards Container */
+.cardsContainer {
+  display: flex;
+  gap: 32px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 20px 0;
+  scroll-behavior: smooth;
+}
+
+.cardsContainer::-webkit-scrollbar {
+  display: none;
+}
+
+/* ===========================
+   DESIGN CARD
+   =========================== */
+.designCard {
+  border: 1px solid rgb(204, 204, 204);
+  flex-shrink: 0;
+  width: 320px;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  /* background-color: #f5f5f5; */
+}
+
+.designCard:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* Card Image */
+.imageContainer {
+  position: relative;
+  height: 240px;
+  overflow: hidden;
+  background-color: #f8f8f8;
+}
+
+.designImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.designCard:hover .designImage {
+  transform: scale(1.02);
+}
+
+/* Card Content */
+.cardContent {
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+}
+
+.designName {
+  font-size: 18px;
+  font-weight: 400;
+  color: #082574;
+  margin: 0 0 8px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+  text-transform: none !important;
+}
+
+.designClient {
+  font-size: 14px;
+  color: #999;
+  margin: 0 0 16px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 300;
+}
+
+/* Favorites Button */
+.favoritesButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px 0;
+  transition: all 0.3s ease;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  text-align: left;
+}
+
+.favoritesButton:hover {
+  transform: translateX(2px);
+}
+
+.favoritesButton:hover .favoritesIcon {
+  transform: scale(1.15);
+}
+
+.favoritesIcon.favorited {
+  color: #67a6fe;
+  fill: #67a6fe;
+}
+
+.favoritesIcon.unfavorited {
+  color: #929292;
+  fill: transparent;
+}
+
+.favoritesCount {
+  font-size: 13px;
+  color: #999;
+  font-weight: 300;
+}
+
+/* No Results Message */
+.noResultsMessage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 20px;
+  color: #666;
+  min-height: 200px;
+  width: 100%;
+}
+
+.noResultsMessage p {
+  margin: 8px 0;
+  font-size: 16px;
+  font-weight: 300;
+}
+
+.noResultsMessage p:first-child {
+  font-size: 18px;
+  font-weight: 400;
+  color: #555;
+}
+
+/* ===========================
+   MOBILE SWIPE INDICATOR
+   =========================== */
+.swipeIndicatorOverlay {
+  display: none;
+}
+
+.swipeHand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 50%;
+  animation: swipeGesture 2s ease-in-out infinite;
+}
+
+.swipeHand svg {
+  color: white;
+  transform: rotate(-90deg);
+}
+
+/* ===========================
+   DARK MODE - CARDS
+   =========================== */
+.darkMode .navArrow svg {
+  color: #979af4;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+}
+
+.darkMode .designCard {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3),
+    0 2px 4px -1px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.darkMode .imageContainer {
+  background-color: #fafafa;
+}
+
+.darkMode .cardContent {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.darkMode .designName {
+  color: #afaeff;
+  font-weight: 400;
+}
+
+.darkMode .designClient {
+  color: #888;
+}
+
+.darkMode .favoritesIcon.favorited {
+  color: #67a6fe;
+  fill: #67a6fe;
+}
+
+.darkMode .favoritesIcon.unfavorited {
+  color: #67a6fe;
+  fill: transparent;
+}
+
+.darkMode .favoritesCount {
+  color: #cdced6;
+  font-weight: 400;
+}
+
+.darkMode .noResultsMessage {
+  color: #999;
+}
+
+.darkMode .noResultsMessage p:first-child {
+  color: #bbb;
+}
+
+.darkMode .swipeHand {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.darkMode .swipeHand svg {
+  color: #ffffff;
+}
+
+/* ===========================
+   RESPONSIVE DESIGN - CARDS
+   =========================== */
+
+/* Large tablets and small desktops */
+@media (max-width: 1024px) {
+  .sliderContainer {
+    padding: 0 50px;
+  }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+  .sliderContainer {
+    padding: 0;
+  }
+
+  .navArrow {
+    display: none;
+  }
+
+  .cardsContainer {
+    gap: 20px;
+    padding: 16px 0;
+  }
+
+  .designCard {
+    width: 280px;
+  }
+
+  .imageContainer {
+    height: 200px;
+  }
+
+  .cardContent {
+    padding: 20px;
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 480px) {
+  .sliderContainer {
+    padding: 0;
+    margin: 0;
+  }
+
+  .cardsContainer {
+    gap: 16px;
+    padding: 12px 5%;
+    scroll-snap-type: x mandatory;
+  }
+
+  .designCard {
+    width: 90vw;
+    scroll-snap-align: center;
+  }
+
+  .swipeIndicatorOverlay {
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 5;
+    animation: fadeInOut 2s ease-in-out;
+  }
+
+  .designCard:hover {
+    transform: none;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  .designCard:hover .designImage {
+    transform: none;
+  }
+
+  .imageContainer {
+    height: 180px;
+  }
+
+  .cardContent {
+    padding: 16px;
+  }
+
+  .designName {
+    font-size: 16px;
+    text-align: left;
+  }
+
+  .designClient {
+    font-size: 13px;
+  }
+
+  .favoritesButton {
+    font-size: 12px;
+  }
+
+  .noResultsMessage {
+    padding: 40px 20px;
+    min-height: 150px;
+  }
+
+  .noResultsMessage p {
+    font-size: 14px;
+  }
+
+  .noResultsMessage p:first-child {
+    font-size: 16px;
+  }
+}
+
+/* Landscape orientation on mobile */
+@media (max-height: 600px) and (orientation: landscape) {
+  .imageContainer {
+    height: 140px;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .cardsContainer,
+  .designCard,
+  .navArrow {
+    transition: none;
+  }
+
+  .cardsContainer,
+  .designCard {
+    animation: none;
+  }
+}

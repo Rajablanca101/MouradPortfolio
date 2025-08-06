@@ -1,0 +1,490 @@
+/* ===================================
+   COMMON ART BANNER STYLES
+   Shared styles for all art components
+   =================================== */
+
+/* Base Container Styles */
+.container {
+  display: flex;
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  opacity: 0;
+  background: transparent;
+  padding: 2rem 1rem;
+  transition: opacity 0.6s ease-out;
+  margin-bottom: 15rem;
+  min-height: 400px;
+}
+
+.container.inView {
+  opacity: 1;
+}
+
+/* Image Section Base */
+.container .imageSection {
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+  opacity: 1;
+  transition: none;
+  flex-shrink: 0;
+}
+
+/* Image Base Styles */
+.container .imageSection .image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.95) contrast(1.1);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  background: transparent;
+  transform: scale(1.2);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.container .imageSection .image:hover {
+  filter: brightness(1.05) contrast(1.15);
+  transform: scale(1.02);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Text Section Base */
+.container .textSection {
+  background: transparent;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  text-align: left;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Title Styles - UNIFIED */
+.container .textSection .title {
+  font-size: 1.8rem;
+  font-weight: 300;
+  margin: 0 0 0.5rem 0;
+  padding: 0;
+  letter-spacing: 0.5px;
+  opacity: 0;
+  transform: translateY(30px);
+  background: transparent;
+  color: #4e5198;
+}
+
+/* Subtitle Styles - UNIFIED */
+.container .textSection .subtitle {
+  font-weight: 300;
+  font-size: 1.1rem;
+  margin: 0 0 1.5rem 0;
+  padding: 0;
+  opacity: 0;
+  transform: translateY(20px);
+  color: #666666;
+}
+
+/* Decorative Line */
+.container .textSection .decorativeLine {
+  width: 3rem;
+  height: 2px;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  background-color: #cccccc;
+  transition: all 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* Decorative Line Animation */
+.container .textSection.animate .decorativeLine {
+  opacity: 1;
+  transform: scaleX(1);
+  transition-delay: 1.4s;
+}
+
+/* Text Content */
+.container .textSection .textContent,
+.container .textSection .description {
+  line-height: 1.8;
+  font-size: 1rem;
+  font-weight: 300;
+  margin: 0;
+  opacity: 0;
+  transform: translateY(40px);
+  background: transparent;
+  color: #2d2d2d;
+}
+
+/* ===================
+   COMMON ANIMATIONS
+   =================== */
+
+/* Container Zoom Out Animation */
+@keyframes containerZoomOut {
+  0% {
+    opacity: 0;
+    transform: scale(1.2);
+  }
+  20% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Text Section Fade In */
+@keyframes textSectionFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Title Slide In */
+@keyframes titleSlideIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Text Content Slide In */
+@keyframes textContentSlideIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Image Zoom Out */
+@keyframes imageZoomOut {
+  0% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Image Section Reveal - for column layouts */
+@keyframes imageSectionReveal {
+  0% {
+    opacity: 0;
+    transform: scale(1.3) translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Text Slide In - for row layouts */
+@keyframes textSlideIn {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Image Slide In - for row layouts */
+@keyframes imageSlideIn {
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* Apply animations when in view */
+.container .textSection.animate {
+  animation: textSectionFadeIn 1.2s ease-out 0.8s forwards;
+}
+
+.container .textSection.animate .title {
+  animation: titleSlideIn 1.2s cubic-bezier(0.4, 0, 0.2, 1) 1s forwards;
+}
+
+.container .textSection.animate .subtitle {
+  animation: titleSlideIn 1.2s cubic-bezier(0.4, 0, 0.2, 1) 1.2s forwards;
+}
+
+.container .textSection.animate .textContent,
+.container .textSection.animate .description {
+  animation: textContentSlideIn 1.5s cubic-bezier(0.4, 0, 0.2, 1) 1.5s forwards;
+}
+
+.container .imageSection.animate .image {
+  animation: imageZoomOut 3s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
+}
+
+/* ===================
+   THEME SUPPORT
+   =================== */
+
+/* Light mode (default) */
+.container {
+  color: #2d2d2d;
+}
+
+.container .textSection .title {
+  color: #4e5198;
+}
+
+.container .textSection .subtitle {
+  color: #666666;
+}
+
+.container .textSection .textContent,
+.container .textSection .description {
+  color: #2d2d2d;
+}
+
+.container .textSection .decorativeLine {
+  background-color: #cccccc;
+}
+
+/* Dark mode - using data attribute selector with higher specificity */
+.container[data-theme="dark"] {
+  color: #e5e7eb;
+}
+
+.container[data-theme="dark"] .textSection .title {
+  color: #b9b6fe;
+}
+
+.container[data-theme="dark"] .textSection .subtitle {
+  color: #9ca3af;
+}
+
+.container[data-theme="dark"] .textSection .textContent,
+.container[data-theme="dark"] .textSection .description {
+  color: #e5e7eb;
+}
+
+.container[data-theme="dark"] .textSection .decorativeLine {
+  background-color: #666666;
+}
+
+/* ===================
+   NO ANIMATION STATES
+   =================== */
+
+.container.noAnimation,
+.container[data-animation-paused="true"] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.container.noAnimation .imageSection,
+.container[data-animation-paused="true"] .imageSection {
+  opacity: 1;
+  transform: scale(1) translateX(0) translateY(0);
+  animation: none;
+  transition: none;
+}
+
+.container.noAnimation .imageSection .image,
+.container[data-animation-paused="true"] .imageSection .image {
+  transform: scale(1);
+  animation: none;
+  transition: filter 0.3s ease;
+}
+
+.container.noAnimation .textSection,
+.container[data-animation-paused="true"] .textSection {
+  opacity: 1;
+  transform: translateY(0) translateX(0);
+  animation: none;
+  transition: none;
+}
+
+.container.noAnimation .textSection .title,
+.container[data-animation-paused="true"] .textSection .title,
+.container.noAnimation .textSection .subtitle,
+.container[data-animation-paused="true"] .textSection .subtitle,
+.container.noAnimation .textSection .textContent,
+.container[data-animation-paused="true"] .textSection .textContent,
+.container.noAnimation .textSection .description,
+.container[data-animation-paused="true"] .textSection .description {
+  opacity: 1;
+  transform: translateY(0);
+  animation: none;
+  transition: color 0.3s ease, letter-spacing 0.3s ease;
+}
+
+.container.noAnimation .textSection .decorativeLine,
+.container[data-animation-paused="true"] .textSection .decorativeLine {
+  opacity: 1;
+  width: 3rem;
+  transform: scaleX(1);
+  animation: none;
+  transition: none;
+}
+
+/* ===================
+   HOVER EFFECTS
+   =================== */
+
+.container:hover .textSection .title {
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+.container:hover .textSection .textContent,
+.container:hover .textSection .description {
+  transition: color 0.3s ease;
+}
+
+/* ===================
+   RESPONSIVE DESIGN
+   =================== */
+
+@media (max-width: 1024px) {
+  .container {
+    width: 95%;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    width: 95%;
+    padding: 1rem;
+    min-height: auto;
+  }
+
+  .container .textSection {
+    text-align: center;
+    padding-right: 0;
+    padding-bottom: 2rem;
+    transform: translateY(40px);
+  }
+
+  .container .textSection .decorativeLine {
+    margin: 0 auto 1.5rem auto;
+    transform-origin: center;
+  }
+
+  .container .textSection .title {
+    font-size: 1.6rem;
+  }
+
+  .container .textSection .subtitle {
+    font-size: 1rem;
+  }
+
+  .container .textSection .textContent,
+  .container .textSection .description {
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .container .imageSection {
+    width: 100%;
+    height: auto;
+    padding-left: 0;
+    padding-right: 0;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .container .textSection .title {
+    font-size: 1.4rem;
+  }
+
+  .container .textSection .textContent,
+  .container .textSection .description {
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  .container .imageSection {
+    max-width: 100%;
+  }
+}
+
+/* ===================
+   COMPONENT SPECIFIC OVERRIDES
+   =================== */
+
+/* Container - centered column layout - INCREASED BY 20% */
+.container {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 960px;
+  min-height: 100vh;
+}
+
+/* Image Section - specific dimensions - INCREASED BY 20% */
+.imageSection {
+  width: 840px;
+  height: 420px;  /* Maintained the wider aspect ratio */
+  margin-bottom: 3rem;
+  transform: scale(1.3) translateY(30px);
+}
+
+.imageSection.animate {
+  animation: imageSectionReveal 2.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* ===================
+   NO ANIMATION STATES - Component Specific
+   =================== */
+
+.container.noAnimation .decorativeLine,
+.container[data-animation-paused="true"] .decorativeLine {
+  transform: scaleX(1);
+}
+
+/* ===================
+   RESPONSIVE DESIGN - Component Specific
+   =================== */
+
+@media (max-width: 768px) {
+  .imageSection {
+    max-width: 720px;
+    aspect-ratio: 2/1;  /* Wider aspect ratio */
+    margin-bottom: 2rem;
+  }
+
+  .title {
+    font-size: 1.75rem;
+  }
+}
+
+/* Image Wrapper for Next.js Image Component */
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.imageWrapper:hover {
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Update the existing image styles to work with the wrapper */
+/* Replace the existing .container .imageSection .image and hover styles with: */
+.container .imageSection .image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.95) contrast(1.1);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  background: transparent;
+  transform: scale(1.2);
+}
+
+.container .imageSection .imageWrapper:hover .image {
+  filter: brightness(1.05) contrast(1.15);
+  transform: scale(1.02);
+}

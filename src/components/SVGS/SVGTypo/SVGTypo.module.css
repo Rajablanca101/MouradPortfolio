@@ -1,0 +1,56 @@
+.svgTypo {
+  width: 70%;
+  max-width: 100%;
+  margin: 0 auto 10rem;
+  opacity: 1;
+  transition: opacity 0.3s ease-in-out;
+  /* background-color: red; */
+
+  margin-bottom: 20rem;
+}
+
+.svgObject,
+.svgImage {
+  width: 70%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Desktop styles */
+@media (min-width: 768px) {
+  .svgTypo {
+    width: 80%;
+  }
+}
+
+/* Animation control for CSS animations */
+.svgTypo:not(.animate) svg * {
+  animation-play-state: paused;
+}
+
+.svgTypo.animate svg * {
+  animation-play-state: running;
+}
+
+/* SMIL animation control */
+.svgTypo:not(.animate) svg animate,
+.svgTypo:not(.animate) svg animateTransform,
+.svgTypo:not(.animate) svg animateMotion {
+  display: none;
+}
+
+/* Mobile styles */
+@media (max-width: 500px) {
+  .svgTypo {
+    width: 100%;
+  }
+  
+  .svgObject,
+  .svgImage {
+    width: 90%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+}

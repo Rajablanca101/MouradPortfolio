@@ -1,0 +1,200 @@
+/* ===================================
+   DYNAMIC BOX HOME STYLES
+   =================================== */
+
+/* Main Container */
+
+.container {
+  position: relative;
+  max-width: 65%;
+  margin: 16.1rem auto 0 auto;
+  padding: 2rem 4rem 4rem 4rem;
+  background-color: rgb(252, 99, 99);
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.1),
+    rgba(255, 255, 255, 0.1) 2px,
+    transparent 2px,
+    transparent 10px
+  );
+  color: rgb(252, 99, 99);
+  text-align: left;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+}
+
+/* Dark Mode Container */
+.containerDark {
+  background-color: rgb(92, 98, 255);
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.1),
+    rgba(255, 255, 255, 0.1) 2px,
+    transparent 2px,
+    transparent 10px
+  );
+}
+
+.container::before {
+  content: "★";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: -3.7rem;
+  font-size: 10.2rem;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #019e38;
+  line-height: 1;
+  -webkit-text-stroke: 5px white;
+}
+
+/* Dark Mode Star */
+.containerDark::before {
+  color: rgb(0, 1, 73);
+}
+
+.heading {
+  margin: 100px 0 2rem 0;
+  width: 100%;
+  color: rgb(12, 20, 60) !important;
+  font-size: 2.8rem !important;
+  font-weight: 500 !important;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  word-break: break-word;
+  white-space: normal;
+  text-transform: uppercase;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.03rem;
+  margin-top: 4rem;
+  padding-top: 4rem;
+}
+
+/* Dark Mode Heading */
+.headingDark {
+  color: rgb(255, 255, 255);
+  padding-top: 4rem;
+}
+
+/* Higher specificity for dark mode heading to ensure color override */
+.containerDark .headingDark {
+  color: rgb(255, 255, 255);
+}
+
+/* Even higher specificity if needed */
+main.container.containerDark h1.heading.headingDark {
+  color: rgb(255, 255, 255) !important;
+}
+
+/* Alternative dark mode heading color */
+.headingDarkAlt {
+  color: #ffad14;
+}
+
+.paragraph {
+  margin: 1rem 0 0 0;
+  font-size: 1.7rem;
+  line-height: 1.6;
+  font-weight: 200;
+  color: white;
+}
+
+/* ===================================
+   TYPEWRITER STYLES
+   =================================== */
+
+.typewriterText {
+  color: rgb(9, 5, 33);
+  font-size: 2.4rem !important;
+}
+
+.cursor {
+  animation: blinkCaret 1.5s step-end infinite;
+  color: white;
+  display: inline-block;
+}
+
+/* ===================================
+   ANIMATIONS
+   =================================== */
+
+@keyframes blinkCaret {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ===================================
+   MEDIA QUERIES
+   =================================== */
+
+/* Large screens */
+@media (max-width: 2200px) {
+  .heading {
+    font-size: 3.3rem;
+  }
+}
+
+/* Medium screens */
+@media (max-width: 900px) {
+  .container {
+    padding: 2rem;
+    max-width: 85%;
+  }
+
+  .heading {
+    font-size: 1.3rem;
+    margin: 50px 0 2rem 0;
+  }
+
+  .container::before {
+    font-size: 3.5rem;
+    top: -6rem;
+  }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+  .container {
+    padding: 10px;
+    margin-bottom: 3rem;
+    width: 90%;
+  }
+
+  .heading {
+    margin: 100px 0 2rem 0;
+    font-size: 1.8rem;
+  }
+
+  .container::before {
+    font-size: 8rem;
+    top: -2.9rem;
+  }
+
+  .paragraph {
+    font-size: 1.2rem;
+    padding: 1rem;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+  }
+
+  /* Higher specificity for reduced motion */
+  .container .heading .typewriterText .cursor {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+  }
+}

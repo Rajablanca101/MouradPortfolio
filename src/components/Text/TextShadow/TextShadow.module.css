@@ -1,0 +1,56 @@
+.boldtext{
+  background-color: red;
+  /* padding: 2rem; */
+}
+
+.gradientText {
+  font-size: 11rem;
+  font-family: Impact, sans-serif;
+  font-weight: 500;
+  margin: 0;
+  background: linear-gradient(90deg, #5c62fe, #9fc7ff, #5c62fe);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 0.83;
+  text-align: left;
+  letter-spacing: -0.02em;
+  width: 60%;
+  margin: 0 auto;
+  margin-top: 16rem;
+  margin-bottom: 16rem;
+}
+
+/* Responsive font sizes */
+@media (max-width: 1400px) {
+  .gradientText {
+    font-size: 9rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .gradientText {
+    font-size: 7rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .gradientText {
+    font-size: 5rem;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .gradientText {
+    font-size: 3.5rem;
+    width: 80%;
+    /* text-align: center; */
+    margin-top: 10rem;
+    margin-bottom: 10rem;
+  }
+  
+  .boldtext {
+    margin: 0 auto;
+  }
+}

@@ -1,0 +1,1214 @@
+/* DesignSwippingCards.module.css - Clean Focus Management */
+
+/* ===========================
+   ACCESSIBILITY UTILITIES
+   =========================== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link styles matching Header component */
+.skipContent {
+  position: fixed !important;
+  left: -9999px !important;
+  top: 20px !important;
+  z-index: 99999 !important;
+  padding: 12px 20px !important;
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  border-radius: 4px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, sans-serif !important;
+  white-space: nowrap !important;
+  transition: none !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important;
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+}
+
+/* Show skip link when focused (tab key pressed) */
+.skipContent:focus {
+  left: 5px !important;
+  outline-offset: 2px !important;
+}
+
+/* ===========================
+   OVERRIDE GLOBAL FOCUS STYLES FROM APP.CSS
+   =========================== */
+/* Block ALL focus indicators from App.css for the app container */
+.appContainer::after,
+.appContainer:focus::after,
+.appContainer:focus-visible::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* ===========================
+   APP CONTAINER FOCUS GLOW
+   =========================== */
+/* Default state - ensure no glow */
+.appContainer {
+  border: 2px solid transparent !important;
+  box-shadow: none !important;
+}
+
+/* CRITICAL: Only show glow for keyboard focus when tabIndex exists */
+.appContainer[tabindex]:focus-visible {
+  outline: none !important;
+  border: 2px solid #2563eb !important;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1), 0 0 20px rgba(37, 99, 235, 0.4),
+    0 0 40px rgba(37, 99, 235, 0.2), inset 0 0 15px rgba(37, 99, 235, 0.1) !important;
+  animation: glowPulse 2s ease-in-out infinite !important;
+  border-radius: 0.5rem !important;
+}
+
+.darkMode.appContainer[tabindex]:focus-visible {
+  outline: none !important;
+  border: 2px solid #03eeff !important;
+  box-shadow: 0 0 0 4px rgba(3, 238, 255, 0.1), 0 0 20px rgba(3, 238, 255, 0.4),
+    0 0 40px rgba(3, 238, 255, 0.2), inset 0 0 15px rgba(3, 238, 255, 0.1) !important;
+  animation: glowPulseDark 2s ease-in-out infinite !important;
+  border-radius: 0.5rem !important;
+}
+
+/* Block ALL focus styles when no tabindex */
+.appContainer:not([tabindex]):focus,
+.appContainer:not([tabindex]):focus-visible {
+  outline: none !important;
+  border: 2px solid transparent !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+
+/* Regular :focus (mouse click) gets no styles */
+.appContainer:focus:not(:focus-visible) {
+  outline: none !important;
+  border: 2px solid transparent !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+
+/* Class to maintain glow effect programmatically (for skip links) */
+.appContainer.maintainGlow,
+.appContainer.forceShowGlow {
+  outline: none !important;
+  border: 2px solid #2563eb !important;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1), 0 0 20px rgba(37, 99, 235, 0.4),
+    0 0 40px rgba(37, 99, 235, 0.2), inset 0 0 15px rgba(37, 99, 235, 0.1) !important;
+  animation: glowPulse 2s ease-in-out infinite !important;
+  border-radius: 0.5rem !important;
+}
+
+.darkMode.appContainer.maintainGlow,
+.darkMode.appContainer.forceShowGlow {
+  outline: none !important;
+  border: 2px solid #03eeff !important;
+  box-shadow: 0 0 0 4px rgba(3, 238, 255, 0.1), 0 0 20px rgba(3, 238, 255, 0.4),
+    0 0 40px rgba(3, 238, 255, 0.2), inset 0 0 15px rgba(3, 238, 255, 0.1) !important;
+  animation: glowPulseDark 2s ease-in-out infinite !important;
+  border-radius: 0.5rem !important;
+}
+
+/* Ensure no focus on general focus */
+.appContainer:focus {
+  outline: none !important;
+  border: 2px solid transparent !important;
+}
+
+/* Glow animations */
+@keyframes glowPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1),
+      0 0 20px rgba(37, 99, 235, 0.4), 0 0 40px rgba(37, 99, 235, 0.2),
+      inset 0 0 15px rgba(37, 99, 235, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2),
+      0 0 30px rgba(37, 99, 235, 0.6), 0 0 50px rgba(37, 99, 235, 0.3),
+      inset 0 0 20px rgba(37, 99, 235, 0.15);
+  }
+}
+
+@keyframes glowPulseDark {
+  0%,
+  100% {
+    box-shadow: 0 0 0 4px rgba(3, 238, 255, 0.1),
+      0 0 20px rgba(3, 238, 255, 0.4), 0 0 40px rgba(3, 238, 255, 0.2),
+      inset 0 0 15px rgba(3, 238, 255, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(3, 238, 255, 0.2),
+      0 0 30px rgba(3, 238, 255, 0.6), 0 0 50px rgba(3, 238, 255, 0.3),
+      inset 0 0 20px rgba(3, 238, 255, 0.15);
+  }
+}
+
+@keyframes focusSlideIn {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+  to {
+    width: 100%;
+    opacity: 1;
+  }
+}
+
+/* ===========================
+   MAIN LAYOUT
+   =========================== */
+.appContainer {
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, sans-serif;
+  width: 85%;
+  margin: 0 auto;
+  max-width: 100vw;
+  padding: 40px 20px;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  margin-bottom: 15rem;
+  position: relative;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 0.5rem;
+  /* Add a transparent border by default to prevent layout shift */
+  border: 2px solid transparent;
+  /* Make sure the container can receive focus */
+  outline: none;
+  /* Ensure no box-shadow by default */
+  box-shadow: none;
+}
+
+/* Focus glow container wrapper */
+.focusGlowContainer {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ===========================
+   HEADER SECTION
+   =========================== */
+.headerSection {
+  max-width: 1200px;
+  margin: 0 auto 60px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.mainTitle {
+  font-size: 2rem;
+  font-weight: 400;
+  color: #f86868;
+  margin-bottom: 12px;
+  letter-spacing: -0.02em;
+}
+
+.mainSubtitle {
+  font-size: 20px;
+  color: #292929;
+  margin-bottom: 48px;
+  font-weight: 300;
+}
+
+/* ===========================
+   TAB NAVIGATION
+   =========================== */
+.tabsContainer {
+  display: flex;
+  gap: 0;
+  background-color: transparent;
+  padding: 0;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  box-sizing: border-box;
+}
+
+.tabsContainer::-webkit-scrollbar {
+  display: none;
+}
+
+.tabButton {
+  padding: 16px 32px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  outline: none;
+  background-color: transparent;
+  color: #353535;
+  font-size: 16px;
+  font-weight: 300;
+  cursor: pointer;
+  position: relative;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin: 0;
+  transition: color 0.2s ease;
+}
+
+.tabButton::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  transition: width 0.3s ease-out;
+}
+
+.tabButton:hover {
+  color: #314ce2;
+}
+
+.tabButton.active {
+  color: #314ce2;
+  font-weight: 400;
+}
+
+.tabButton.active::after {
+  width: 70%;
+  animation: slideIn 0.3s ease-out;
+}
+
+/* ===========================
+   CARD SLIDER CONTAINER
+   =========================== */
+.sliderContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: visible;
+  padding: 0 60px;
+}
+
+/* Navigation Arrows */
+.navArrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.navArrow.left {
+  left: 0;
+}
+
+.navArrow.right {
+  right: 0;
+}
+
+.navArrow svg {
+  color: #9899f8;
+  width: 80%;
+}
+
+.navArrow:hover {
+  transform: translateY(-50%) scale(1.05);
+  background: rgba(103, 166, 254, 0.05);
+}
+
+/* Cards Container */
+.cardsContainer {
+  display: flex;
+  gap: 32px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 20px 0;
+  scroll-behavior: smooth;
+}
+
+.cardsContainer::-webkit-scrollbar {
+  display: none;
+}
+
+/* ===========================
+   DESIGN CARD
+   =========================== */
+.designCard {
+  /* border: 1px solid rgb(96, 97, 161); */
+  flex-shrink: 0;
+  width: 320px;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  /* background-color: #f5f5f5; */
+}
+
+.designCard:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* Card Image */
+.imageContainer {
+  position: relative;
+  height: 240px;
+  overflow: hidden;
+  background-color: #f8f8f8;
+}
+
+.designImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.designCard:hover .designImage {
+  transform: scale(1.02);
+}
+
+/* Card Content */
+.cardContent {
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+}
+
+.designName {
+  font-size: 18px;
+  font-weight: 400;
+  color: #9ab5ff !important;
+  margin: 0 0 8px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-transform: capitalize;
+  letter-spacing: -0.01em;
+}
+
+.designClient {
+  font-size: 14px;
+  color: #999;
+  margin: 0 0 16px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 300;
+}
+
+/* Favorites Button */
+.favoritesButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px 0;
+  transition: all 0.3s ease;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  text-align: left;
+}
+
+.favoritesButton:hover {
+  transform: translateX(2px);
+}
+
+.favoritesButton:hover .favoritesIcon {
+  transform: scale(1.15);
+}
+
+.favoritesIcon.favorited {
+  color: #67a6fe;
+  fill: #67a6fe;
+}
+
+.favoritesIcon.unfavorited {
+  color: #929292;
+  fill: transparent;
+}
+
+.favoritesCount {
+  font-size: 13px;
+  color: #999;
+  font-weight: 300;
+}
+
+/* ===========================
+   SEARCH SECTION
+   =========================== */
+.searchSectionCompact {
+  max-width: 1200px;
+  margin: 32px auto 0 auto;
+  padding: 0;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.searchTitleCompact {
+  font-size: 20px;
+  font-weight: 450;
+  color: #4753c4;
+  margin-bottom: 16px;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+
+.searchInputContainerCompact {
+  margin-bottom: 0;
+  max-width: 600px;
+  width: 100%;
+}
+
+.searchInputCompact {
+  width: 100%;
+  padding: 12px 0;
+  border: none;
+  border-bottom: 1px solid #a8a8a8;
+  border-radius: 0;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.3s ease;
+  box-sizing: border-box;
+  background-color: transparent;
+  font-weight: 300;
+  color: #333;
+}
+
+.searchInputCompact::placeholder {
+  color: #bbb;
+  font-weight: 300;
+  opacity: 1;
+}
+
+.searchInputCompact:focus {
+  border-bottom: 2px solid transparent;
+  background-image: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 2px;
+  background-position: 0 100%;
+  transition: all 0.3s ease;
+}
+
+.searchInputCompact:focus::placeholder {
+  color: #999;
+  transform: translateY(-2px);
+  transition: transform 0.3s ease;
+}
+
+/* Search Results */
+.searchResultsInfo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 16px;
+  width: 100%;
+  max-width: 600px;
+}
+
+.resultsCount {
+  font-size: 14px;
+  color: #999;
+  margin: 0;
+}
+
+.noResults {
+  color: #666;
+  font-style: italic;
+}
+
+.clearFiltersButton {
+  padding: 8px 16px;
+  background-color: transparent;
+  border: 1px solid #e8e8e8;
+  border-radius: 0;
+  font-size: 12px;
+  color: #999;
+  cursor: pointer;
+  font-weight: 300;
+  transition: all 0.3s ease;
+}
+
+.clearFiltersButton:hover {
+  border-color: #f86868;
+  color: #f86868;
+}
+
+/* No Results Message */
+.noResultsMessage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 20px;
+  color: #666;
+  min-height: 200px;
+  width: 100%;
+}
+
+.noResultsMessage p {
+  margin: 8px 0;
+  font-size: 16px;
+  font-weight: 300;
+}
+
+.noResultsMessage p:first-child {
+  font-size: 18px;
+  font-weight: 400;
+  color: #555;
+}
+
+/* ===========================
+   MODAL
+   =========================== */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.95);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  padding: 40px;
+}
+
+.modalOverlay:focus {
+  outline: none;
+}
+
+.modalImageWrapper {
+  position: relative;
+  display: inline-block;
+  max-width: 90vw;
+  max-height: 90vh;
+}
+
+.modalImage {
+  width: 100%;
+  height: 100%;
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 0;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  display: block;
+}
+
+.modalCloseButton {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 1001;
+}
+
+.modalCloseButton:hover {
+  transform: scale(1.1);
+}
+
+/* ===========================
+   MOBILE SWIPE INDICATOR
+   =========================== */
+.swipeIndicatorOverlay {
+  display: none;
+}
+
+.swipeHand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 50%;
+  animation: swipeGesture 2s ease-in-out infinite;
+}
+
+.swipeHand svg {
+  color: white;
+  transform: rotate(-90deg);
+}
+
+/* ===========================
+   DARK MODE STYLES
+   =========================== */
+
+.darkMode .mainTitle {
+  color: #7efe89;
+}
+
+.darkMode .mainSubtitle {
+  color: #d0d0d0;
+}
+
+.darkMode .tabsContainer {
+  border-bottom-color: #444;
+}
+
+.darkMode .tabButton {
+  color: #a5a5a5;
+}
+
+.darkMode .tabButton:hover {
+  color: #7efe89;
+}
+
+.darkMode .tabButton.active {
+  color: #ffffff;
+}
+
+.darkMode .tabButton.active::after {
+  background: linear-gradient(90deg, #9f7aea 0%, #6b46c1 100%);
+}
+
+.darkMode .navArrow svg {
+  color: #979af4;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+}
+
+.darkMode .designCard {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3),
+    0 2px 4px -1px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.darkMode .imageContainer {
+  background-color: #fafafa;
+}
+
+.darkMode .cardContent {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.darkMode .designName {
+  color: #afaeff;
+  font-weight: 400;
+}
+
+.darkMode .designClient {
+  color: #888;
+}
+
+.darkMode .favoritesIcon.favorited {
+  color: #67a6fe;
+  fill: #67a6fe;
+}
+
+.darkMode .favoritesIcon.unfavorited {
+  color: #67a6fe;
+  fill: transparent;
+}
+
+.darkMode .favoritesCount {
+  color: #cdced6;
+  font-weight: 400;
+}
+
+.darkMode .searchTitleCompact {
+  color: #8d8bff !important;
+}
+
+.darkMode .searchInputCompact {
+  color: #a0a0a0;
+  border-bottom-color: #666;
+}
+
+.darkMode .searchInputCompact::placeholder {
+  color: #9c9c9c;
+}
+
+.darkMode .searchInputCompact:focus {
+  background-image: linear-gradient(90deg, #9f7aea 0%, #6b46c1 100%);
+}
+
+.darkMode .resultsCount {
+  color: #b0b0b0;
+}
+
+.darkMode .noResults {
+  color: #888;
+}
+
+.darkMode .noResultsMessage {
+  color: #999;
+}
+
+.darkMode .noResultsMessage p:first-child {
+  color: #bbb;
+}
+
+.darkMode .clearFiltersButton {
+  border-color: #666;
+  color: #aaa;
+}
+
+.darkMode .clearFiltersButton:hover {
+  border-color: #ff7b7b;
+  color: #ff7b7b;
+}
+
+.darkMode .swipeHand {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.darkMode .swipeHand svg {
+  color: #ffffff;
+}
+
+/* ===========================
+   ANIMATIONS
+   =========================== */
+@keyframes slideIn {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+  to {
+    width: 70%;
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInOut {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes swipeGesture {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-20px);
+  }
+  75% {
+    transform: translateX(20px);
+  }
+}
+
+/* ===========================
+   RESPONSIVE DESIGN
+   =========================== */
+
+/* Large tablets and small desktops */
+@media (max-width: 1024px) {
+  .searchInputContainerCompact {
+    width: 500px;
+  }
+
+  .appContainer {
+    padding: 32px 16px;
+  }
+
+  .sliderContainer {
+    padding: 0 50px;
+  }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+  .appContainer {
+    padding: 24px 16px;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+
+  .headerSection {
+    margin-bottom: 40px;
+    text-align: center;
+  }
+
+  .mainTitle {
+    font-size: 36px;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+
+  .mainSubtitle {
+    font-size: 16px;
+    text-align: left;
+    width: 70%;
+    margin: 0 auto 40px;
+  }
+
+  .tabsContainer {
+    width: 100%;
+    justify-content: center;
+    margin: 0 auto;
+  }
+
+  .tabButton {
+    padding: 14px 24px;
+    font-size: 15px;
+    min-width: 120px;
+    text-align: center;
+  }
+
+  .sliderContainer {
+    padding: 0;
+  }
+
+  .navArrow {
+    display: none;
+  }
+
+  .cardsContainer {
+    gap: 20px;
+    padding: 16px 0;
+  }
+
+  .designCard {
+    width: 280px;
+  }
+
+  .imageContainer {
+    height: 200px;
+  }
+
+  .cardContent {
+    padding: 20px;
+  }
+
+  .searchSectionCompact {
+    margin: 24px auto 0 auto;
+    padding: 0 16px;
+  }
+
+  .searchInputContainerCompact {
+    max-width: 90%;
+    margin: 0 auto;
+  }
+
+  .searchResultsInfo {
+    flex-direction: column;
+    gap: 12px;
+    max-width: 90%;
+  }
+
+  .modalCloseButton {
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 480px) {
+  .appContainer {
+    text-align: center;
+  }
+
+  .headerSection {
+    margin-bottom: 32px;
+  }
+
+  .mainTitle {
+    font-size: 28px;
+    line-height: 1.2;
+  }
+
+  .darkMode .mainTitle {
+    font-size: 1.8rem;
+  }
+
+  .mainSubtitle {
+    font-size: 14px;
+    text-align: center;
+    width: 100%;
+  }
+
+  .tabsContainer {
+    border-bottom: 1px solid #e8e8e8;
+  }
+
+  .darkMode .tabsContainer {
+    border-bottom-color: #444;
+  }
+
+  .tabButton {
+    padding: 12px 20px;
+    font-size: 14px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sliderContainer {
+    padding: 0;
+    margin: 0;
+  }
+
+  .cardsContainer {
+    gap: 16px;
+    padding: 12px 5%;
+    scroll-snap-type: x mandatory;
+  }
+
+  .designCard {
+    width: 90vw;
+    scroll-snap-align: center;
+  }
+
+  .swipeIndicatorOverlay {
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 5;
+    animation: fadeInOut 2s ease-in-out;
+  }
+
+  .designCard:hover {
+    transform: none;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  .designCard:hover .designImage {
+    transform: none;
+  }
+
+  .imageContainer {
+    height: 180px;
+  }
+
+  .cardContent {
+    padding: 16px;
+  }
+
+  .designName {
+    font-size: 16px;
+    text-align: left;
+  }
+
+  .designClient {
+    font-size: 13px;
+  }
+
+  .favoritesButton {
+    font-size: 12px;
+  }
+
+  .searchSectionCompact {
+    padding: 0;
+    margin: 20px auto 0 auto;
+  }
+
+  .searchTitleCompact {
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+
+  .searchInputContainerCompact {
+    max-width: 100%;
+  }
+
+  .searchInputCompact {
+    font-size: 14px;
+    padding: 12px 0;
+  }
+
+  .searchInputCompact::placeholder {
+    font-size: 13px;
+  }
+
+  .searchResultsInfo {
+    max-width: calc(100% - 24px);
+    margin: 16px auto 0 auto;
+  }
+
+  .clearFiltersButton {
+    padding: 10px 16px;
+    font-size: 13px;
+    min-height: 44px;
+    margin: 0 auto;
+    display: block;
+  }
+
+  .modalOverlay {
+    padding: 20px;
+  }
+
+  .modalImage {
+    max-width: 95vw;
+    max-height: 85vh;
+  }
+
+  .modalCloseButton {
+    top: 5px;
+    right: 5px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .noResultsMessage {
+    padding: 40px 20px;
+    min-height: 150px;
+  }
+
+  .noResultsMessage p {
+    font-size: 14px;
+  }
+
+  .noResultsMessage p:first-child {
+    font-size: 16px;
+  }
+}
+
+/* Extra small mobile devices */
+@media (max-width: 430px) {
+  .searchInputContainerCompact {
+    width: 300px;
+  }
+
+  .appContainer {
+    margin-top: 7rem;
+  }
+
+  .mainTitle {
+    font-size: 1.8rem;
+  }
+
+  .tabButton {
+    padding: 10px 16px;
+    min-width: 90px;
+    font-size: 13px;
+  }
+
+  .searchInputContainerCompact {
+    padding: 0 8px;
+  }
+
+  .searchInputCompact {
+    font-size: 12px;
+    padding: 10px 0;
+  }
+
+  .searchInputCompact::placeholder {
+    font-size: 12px;
+  }
+}
+
+/* Landscape orientation on mobile */
+@media (max-height: 600px) and (orientation: landscape) {
+  .mainTitle {
+    font-size: 24px;
+    margin-bottom: 6px;
+  }
+
+  .mainSubtitle {
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+
+  .headerSection {
+    margin-bottom: 20px;
+  }
+
+  .imageContainer {
+    height: 140px;
+  }
+
+  .modalImage {
+    max-height: 80vh;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .cardsContainer,
+  .designCard,
+  .navArrow,
+  .tabButton {
+    transition: none;
+  }
+
+  .cardsContainer,
+  .designCard {
+    animation: none;
+  }
+
+  /* Disable animations for reduced motion users */
+  .appContainer:focus,
+  .appContainer:focus-visible,
+  .appContainer.maintainGlow,
+  .appContainer.forceShowGlow {
+    animation: none;
+  }
+
+  .darkMode.appContainer:focus,
+  .darkMode.appContainer:focus-visible,
+  .darkMode.appContainer.maintainGlow,
+  .darkMode.appContainer.forceShowGlow {
+    animation: none;
+  }
+}

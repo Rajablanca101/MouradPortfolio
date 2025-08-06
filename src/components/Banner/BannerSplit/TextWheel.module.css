@@ -1,0 +1,496 @@
+/* TextWheel.module.css */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@700&display=swap");
+
+/* WCAG Fix: Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .wordList.animate,
+  .progressFill.animateProgress,
+  .animate .wordItem::before {
+    animation: none;
+  }
+
+  .wordText {
+    transition: none;
+  }
+}
+
+/* ===================
+   LAYOUT & STRUCTURE
+   =================== */
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 10rem;
+  gap: 0.25rem;
+  width: 100%;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  pointer-events: none; /* Disable all mouse interactions */
+  user-select: none; /* Disable text selection */
+}
+
+/* Remove focus outline from all elements */
+.container *:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.carousel {
+  position: relative;
+  overflow: hidden;
+  height: 60px;
+  min-width: 200px;
+  max-width: 100%;
+  padding: 0;
+  /* Mask to ensure only one word is visible */
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 20%,
+    black 80%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 20%,
+    black 80%,
+    transparent 100%
+  );
+}
+
+.wordList {
+  padding-left: 0.5rem;
+  margin: 0;
+  list-style: none;
+  transform: translateY(0);
+}
+
+.wordItem {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  position: relative;
+  margin: 0 auto;
+}
+
+/* ===================
+   TYPOGRAPHY
+   =================== */
+
+.wordText {
+  margin-top: 0;
+  transition: all 0.3s ease;
+  margin: 0 auto;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, sans-serif;
+  text-transform: uppercase;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 300;
+  white-space: nowrap;
+}
+
+/* Word color gradients */
+.wordItem:nth-child(1) .wordText {
+  background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.wordItem:nth-child(2) .wordText {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.wordItem:nth-child(3) .wordText {
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.wordItem:nth-child(4) .wordText {
+  background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.wordItem:nth-child(5) .wordText {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.wordItem:nth-child(6) .wordText {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.wordItem:nth-child(7) .wordText {
+  background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.wordItem:nth-child(8) .wordText {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.wordItem:nth-child(9) .wordText {
+  background: linear-gradient(135deg, #a855f7 0%, #9333ea 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.wordItem:nth-child(10) .wordText {
+  background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.wordItem:nth-child(11) .wordText {
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.wordItem:nth-child(12) .wordText {
+  background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ===================
+   PROGRESS BAR
+   =================== */
+
+.progressContainer {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: min(300px, 90vw);
+  margin-top: 1rem;
+}
+
+.progressContainer .progressBar {
+  flex: 1;
+  height: 3px;
+  background: rgb(221, 221, 221);
+  border-radius: 1px;
+  overflow: hidden;
+  position: relative;
+}
+
+.container[data-theme="dark"] .progressContainer .progressBar {
+  background: rgb(39, 41, 86);
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #5af76f 0%, #0ca120 100%);
+  border-radius: 1px;
+  transform-origin: left;
+  will-change: width;
+  width: 0%;
+}
+
+/* ===================
+   ANIMATIONS
+   =================== */
+
+.wordList.animate {
+  animation: flip 13.2s cubic-bezier(0.23, 1, 0.32, 1.2) infinite;
+}
+
+.progressFill.animateProgress {
+  animation: progressAnimation 13.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.wordItem::before {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 60%;
+  left: -1rem;
+  background: linear-gradient(180deg, transparent, #3b82f6, transparent);
+  opacity: 0;
+}
+
+.animate .wordItem::before {
+  animation: pulse 13.2s cubic-bezier(0.23, 1, 0.32, 1.2) infinite;
+}
+
+/* Use CSS custom properties for dynamic animation values */
+.wordList {
+  --item-height: 60px;
+}
+
+@keyframes flip {
+  0% {
+    transform: translateY(0);
+  }
+  7.3% {
+    transform: translateY(0);
+  }
+  9.1% {
+    transform: translateY(calc(-1 * var(--item-height)));
+  }
+  16.4% {
+    transform: translateY(calc(-1 * var(--item-height)));
+  }
+  18.2% {
+    transform: translateY(calc(-2 * var(--item-height)));
+  }
+  25.5% {
+    transform: translateY(calc(-2 * var(--item-height)));
+  }
+  27.3% {
+    transform: translateY(calc(-3 * var(--item-height)));
+  }
+  34.5% {
+    transform: translateY(calc(-3 * var(--item-height)));
+  }
+  36.4% {
+    transform: translateY(calc(-4 * var(--item-height)));
+  }
+  43.6% {
+    transform: translateY(calc(-4 * var(--item-height)));
+  }
+  45.5% {
+    transform: translateY(calc(-5 * var(--item-height)));
+  }
+  52.7% {
+    transform: translateY(calc(-5 * var(--item-height)));
+  }
+  54.5% {
+    transform: translateY(calc(-6 * var(--item-height)));
+  }
+  61.8% {
+    transform: translateY(calc(-6 * var(--item-height)));
+  }
+  63.6% {
+    transform: translateY(calc(-7 * var(--item-height)));
+  }
+  70.9% {
+    transform: translateY(calc(-7 * var(--item-height)));
+  }
+  72.7% {
+    transform: translateY(calc(-8 * var(--item-height)));
+  }
+  80% {
+    transform: translateY(calc(-8 * var(--item-height)));
+  }
+  81.8% {
+    transform: translateY(calc(-9 * var(--item-height)));
+  }
+  89.1% {
+    transform: translateY(calc(-9 * var(--item-height)));
+  }
+  90.9% {
+    transform: translateY(calc(-10 * var(--item-height)));
+  }
+  98.2% {
+    transform: translateY(calc(-10 * var(--item-height)));
+  }
+  100% {
+    transform: translateY(calc(-11 * var(--item-height)));
+  }
+}
+
+@keyframes pulse {
+  0%,
+  7.3% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  7.8%,
+  8.8% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  9.3%,
+  100% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+}
+
+@keyframes progressAnimation {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+/* ===================
+   INTERACTIONS
+   =================== */
+
+/* Disabled hover effect since component is non-interactive */
+.container:hover .wordText {
+  transform: none;
+  transition: none;
+}
+
+/* ===================
+   THEME SUPPORT
+   =================== */
+
+.container[data-theme="dark"] .progressBar {
+  background: rgba(255, 255, 255, 0.05);
+}
+.progressBar {
+  background: rgb(54, 46, 95);
+}
+
+/* ===================
+   RESPONSIVE DESIGN
+   =================== */
+
+/* Extra large screens */
+@media (min-width: 1920px) {
+  .wordList {
+    --item-height: 80px;
+  }
+  .container {
+    padding-top: 12rem;
+  }
+  .wordText {
+    font-size: 2.5rem;
+  }
+  .carousel {
+    height: 80px;
+  }
+  .wordItem {
+    height: 80px;
+  }
+  .progressContainer {
+    max-width: 400px;
+  }
+}
+
+/* Large screens */
+@media (min-width: 1200px) and (max-width: 1919px) {
+  .wordList {
+    --item-height: 70px;
+  }
+  .container {
+    padding-top: 10rem;
+  }
+  .wordText {
+    font-size: 2rem;
+  }
+  .carousel {
+    height: 70px;
+  }
+  .wordItem {
+    height: 70px;
+  }
+}
+
+/* Medium screens */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .wordList {
+    --item-height: 55px;
+  }
+  .container {
+    padding-top: 8rem;
+  }
+  .wordText {
+    font-size: 1.875rem;
+  }
+  .carousel {
+    height: 55px;
+  }
+  .wordItem {
+    height: 55px;
+  }
+  .progressContainer {
+    max-width: 280px;
+  }
+}
+
+/* Small screens */
+@media (min-width: 480px) and (max-width: 767px) {
+  .wordList {
+    --item-height: 40px;
+  }
+  .container {
+    padding-top: 2rem;
+    gap: 0.2rem;
+  }
+  .wordText {
+    font-size: 1.25rem;
+  }
+  .carousel {
+    height: 40px;
+    min-width: 160px;
+    display: flex;
+    justify-content: center;
+  }
+  .wordList {
+    padding-left: 0;
+  }
+  .wordItem {
+    height: 40px;
+    justify-content: center;
+  }
+  .progressContainer {
+    max-width: 180px;
+    margin-top: 0.5rem;
+  }
+  .progressBar {
+    height: 1.5px;
+  }
+}
+
+/* Extra small screens */
+@media (max-width: 479px) {
+  .wordList {
+    --item-height: 32px;
+  }
+  .container {
+    padding-top: 1.5rem;
+    gap: 0.15rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+  .wordText {
+    font-size: 1rem;
+    font-weight: 400;
+  }
+  .carousel {
+    height: 32px;
+    min-width: 120px;
+    display: flex;
+    justify-content: center;
+  }
+  .wordList {
+    padding-left: 0;
+  }
+  .wordItem {
+    height: 32px;
+    justify-content: center;
+  }
+  .wordItem::before {
+    display: none;
+  }
+  .progressContainer {
+    max-width: 140px;
+    margin-top: 0.5rem;
+  }
+  .progressBar {
+    height: 1px;
+  }
+}

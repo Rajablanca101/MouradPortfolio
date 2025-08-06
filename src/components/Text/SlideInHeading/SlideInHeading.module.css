@@ -1,0 +1,81 @@
+/* Slide-in heading styles */
+.slideHeading {
+  margin-top: 8rem;
+  opacity: 0.05;
+  transform: translateX(-300px) scale(0.3);
+  transition: opacity 2s ease, transform 1.8s ease;
+  font-size: 2rem;
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 2rem;
+  color: #f86868;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  /* Ensure horizontal centering */
+  width: 100%;
+  max-width: 1200px;
+  /* Ensure content doesn't overflow on mobile */
+  overflow: hidden;
+  padding: 0 1rem;
+  box-sizing: border-box;
+}
+
+.quoteIcon {
+  width: 2em;
+  height: 2em;
+  color: #7efe89;
+  /* opacity: 0.6; */
+  flex-shrink: 0; /* Prevent icon from shrinking */
+}
+
+/* Dark mode styles */
+.slideHeadingDark {
+  color: #7efe89 !important;
+}
+
+.visible {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+/* Tablet responsiveness */
+@media (max-width: 768px) {
+  .slideHeading {
+    margin-top: 4rem;
+    font-size: 1.5rem;
+    /* Reduced translation distance for mobile */
+    transform: translateX(-100px) scale(0.5);
+    transition: opacity 1.5s ease, transform 1.3s ease;
+    gap: 0.5rem;
+    /* Ensure text wraps properly */
+    flex-wrap: wrap;
+  }
+
+  .quoteIcon {
+    width: 1.5em;
+    height: 1.5em;
+  }
+}
+
+/* Extra small devices */
+@media (max-width: 480px) {
+  .slideHeading {
+    margin-left: 13%;
+    margin-top: 3rem;
+    font-size: 1.8rem;
+    /* Even smaller translation for very small screens */
+    transform: translateX(-50px) scale(0.7);
+    transition: opacity 1.2s ease, transform 1s ease;
+    /* Full width on mobile for proper centering */
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .quoteIcon {
+    width: 2.25em;
+    height: 2.25em;
+  }
+}

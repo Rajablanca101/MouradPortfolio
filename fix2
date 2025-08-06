@@ -1,0 +1,8 @@
+find node_modules -type f -name "\*.node" -o -name "esbuild" | xargs chmod +x
+rm -rf node_modules package-lock.json
+npm install
+npm run dev
+=====
+
+npm install
+npm run dev

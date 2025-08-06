@@ -1,0 +1,187 @@
+/* TextSkewedux.module.css */
+
+/* Container styles */
+.skewedContainer {
+  margin-top: 180px;
+  font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 40px 0;
+}
+
+.row {
+  position: relative;
+  height: 50px;
+  z-index: 1;
+  clear: both;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.skewTitle {
+  font-size: 25px;
+}
+
+/* Word and spacing */
+.wordWrapper {
+  display: inline-block;
+}
+
+.space {
+  display: inline-block;
+  width: 20px;
+}
+
+/* Base span styles */
+.skewSpan {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 50px;
+  margin: auto;
+  z-index: 2;
+  text-align: center;
+  color: #fff;
+  font-family: "Roboto Condensed", sans-serif;
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 50px;
+  transform: skewY(-15deg);
+  transform-origin: 0 100%;
+  transition: all 0.2s ease;
+  cursor: default;
+}
+
+/* Remove focus outline since it's decorative */
+.skewSpan:focus {
+  outline: none;
+}
+
+/* Pseudo elements for background - USER (blue) */
+.skewSpan::after,
+.skewSpan::before {
+  display: block;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 50px;
+  position: absolute;
+  background: #5558f5;
+  content: " ";
+  z-index: -1;
+  transition: all 0.2s ease;
+}
+
+.skewSpan::before {
+  background: rgba(18, 15, 35, 0.1);
+  transform: skewY(15deg);
+  transform-origin: 0 0;
+}
+
+/* Even child styling */
+.skewSpan:nth-child(even) {
+  background-color: #4a4df5;
+  transform: skewY(15deg);
+  transform-origin: 100% 100%;
+  color: #d9d9d9;
+}
+
+.skewSpan:nth-child(even)::after {
+  background-color: #2c2ea6;
+}
+
+.skewSpan:nth-child(even)::before {
+  transform-origin: 100% 0;
+  transform: skewY(-15deg);
+}
+
+/* Flat (hover) state */
+.skewSpan.flat {
+  transform: skewY(0);
+  color: #fff;
+}
+
+.skewSpan.flat::before {
+  transform: skewY(0);
+}
+
+.skewSpan.flat:nth-child(even)::after {
+  background-color: #5558f5;
+}
+
+/* CENTERED color variant (orange) */
+.skewSpan.alt::after {
+  background-color: #ff6700;
+}
+
+.skewSpan.alt:nth-child(even)::after {
+  background-color: #c05105;
+}
+
+.skewSpan.alt.flat:nth-child(even)::after {
+  background-color: #ff6700;
+}
+
+/* DESIGN color variant (green) */
+.skewSpan.css::after {
+  background-color: #14ba2d;
+}
+
+.skewSpan.css:nth-child(even)::after {
+  background-color: #0f7f20;
+}
+
+.skewSpan.css.flat:nth-child(even)::after {
+  background-color: #14ba2d;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .skewedContainer {
+    width: 100%;
+    padding: 20px;
+    margin-top: 80px;
+  }
+
+  .row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: auto;
+    gap: 20px;
+  }
+
+  .wordWrapper {
+    display: block;
+    margin: 10px 0;
+  }
+
+  .space {
+    display: none;
+  }
+
+  .skewSpan {
+    width: 35px;
+    height: 45px;
+    font-size: 30px;
+    line-height: 45px;
+  }
+
+  .skewSpan::after,
+  .skewSpan::before {
+    width: 35px;
+    height: 45px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skewSpan {
+    transition: none;
+  }
+  
+  .skewSpan::after,
+  .skewSpan::before {
+    transition: none;
+  }
+}

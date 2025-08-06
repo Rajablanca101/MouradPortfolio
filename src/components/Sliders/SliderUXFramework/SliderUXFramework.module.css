@@ -1,0 +1,522 @@
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip Content Link - matching Header styles */
+.skipContent {
+  position: fixed !important; /* Changed to fixed like Header */
+  left: -9999px !important; /* This hides it off-screen */
+  top: 20px !important; /* Position from top of viewport */
+  z-index: 99999 !important; /* Maximum z-index to ensure it's always on top */
+  padding: 12px 20px !important; /* Increased padding like Header */
+  background-color: #000000 !important; /* Black background for contrast */
+  color: #ffffff !important; /* White text color */
+  text-decoration: none !important;
+  border-radius: 4px !important;
+  font-size: 12px !important; /* Larger for better visibility */
+  font-weight: 600 !important; /* Bolder weight */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, sans-serif !important; /* System font stack */
+  white-space: nowrap !important; /* Prevents text wrapping */
+  transition: none !important; /* Prevents animation when appearing */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important; /* Added shadow */
+  display: block !important; /* Ensure it's displayed as block */
+  width: auto !important; /* Auto width based on content */
+  height: auto !important; /* Auto height based on content */
+  margin: 0 !important; /* Reset any margins */
+}
+
+/* Show skip link when focused */
+.skipContent:focus {
+  left: 5px !important; /* Position close to left edge with small margin */
+  outline-offset: 2px !important;
+}
+
+/* Buttons and interactive elements - adjust positioning */
+.componentWrapper button:focus-visible::after,
+.componentWrapper a:focus-visible::after,
+.componentWrapper [role="button"]:focus-visible::after,
+.componentWrapper [role="switch"]:focus-visible::after,
+.componentWrapper label:focus-visible::after,
+.componentWrapper [tabindex]:focus-visible::after {
+  bottom: -4px; /* Slightly less gap for buttons/links for visual balance */
+}
+
+/* Component Wrapper */
+.componentWrapper {
+  display: block;
+  width: 83% !important;
+  max-width: 83%;
+  margin: 0 auto;
+  position: relative;
+  outline: none; /* Remove default outline */
+  /* border: 2px solid red */
+}
+
+/* Remove ALL focus effects for mouse clicks on componentWrapper and children */
+.componentWrapper:focus:not(:focus-visible),
+.componentWrapper *:focus:not(:focus-visible) {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+
+/* Remove focus effects for any div, section, or container elements when clicked */
+.componentWrapper div:focus:not(:focus-visible),
+.componentWrapper section:focus:not(:focus-visible),
+.controlsContainer:focus:not(:focus-visible),
+.toggleContainer:focus:not(:focus-visible),
+.imageContainer:focus:not(:focus-visible),
+.slide:focus:not(:focus-visible) {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+
+/* SliderUXFramework focus glow effect - ONLY for keyboard navigation */
+.componentWrapper:focus-visible {
+  outline: none;
+  border: 2px solid #2563eb !important;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1), 0 0 20px rgba(37, 99, 235, 0.4),
+    0 0 40px rgba(37, 99, 235, 0.2), inset 0 0 15px rgba(37, 99, 235, 0.1) !important;
+  animation: glowPulse 2s ease-in-out infinite !important;
+  border-radius: 0.5rem;
+}
+
+/* Slider glow effect when focused via skip link - ONLY for keyboard navigation */
+.componentWrapper.focusVisible {
+  outline: none;
+  border: 2px solid #2563eb !important;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1), 0 0 20px rgba(37, 99, 235, 0.4),
+    0 0 40px rgba(37, 99, 235, 0.2), inset 0 0 15px rgba(37, 99, 235, 0.1) !important;
+  animation: glowPulse 2s ease-in-out infinite !important;
+  border-radius: 0.5rem;
+}
+
+/* Image Slider Container */
+.imageSlider {
+  margin: 0 auto;
+  border-radius: 8px;
+  padding: 1.5rem 4rem;
+  transition: transform 0.3s ease;
+  /* background-color: rgb(14, 14, 53); */
+  position: relative;
+  /* border: 1px solid rgba(0, 0, 0, 0.1); */
+  max-width: 100%;
+  overflow: visible;
+}
+
+/* Remove focus effects for mouse clicks on imageSlider */
+.imageSlider:focus:not(:focus-visible) {
+  outline: none;
+  border: none !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+
+/* Remove glow from any child elements when clicked */
+.imageSlider *:focus:not(:focus-visible) {
+  outline: none;
+  border: none !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+
+/* Controls Container */
+.controlsContainer {
+  display: flex;
+  justify-content: center;
+  padding-top: 2rem;
+}
+
+/* Toggle Container */
+.toggleContainer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Toggle Label */
+.toggleLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Hidden Checkbox Input */
+.toggleInput {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+/* Toggle Slider */
+.toggleSlider {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 24px;
+  background-color: #afafaf;
+  border-radius: 24px;
+  transition: background-color 0.3s ease;
+}
+
+.toggleSlider:before {
+  content: "";
+  position: absolute;
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+}
+
+/* Active Toggle State */
+.toggleInput:checked + .toggleSlider {
+  background-color: rgb(44, 142, 255);
+}
+
+.toggleInput:checked + .toggleSlider:before {
+  transform: translateX(26px);
+}
+
+/* Toggle Text */
+.toggleText {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgb(44, 142, 255);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Magnifier Icon */
+.magnifierIcon {
+  transition: all 0.3s ease;
+  filter: brightness(0) saturate(100%) invert(80%) sepia(0%) saturate(0%)
+    hue-rotate(0deg) brightness(80%) contrast(100%);
+}
+
+.toggleLabel:hover .magnifierIcon {
+  transform: scale(1.05);
+  filter: brightness(0) saturate(100%) invert(70%) sepia(0%) saturate(0%)
+    hue-rotate(0deg) brightness(70%) contrast(100%);
+}
+
+/* Image Container */
+.imageContainer {
+  position: relative;
+  display: block;
+  overflow: visible;
+}
+
+/* Slide Content */
+.slide img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.slide p {
+  text-align: center;
+  font-size: 0.9rem;
+  color: rgb(78, 194, 252);
+}
+
+/* Custom Arrow Styles */
+.customArrow {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+  color: rgb(67, 115, 248);
+  cursor: pointer;
+  position: absolute !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+}
+
+/* Remove focus effects for mouse clicks on custom arrows */
+.customArrow:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important; /* Keep original shadow */
+  position: absolute !important;
+  transform: translateY(-50%) !important;
+}
+
+/* Ensure arrows maintain position during all states */
+.customArrow:hover,
+.customArrow:focus,
+.customArrow:focus-visible,
+.customArrow:active {
+  position: absolute !important;
+  display: flex !important;
+}
+
+/* CRITICAL WCAG FIX: Added hover styles for better interaction feedback without position change */
+.customArrow:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transform: translateY(-50%) !important;
+}
+
+.customArrow:before {
+  display: none;
+}
+
+.prevArrow {
+  left: 10px !important;
+  right: auto !important;
+}
+
+.nextArrow {
+  right: 10px !important;
+  left: auto !important;
+}
+
+/* Magnifier Mask */
+.magnifierMask {
+  background-color: rgb(109, 109, 255);
+  pointer-events: none;
+  z-index: 99;
+  border: 1px solid rgb(44, 142, 255);
+}
+
+/* Magnifier Rectangle */
+.magnifier {
+  border: 1px solid rgb(44, 142, 255);
+  pointer-events: none;
+  z-index: 100;
+  overflow: hidden;
+}
+
+/* Slider Dots Navigation - using descendant selectors for third-party library styles */
+.imageSlider .slick-dots {
+  bottom: -25px;
+}
+
+.imageSlider .slick-dots li {
+  margin: 0 3px;
+}
+
+.imageSlider .slick-dots li button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+.imageSlider .slick-dots li button:before {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: rgb(192, 193, 201);
+  opacity: 1;
+  font-size: 0;
+  line-height: 0;
+  transition: all 0.3s ease;
+}
+
+.imageSlider .slick-dots li button:hover:before {
+  background-color: rgb(135, 145, 253);
+  transform: scale(1.2);
+}
+
+.imageSlider .slick-dots li.slick-active button:before {
+  background-color: rgb(135, 145, 253);
+  transform: scale(1.25);
+}
+
+/* Dark Mode Styles */
+.componentWrapper[data-theme="dark"] .imageSlider {
+  border: none;
+  background: transparent;
+}
+
+.componentWrapper[data-theme="dark"] .toggleSlider {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.componentWrapper[data-theme="dark"] .toggleInput:checked + .toggleSlider {
+  background-color: rgb(67, 115, 248);
+}
+
+.componentWrapper[data-theme="dark"] .magnifierIcon {
+  filter: brightness(0) saturate(100%) invert(80%) sepia(0%) saturate(0%)
+    hue-rotate(0deg) brightness(80%) contrast(100%);
+}
+
+.componentWrapper[data-theme="dark"] .toggleLabel:hover .magnifierIcon {
+  transform: scale(1.05);
+  filter: brightness(0) saturate(100%) invert(70%) sepia(0%) saturate(0%)
+    hue-rotate(0deg) brightness(70%) contrast(100%);
+}
+
+.componentWrapper[data-theme="dark"] .magnifierMask {
+  background-color: rgb(14, 14, 53);
+  border: 2px solid #9f96ff;
+}
+
+.componentWrapper[data-theme="dark"] .magnifier {
+  border: 2px solid rgb(44, 142, 255);
+  box-shadow: 0 0 20px rgb(0, 2, 48), inset 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.componentWrapper[data-theme="dark"] .customArrow {
+  color: #b1aafd;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.componentWrapper[data-theme="dark"] .customArrow:hover,
+.componentWrapper[data-theme="dark"] .customArrow:focus-visible {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  position: absolute !important;
+  transform: translateY(-50%) !important;
+}
+
+/* Remove click focus effects for dark mode arrows */
+.componentWrapper[data-theme="dark"] .customArrow:focus:not(:focus-visible) {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important; /* Keep original shadow */
+  position: absolute !important;
+  transform: translateY(-50%) !important;
+}
+
+.componentWrapper[data-theme="dark"]
+  .imageSlider
+  .slick-dots
+  li
+  button:hover:before,
+.componentWrapper[data-theme="dark"]
+  .imageSlider
+  .slick-dots
+  li.slick-active
+  button:before {
+  background-color: #9f96ff;
+  opacity: 1;
+}
+
+/* ===========================
+   ANIMATIONS
+   =========================== */
+@keyframes focusSlideIn {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+  to {
+    width: 100%;
+    opacity: 1;
+  }
+}
+
+@keyframes glowPulse {
+  0% {
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1),
+      0 0 20px rgba(37, 99, 235, 0.4), 0 0 40px rgba(37, 99, 235, 0.2),
+      inset 0 0 15px rgba(37, 99, 235, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.15),
+      0 0 30px rgba(37, 99, 235, 0.6), 0 0 60px rgba(37, 99, 235, 0.3),
+      inset 0 0 20px rgba(37, 99, 235, 0.15);
+  }
+  100% {
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1),
+      0 0 20px rgba(37, 99, 235, 0.4), 0 0 40px rgba(37, 99, 235, 0.2),
+      inset 0 0 15px rgba(37, 99, 235, 0.1);
+  }
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+  /* Hide the entire component on mobile */
+  .componentWrapper {
+    display: none;
+  }
+}
+
+/* ===================================
+   FOCUS STATES - SLIDER UX FRAMEWORK COMPONENTS
+   =================================== */
+
+/* SliderUX navigation arrows - circular focus like testimonial arrows */
+.componentWrapper .customArrow:focus-visible,
+.componentWrapper [class*="customArrow"]:focus-visible {
+  outline: 2px solid #667eea !important;
+  outline-offset: 3px !important;
+  border-radius: 50% !important;
+}
+
+/* Remove the bottom border for custom arrows since they get circular focus */
+.componentWrapper .customArrow:focus-visible::after,
+.componentWrapper [class*="customArrow"]:focus-visible::after {
+  display: none !important;
+}
+
+/* Dark mode for SliderUX nav arrow focus */
+.componentWrapper[data-theme="dark"] .customArrow:focus-visible,
+.componentWrapper[data-theme="dark"] [class*="customArrow"]:focus-visible {
+  outline-color: #9f7aea !important;
+}
+
+/* SliderUX toggle input - special handling for checkbox + label pattern */
+.componentWrapper .toggleInput:focus-visible + .toggleSlider,
+.componentWrapper [class*="toggleInput"]:focus-visible + [class*="toggleSlider"] {
+  outline: 2px solid #667eea !important;
+  outline-offset: 3px !important;
+  border-radius: 24px !important;
+}
+
+/* Dark mode for toggle input focus */
+.componentWrapper[data-theme="dark"] .toggleInput:focus-visible + .toggleSlider,
+.componentWrapper[data-theme="dark"] [class*="toggleInput"]:focus-visible + [class*="toggleSlider"] {
+  outline-color: #9f7aea !important;
+}
+
+/* SliderUX dots - remove from tab order */
+.componentWrapper .imageSlider .slick-dots li button,
+.componentWrapper [class*="imageSlider"] .slick-dots li button {
+  pointer-events: none !important;
+  cursor: default !important;
+}
+
+.componentWrapper .imageSlider .slick-dots li button:focus,
+.componentWrapper [class*="imageSlider"] .slick-dots li button:focus,
+.componentWrapper .imageSlider .slick-dots li button:focus-visible,
+.componentWrapper [class*="imageSlider"] .slick-dots li button:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.componentWrapper .imageSlider .slick-dots li button:focus-visible::after,
+.componentWrapper [class*="imageSlider"] .slick-dots li button:focus-visible::after {
+  display: none !important;
+}
+
+/* Remove focus:not(:focus-visible) to let App.css handle all focus states */
+.componentWrapper .imageSlider .slick-dots li button:focus:not(:focus-visible),
+.componentWrapper [class*="imageSlider"] .slick-dots li button:focus:not(:focus-visible) {
+  outline: none !important;
+}

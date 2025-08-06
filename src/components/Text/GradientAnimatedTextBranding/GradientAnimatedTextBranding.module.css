@@ -1,0 +1,31 @@
+/* Container Styles */
+.wrapper {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.container {
+  width: 50%;
+  margin: 0 auto;
+}
+
+/* Animation */
+@keyframes shine {
+  to {
+    background-position: -400% center;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    width: 90%;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    width: 80%;
+    margin-bottom: 6rem;
+  }
+}

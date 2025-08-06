@@ -1,0 +1,552 @@
+/* WCAG FIXES: Skip link styles for keyboard navigation - CRITICAL WCAG FIX */
+.skipContent {
+  position: fixed !important; /* Important to override any other styles */
+  left: -9999px !important; /* This hides it off-screen */
+  top: 20px !important; /* Position from top of viewport */
+  z-index: 99999 !important; /* Maximum z-index to ensure it's always on top */
+  padding: 12px 20px !important;
+  background-color: #000000 !important; /* Black background for contrast */
+  color: #ffffff !important; /* Yellow text color */
+  text-decoration: none !important;
+  border-radius: 4px !important;
+  font-size: 12px !important; /* Slightly larger for better visibility */
+  font-weight: 600 !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, sans-serif !important; /* System font stack */
+  white-space: nowrap !important; /* Prevents text wrapping */
+  transition: none !important; /* Prevents animation when appearing */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important; /* Added shadow for better visibility */
+  display: block !important; /* Ensure it's displayed as block */
+  width: auto !important; /* Auto width based on content */
+  height: auto !important; /* Auto height based on content */
+  margin: 0 !important; /* Reset any margins */
+}
+
+/* Show skip link when focused (tab key pressed) */
+.skipContent:focus {
+  left: 5px !important; /* Position close to left edge with small margin */
+  outline-offset: 2px !important;
+}
+.header *:focus-visible::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #1d45c7;
+  animation: focusSlideIn 0.3s ease-out;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Dark mode focus states */
+body.dark-mode *:focus-visible::after,
+.darkMode *:focus-visible::after,
+[class*="darkMode"] .header *:focus-visible::after {
+  background: #ff00bb;
+}
+
+/* Buttons and interactive elements - adjust positioning */
+.header button:focus-visible::after,
+.header a:focus-visible::after,
+.header [role="button"]:focus-visible::after,
+.header [role="switch"]:focus-visible::after,
+.header label:focus-visible::after,
+.header [tabindex]:focus-visible::after {
+  bottom: -4px; /* Slightly less gap for buttons/links for visual balance */
+}
+
+/* Special handling for toggle button - full border instead of bottom border */
+.header .toggleButton:focus-visible,
+.header [class*="toggleButton"]:focus-visible {
+  outline: 2px solid #667eea !important;
+  outline-offset: 3px !important;
+  border-radius: 20px;
+}
+
+/* Remove the bottom border for toggle button */
+.header .toggleButton:focus-visible::after,
+.header [class*="toggleButton"]:focus-visible::after {
+  display: none !important;
+}
+
+/* Dark mode for toggle button focus */
+.header body.dark-mode .toggleButton:focus-visible,
+.header body.dark-mode [class*="toggleButton"]:focus-visible,
+.header .darkMode .toggleButton:focus-visible,
+.header .darkMode [class*="toggleButton"]:focus-visible {
+  outline-color: #ff00bb !important;
+}
+
+/* Dark Mode Base Styles */
+.darkModeBody {
+  background: linear-gradient(
+    135deg,
+    #0f172a 0%,
+    #1e1b4b 25%,
+    #0f172a 50%,
+    #1e293b 75%,
+    #0f172a 100%
+  );
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Dark Mode Pseudo Element Background */
+.darkModeBackground {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    #0f172a 0%,
+    #1e1b4b 25%,
+    #0f172a 50%,
+    #1e293b 75%,
+    #0f172a 100%
+  );
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Dark Mode Text Colors */
+.darkModeText {
+  color: #ffffff;
+}
+
+/* Dark Mode Specific Elements */
+.mouradImage.darkMode {
+  filter: none;
+}
+
+/* Logo Text Dark Mode */
+.logoText.darkMode,
+.logoText.darkMode .portfolio {
+  color: #ffffff;
+}
+
+/* Menu Dark Mode Styles */
+.topMenu.darkMode {
+  width: 80%;
+}
+
+.topMenu.darkMode .menuItem {
+  color: #ffffff;
+}
+
+.topMenu.darkMode .menuItem.active {
+  color: #bec2f3;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+  text-decoration-color: #bec2f3;
+}
+
+.topMenu.darkMode .menuItem:hover {
+  color: #d1d5db;
+}
+
+.hamburger.darkMode {
+  color: #d1d5db;
+}
+
+.menuOverlay.darkMode {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* Base HTML and Root Styles */
+.htmlRoot {
+  min-height: 100%;
+}
+
+.rootContainer {
+  min-height: 100vh;
+}
+
+/* Transparent Backgrounds for Dark Mode Containers */
+.transparentBackground {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Menu Open State */
+.bodyMenuOpen {
+  overflow: hidden;
+}
+
+/* Header Layout */
+.header {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, sans-serif;
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 10rem;
+  min-height: 80px;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1001;
+}
+
+/* Logo Styles */
+.logo {
+  flex: 0 0 auto;
+  margin-right: auto;
+}
+
+.logosContainer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logoText {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #333;
+  white-space: nowrap;
+}
+
+.logoSvg {
+  height: 3.5rem;
+}
+
+.portfolio {
+  color: #878787;
+  position: relative;
+  display: inline-block;
+}
+
+/* Navigation Menu */
+.topMenu {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.menuItem {
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 400;
+  color: #808080;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.menuItem:hover {
+  color: #444444;
+}
+
+.menuItem.active {
+  color: #737df1;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+
+/* Hamburger Menu */
+.hamburger {
+  display: none;
+  font-size: 24px;
+  background: none;
+  border: none;
+  color: #333;
+  cursor: pointer;
+  padding: 0.5rem;
+  line-height: 1;
+  align-self: center;
+  z-index: 10;
+}
+
+/* Toggle Switch Container */
+.toggleContainer {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  flex: 0 0 auto;
+  position: relative;
+  padding: 10px 0; /* Add padding for focus border space */
+}
+
+/* Toggle Switch Button - Using button instead of checkbox for simpler focus */
+.toggleButton {
+  position: relative;
+  width: 46px;
+  height: 22px;
+  background-color: #ccc;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.4s;
+  display: flex;
+  align-items: center;
+}
+
+.toggleButton[aria-checked="true"] {
+  background-color: #708dff;
+}
+
+/* Toggle Switch Slider Circle */
+.toggleCircle {
+  position: absolute;
+  height: 18px;
+  width: 18px;
+  left: 2px;
+  background-color: white;
+  border-radius: 50%;
+  transition: transform 0.4s;
+  pointer-events: none;
+}
+
+.toggleButton[aria-checked="true"] .toggleCircle {
+  transform: translateX(24px);
+}
+
+/* Old switch styles - keeping for reference but not using */
+.switch {
+  display: none;
+}
+
+.slider {
+  display: none;
+}
+
+.switch input {
+  display: none;
+}
+
+/* Icons - if you need them */
+.icon {
+  font-size: 19px;
+  color: #737373;
+}
+
+.darkIcon {
+  order: 1;
+}
+
+/* Tablet Responsive */
+@media (max-width: 1024px) {
+  .header {
+    padding: 1.5rem 1rem;
+    min-height: 70px;
+    position: relative;
+  }
+
+  .logo {
+    flex: 0 0 auto;
+    margin-right: auto;
+  }
+
+  .logoText {
+    font-size: 1.1rem;
+  }
+
+  .logoSvg {
+    height: 3.28rem;
+  }
+
+  .topMenu {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 90%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 20px;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 1.5rem;
+    margin-top: 0.5rem;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    z-index: 1002;
+  }
+
+  .topMenu.darkMode {
+    background: rgba(15, 23, 42, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .topMenu.active {
+    display: flex;
+  }
+
+  .menuItem {
+    font-size: 15px;
+    padding: 0.5rem 0;
+    text-align: center;
+    color: #000000;
+  }
+
+  .menuItem.darkMode {
+    color: #d1d5db;
+  }
+
+  .menuItem.active {
+    color: #2563eb;
+  }
+
+  .menuItem.active.darkMode {
+    color: #87ceeb;
+  }
+
+  .menuItem:hover {
+    color: #444444;
+  }
+
+  .menuItem.darkMode:hover {
+    color: #ffffff;
+  }
+
+  .hamburger {
+    display: block;
+    order: 2;
+    padding: 0;
+    margin-top: -4px;
+  }
+
+  .toggleContainer {
+    order: 3;
+    margin-left: 0.5rem;
+    padding: 0;
+    margin-top: 0;
+    display: flex;
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 800px) {
+  .header {
+    padding: 1rem 0.5rem;
+    min-height: 120px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    position: relative;
+  }
+
+  .logo {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    order: 1;
+    margin-bottom: 2rem;
+  }
+
+  .logoText {
+    font-size: 1.7rem;
+  }
+
+  .logoSvg {
+    height: 10.2ch !important;
+  }
+
+  .header::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 40px;
+    order: 2;
+  }
+
+  .hamburger {
+    display: block;
+    font-size: 30px;
+    padding: 0.4rem;
+    margin: 0;
+    z-index: 10;
+    position: absolute;
+    left: 1.8rem;
+    bottom: 1rem;
+    order: 3;
+  }
+
+  .toggleContainer {
+    display: flex;
+    margin: 0;
+    position: absolute;
+    right: 1.5rem;
+    bottom: 1.6rem;
+    order: 4;
+  }
+
+  .topMenu {
+    display: none;
+  }
+
+  .topMenu.active {
+    display: flex;
+    position: fixed;
+    top: 120px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    background: rgba(255, 255, 255, 0.53);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    z-index: 1002;
+  }
+
+  .topMenu.active.darkMode {
+    background: rgba(15, 23, 42, 0.53);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  }
+
+  .menuItem {
+    font-size: 16px;
+    padding: 0.5rem 0;
+    color: #000000;
+    width: 100%;
+    text-align: center;
+  }
+
+  .menuItem.darkMode {
+    color: #d1d5db;
+  }
+
+  .menuItem.active {
+    color: #2563eb;
+    font-weight: 600;
+  }
+
+  .menuItem.active.darkMode {
+    color: #87ceeb;
+  }
+
+  .menuItem:hover {
+    color: #444444;
+  }
+
+  .menuItem.darkMode:hover {
+    color: #ffffff;
+  }
+}

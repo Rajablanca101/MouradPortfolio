@@ -1,0 +1,201 @@
+/* Container styles */
+.skewedContainer {
+  margin-top: 180px;
+  font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 10rem;
+}
+
+.row {
+  position: relative;
+  height: 50px;
+  z-index: 1;
+  clear: both;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.skewTitle {
+  font-size: 25px;
+}
+
+/* Word and spacing */
+.wordWrapper {
+  display: inline-block;
+}
+
+.space {
+  display: inline-block;
+  width: 20px;
+}
+
+.break {
+  display: block;
+  height: 20px;
+}
+
+/* Base span styles */
+.skewSpan {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 50px;
+  margin: auto;
+  z-index: 2;
+  text-align: center;
+  /* Make the actual text transparent */
+  color: transparent;
+  font-family: "Roboto Condensed", sans-serif;
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 50px;
+  transform: skewY(-15deg);
+  transform-origin: 0 100%;
+  transition: all 0.2s ease;
+  cursor: default;
+}
+
+/* Pseudo elements for background and visible content */
+.skewSpan::after {
+  content: attr(data-letter);
+  display: block;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 50px;
+  position: absolute;
+  background: #54d476;
+  z-index: 1;
+  transition: all 0.2s ease;
+  /* Text styling for the pseudo-element */
+  color: #ffffff;
+  text-align: center;
+  line-height: 50px;
+  font-family: "Roboto Condensed", sans-serif;
+  font-weight: 700;
+  font-size: 36px;
+}
+
+.skewSpan::before {
+  display: block;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 50px;
+  position: absolute;
+  /* background: rgba(221, 64, 64, 1); */
+  content: " ";
+  z-index: 0;
+  transform: skewY(15deg);
+  transform-origin: 0 0;
+  transition: all 0.2s ease;
+}
+
+/* Even child styling */
+.skewSpan:nth-child(even) {
+  transform: skewY(15deg);
+  transform-origin: 100% 100%;
+}
+
+.skewSpan:nth-child(even)::after {
+  background-color: #109524;
+  color: #c0c0c0;
+}
+
+.skewSpan:nth-child(even)::before {
+  transform-origin: 100% 0;
+  transform: skewY(-15deg);
+}
+
+/* Flat (hover) state */
+.skewSpan.flat {
+  transform: skewY(0);
+}
+
+.skewSpan.flat::after {
+  color: #ffffff;
+}
+
+.skewSpan.flat::before {
+  transform: skewY(0);
+}
+
+.skewSpan.flat:nth-child(even)::after {
+  background-color: #54d476;
+}
+
+/* SHAPES color variant (pink) */
+.skewSpan.alt::after {
+  background-color: #ef19c4;
+}
+
+.skewSpan.alt:nth-child(even)::after {
+  background-color: #a0007d;
+}
+
+.skewSpan.alt.flat:nth-child(even)::after {
+  background-color: #ed27b8;
+}
+
+/* TYPEFACES color variant (purple) */
+.skewSpan.css::after {
+  background-color: #995aff;
+}
+
+.skewSpan.css:nth-child(even)::after {
+  background-color: #6839b5;
+}
+
+.skewSpan.css.flat:nth-child(even)::after {
+  background-color: #995aff;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .skewedContainer {
+    width: 100%;
+    padding: 20px;
+    margin-top: 0px;
+  }
+
+  .row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: auto;
+    gap: 20px;
+  }
+
+  .wordWrapper {
+    display: block;
+    margin: 10px 0;
+  }
+
+  .space {
+    display: none;
+  }
+
+  .break {
+    display: none;
+  }
+
+  .skewSpan {
+    width: 35px;
+    height: 45px;
+    font-size: 30px;
+    line-height: 45px;
+  }
+
+  .skewSpan::after {
+    width: 35px;
+    height: 45px;
+    line-height: 45px;
+    font-size: 30px;
+  }
+
+  .skewSpan::before {
+    width: 35px;
+    height: 45px;
+  }
+}

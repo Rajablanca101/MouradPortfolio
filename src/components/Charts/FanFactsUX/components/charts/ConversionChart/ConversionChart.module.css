@@ -1,0 +1,436 @@
+/* Screen reader only content */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Accessible data table (hidden visually) */
+.dataTable {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.dataTable th,
+.dataTable td {
+  padding: 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.dataTable th {
+  font-weight: 600;
+  background-color: #f8fafc;
+}
+
+/* Main container */
+.container {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  height: 100%;
+  background: transparent;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.header.fadeIn {
+  opacity: 1;
+}
+
+/* Enhanced color contrast for dark mode */
+.container .metricValue {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #84ff9c; /* Enhanced from #7aff97 for better contrast */
+  margin: 0;
+  animation: counterPulse 2s ease-out;
+}
+
+/* Enhanced color contrast for light mode */
+.lightMode .container .metricValue {
+  color: #d91a72; /* Enhanced from #f032e0 for better contrast */
+}
+
+/* Enhanced color contrast for dark mode */
+.container .metricLabel {
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 0.25rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #e2e8f0; /* Enhanced from #d1d5db for better contrast */
+}
+
+/* Enhanced color contrast for light mode */
+.lightMode .container .metricLabel {
+  color: #475569; /* This already meets contrast requirements */
+}
+
+/* Chart wrapper */
+.chartWrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 3rem;
+  width: 100%;
+  flex: 1;
+  overflow: visible;
+}
+
+.barContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  overflow: visible;
+}
+
+/* Bar items */
+.barItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 90%;
+  overflow: visible;
+  margin: 0 auto;
+}
+
+.barItem.animating {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.barItem:hover {
+  transform: translateX(5px);
+}
+
+.barTrack {
+  position: relative;
+  flex: 1;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.lightMode .barTrack {
+  background: #f9f9f9;
+  box-shadow: inset 2px 2px 4px #d6d6d6, inset -2px -2px 4px #ffffff;
+}
+
+.barFill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  border-radius: 12px;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: default;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+  transform-origin: left center;
+  min-width: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.barFill:hover {
+  filter: brightness(1.15) drop-shadow(0 0 10px rgba(147, 51, 234, 0.4));
+  transform: scaleY(1.08);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.barFill .barValue {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 500;
+  z-index: 10;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Tooltip */
+.tooltip {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  min-width: 120px;
+  padding: 0.5rem 0.75rem;
+  background: rgba(30, 41, 59, 0.95);
+  border: 1px solid rgba(71, 85, 105, 0.5);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(12px);
+  color: #f1f5f9;
+  font-size: 0.875rem;
+  z-index: 10;
+  animation: tooltipEntrance 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.lightMode .tooltip {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  color: #1e293b;
+}
+
+.tooltip .tooltipTitle {
+  font-weight: 700;
+  color: #e2e8f0;
+  margin: 0;
+  text-align: center;
+}
+
+.lightMode .tooltip .tooltipTitle {
+  color: #1e293b;
+}
+
+/* Legend */
+.legend {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+  background: transparent;
+  border-radius: 8px;
+  place-items: center;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: default;
+  transition: all 0.2s ease;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.legendItem.fadeIn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.legendItem:hover {
+  background: transparent;
+  transform: translateY(-2px);
+  box-shadow: none;
+}
+
+.legendColor {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Enhanced color contrast for legend text */
+.legend .legendItem .legendText {
+  font-size: 12px;
+  font-weight: 500;
+  color: #e2e8f0; /* Enhanced from #c2c2c2 for better contrast */
+  white-space: nowrap;
+  letter-spacing: 0.025em;
+  line-height: 1.2;
+}
+
+.lightMode .legend .legendItem .legendText {
+  color: #475569;
+}
+
+/* Animations */
+@keyframes counterPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scaleY(1.05);
+  }
+}
+
+@keyframes tooltipEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Hover effects */
+.container:hover .barItem {
+  opacity: 0.7;
+}
+
+.container:hover .barItem:hover {
+  opacity: 1;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .container {
+    gap: 0.4rem;
+  }
+
+  .barContainer {
+    gap: 0.2rem;
+  }
+
+  .barItem {
+    gap: 0.75rem;
+  }
+
+  .barTrack {
+    height: 20px;
+    border-radius: 10px;
+    margin-right: 40px;
+  }
+
+  .barFill {
+    border-radius: 10px;
+  }
+
+  .barValue {
+    font-size: 0.8rem;
+    right: 6px;
+  }
+
+  .metricValue {
+    font-size: 28px;
+  }
+
+  .metricLabel {
+    font-size: 12px;
+  }
+
+  .legend {
+    gap: 0.75rem;
+  }
+
+  .legendText {
+    font-size: 14px;
+  }
+
+  .legendColor {
+    width: 10px;
+    height: 10px;
+  }
+
+  .tooltip {
+    right: 15px;
+    top: 15px;
+    padding: 0.4rem 0.6rem;
+    min-width: 100px;
+  }
+}
+
+@media (max-width: 480px) {
+  .barContainer {
+    gap: 0.15rem;
+    padding: 0 0.5rem;
+  }
+
+  .barItem {
+    gap: 0.5rem;
+  }
+
+  .barTrack {
+    height: 18px;
+    border-radius: 9px;
+    margin-right: 30px;
+  }
+
+  .barFill {
+    border-radius: 9px;
+  }
+
+  .barValue {
+    font-size: 0.75rem;
+    right: 5px;
+  }
+
+  .metricValue {
+    font-size: 24px;
+  }
+
+  .metricLabel {
+    font-size: 11px;
+  }
+
+  .legend {
+    gap: 0.5rem;
+    flex-direction: column;
+    align-items: left;
+  }
+
+  .legendItem {
+    padding: 0.5rem 0.75rem;
+    justify-content: start;
+  }
+
+  .tooltip {
+    right: 10px;
+    top: 10px;
+    padding: 0.4rem 0.5rem;
+    min-width: 90px;
+    font-size: 0.8rem;
+  }
+}
+
+/* Remove focus styles since bars are no longer interactive */
+@media (prefers-reduced-motion: reduce) {
+  .barItem,
+  .barFill,
+  .header,
+  .tooltip {
+    animation: none;
+    transition: none;
+  }
+}

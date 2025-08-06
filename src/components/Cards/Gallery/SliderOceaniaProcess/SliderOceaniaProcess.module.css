@@ -1,0 +1,198 @@
+/* =================================
+   Main Container
+   ================================= */
+.mainWrapper {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px;
+}
+
+
+.imageSlider {
+  width: 100%;
+  position: relative;
+}
+
+/* =================================
+   Error Message
+   ================================= */
+.errorMessage {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+}
+
+.errorMessageDark {
+  color: #999;
+}
+
+/* =================================
+   Slide Styles
+   ================================= */
+.slide {
+  outline: none;
+}
+
+.slideContent {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.slideContent img {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.imageDark {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+}
+
+.slideText {
+  margin-top: 16px;
+  font-size: 16px;
+  color: #333;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.slideTextDark {
+  color: #e0e0e0;
+}
+
+/* =================================
+   Slick Slider Overrides
+   ================================= */
+.imageSlider .slick-dots {
+  bottom: -40px;
+}
+
+.imageSlider .slick-dots li {
+  margin: 0 4px;
+}
+
+.imageSlider .slick-dots li button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  /* WCAG FIXES: CRITICAL WCAG FIX - Added focus indicators for keyboard navigation */
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  position: relative;
+}
+
+/* Higher specificity for position */
+.mainWrapper .imageSlider .slick-dots li button {
+  position: relative;
+}
+
+/* Focus styles moved to App.css */
+
+/* Animation for focus pulse */
+@keyframes focusPulse {
+  0%,
+  100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.imageSlider .slick-dots li button:before {
+  font-size: 8px;
+  line-height: 8px;
+  width: 8px;
+  height: 8px;
+  /* WCAG FIXES: CRITICAL WCAG FIX - Improved color contrast for dot indicators */
+  color: #6c757d;
+  opacity: 1;
+}
+
+.imageSlider .slick-dots li.slick-active button:before {
+  /* WCAG FIXES: CRITICAL WCAG FIX - Ensured active dot has sufficient contrast */
+  color: #0056b3;
+  opacity: 1;
+}
+
+/* =================================
+   Dark Mode Styles
+   ================================= */
+/* WCAG FIXES: CRITICAL WCAG FIX - Improved dark mode contrast for dots */
+.imageSliderDark .slick-dots li button:before {
+  color: #adb5bd;
+}
+
+.imageSliderDark .slick-dots li.slick-active button:before {
+  color: #66b3ff;
+}
+
+/* Focus styles moved to App.css */
+
+/* =================================
+   Responsive Design
+   ================================= */
+@media (max-width: 1024px) {
+  .mainWrapper {
+    padding: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .mainWrapper {
+    padding: 20px;
+  }
+
+  .slideContent img {
+    max-width: 100%;
+  }
+
+  .slideText {
+    font-size: 14px;
+    padding: 0 16px;
+  }
+
+  .imageSlider .slick-dots {
+    bottom: -30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .mainWrapper {
+    padding: 15px;
+  }
+
+  .slideContent img {
+    border-radius: 4px;
+  }
+
+  .slideText {
+    font-size: 13px;
+    padding: 0 12px;
+    margin-top: 12px;
+  }
+
+  .imageSlider .slick-dots li {
+    margin: 0 3px;
+  }
+
+  .imageSlider .slick-dots li button {
+    width: 6px;
+    height: 6px;
+  }
+
+  .imageSlider .slick-dots li button:before {
+    font-size: 6px;
+    line-height: 6px;
+    width: 6px;
+    height: 6px;
+  }
+}

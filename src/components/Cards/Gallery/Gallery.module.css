@@ -1,0 +1,642 @@
+/* ===========================
+   ACCESSIBILITY UTILITIES
+   =========================== */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link styling - Matching Header style */
+.skipLink {
+  position: fixed !important; /* Changed to fixed like Header */
+  left: -9999px !important; /* This hides it off-screen */
+  top: 20px !important; /* Position from top of viewport */
+  z-index: 99999 !important; /* Maximum z-index to ensure it's always on top */
+  padding: 12px 20px !important; /* Increased padding like Header */
+  background-color: #000000 !important; /* Black background for contrast */
+  color: #ffffff !important; /* White text color */
+  text-decoration: none !important;
+  border-radius: 4px !important;
+  font-size: 12px !important; /* Larger for better visibility */
+  font-weight: 600 !important; /* Bolder weight */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, sans-serif !important; /* System font stack */
+  white-space: nowrap !important; /* Prevents text wrapping */
+  transition: none !important; /* Prevents animation when appearing */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important; /* Added shadow */
+  display: block !important; /* Ensure it's displayed as block */
+  width: auto !important; /* Auto width based on content */
+  height: auto !important; /* Auto height based on content */
+  margin: 0 !important; /* Reset any margins */
+}
+
+/* Show skip link when focused */
+.skipLink:focus {
+  left: 5px !important; /* Position close to left edge with small margin */
+  outline-offset: 2px !important;
+}
+
+/* Remove focus effects for mouse clicks - scoped to gallery */
+.Gallery :focus:not(:focus-visible)::after {
+  display: none !important;
+}
+
+/* Buttons and interactive elements - adjust positioning - scoped to gallery */
+.Gallery button:focus-visible::after,
+.Gallery a:focus-visible::after,
+.Gallery [role="button"]:focus-visible::after,
+.Gallery [role="switch"]:focus-visible::after,
+.Gallery label:focus-visible::after,
+.Gallery [tabindex]:focus-visible::after {
+  bottom: -4px; /* Slightly less gap for buttons/links for visual balance */
+}
+
+.modalTitle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ===========================
+   GALLERY CONTAINER
+   =========================== */
+.Gallery {
+  width: 70%;
+  margin: 0 auto 10rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative; /* Ensure skip link positioning */
+  padding: 2rem; /* Add padding for focus outline visibility */
+}
+
+/* Gallery focus effect - special handling for programmatic focus */
+.galleryFocusable {
+  position: relative;
+  outline: none;
+}
+
+/* Remove focus effects for mouse clicks on gallery */
+.galleryFocusable:focus:not(:focus-visible),
+.Gallery:focus:not(:focus-visible) {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+
+/* When gallery section receives focus programmatically - ONLY for keyboard navigation */
+.galleryFocusable:focus-visible,
+.Gallery:focus-visible {
+  outline: none;
+  border: 2px solid #2563eb !important;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1), 0 0 20px rgba(37, 99, 235, 0.4),
+    0 0 40px rgba(37, 99, 235, 0.2), inset 0 0 15px rgba(37, 99, 235, 0.1) !important;
+  animation: glowPulse 2s ease-in-out infinite !important;
+  border-radius: 0.5rem;
+}
+
+/* ===========================
+   PORTFOLIO TABS
+   =========================== */
+.portfolioTabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 3rem;
+  justify-content: center;
+  text-align: center;
+}
+
+.portfolioTabs button {
+  padding: 1rem 2rem;
+  margin: 0 auto;
+  border: none;
+  background: transparent;
+  color: #000000;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  border-bottom: 2px solid transparent;
+  position: relative;
+}
+
+.Gallery.darkMode .portfolioTabs button {
+  color: #e0e0e0;
+}
+
+/* Remove focus effects for mouse clicks on portfolio tabs */
+.portfolioTabs button:focus:not(:focus-visible) {
+  outline: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.portfolioTabs button:hover {
+  color: #333;
+}
+
+.portfolioTabs button.active {
+  color: #000000;
+  border-bottom-color: #007bff;
+  border-bottom-width: 3px;
+}
+
+.Gallery.darkMode .portfolioTabs button:hover {
+  color: #fcfceb;
+}
+
+.Gallery.darkMode .portfolioTabs button.active {
+  color: #ffffe3;
+  border-bottom-color: #5b88f9;
+  border-bottom-width: 1px;
+}
+
+/* ===========================
+   PORTFOLIO GALLERY GRID
+   =========================== */
+.portfolioGallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 3rem;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.portfolioGallery:has(.galleryItem:nth-child(3)):not(
+    :has(.galleryItem:nth-child(5))
+  ) {
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 900px;
+  margin: 0 auto 3rem;
+}
+
+.portfolioGallery:has(.galleryItem:nth-child(4)):not(
+    :has(.galleryItem:nth-child(5))
+  ) {
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 1200px;
+  margin: 0 auto 3rem;
+}
+
+/* ===========================
+   GALLERY ITEMS
+   =========================== */
+.galleryItem {
+  position: relative;
+  background: transparent;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 4px 4px 10px rgba(107, 104, 104, 0.35);
+  cursor: pointer;
+  border-radius: 0;
+  isolation: isolate;
+}
+
+/* Remove focus effects for mouse clicks on gallery items */
+.galleryItem:focus:not(:focus-visible) {
+  outline: none !important;
+  border-color: transparent !important;
+  box-shadow: 4px 4px 10px rgba(107, 104, 104, 0.35) !important; /* Keep original shadow */
+}
+
+.galleryItem:hover {
+  border-color: #ccc;
+}
+
+.galleryItem img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+  cursor: pointer;
+  border-radius: 0;
+  opacity: 1;
+  transition: opacity 0.35s;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.Gallery.darkMode .galleryItem img {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Hover overlay effect */
+.galleryItem::before {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  bottom: 20px;
+  left: 100%;
+  content: "";
+  opacity: 0;
+  background-color: rgba(255, 255, 255, 0.1);
+  transition: all 0.5s;
+  transition-delay: 0.6s;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Gradient background for text readability */
+.galleryItem::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, transparent 100%);
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
+}
+
+.Gallery.darkMode .galleryItem::after {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 100%);
+}
+
+/* Item title */
+.itemTitle {
+  margin-bottom: 3rem;
+  position: absolute;
+  left: 30px;
+  right: 20px;
+  bottom: 50px;
+  font-size: 1rem;
+  color: white !important;
+  line-height: 1.4;
+  z-index: 3;
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition: opacity 0.35s, transform 0.35s;
+  transition-delay: 0.4s;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: left;
+  pointer-events: none;
+}
+
+.itemDescription {
+  position: absolute;
+  left: 30px;
+  right: 20px;
+  bottom: 20px;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.8);
+  z-index: 3;
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition: opacity 0.35s, transform 0.35s;
+  transition-delay: 0.4s;
+  font-weight: 400;
+  text-align: left;
+  pointer-events: none;
+  line-height: 1.6;
+}
+
+/* Logo overlay */
+.logoOverlay {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 40px;
+  height: 40px;
+  background-image: url("./logocon.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0;
+  transform: translate3d(20px, -20px, 0);
+  transition: opacity 0.35s, transform 0.35s;
+  transition-delay: 0.3s;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* Hover state for desktop only - also apply to keyboard focus */
+@media (min-width: 769px) {
+  .galleryItem:hover img,
+  .galleryItem:focus-visible img {
+    opacity: 0.3;
+  }
+
+  .galleryItem:hover::before,
+  .galleryItem:focus-visible::before {
+    background: rgba(255, 255, 255, 0);
+    left: 20px;
+    opacity: 1;
+    transition-delay: 0s;
+  }
+
+  .galleryItem:hover .itemTitle,
+  .galleryItem:focus-visible .itemTitle {
+    opacity: 1;
+    transform: translate3d(0%, 0%, 0);
+    transition-delay: 0.4s;
+  }
+
+  .galleryItem:hover .itemDescription,
+  .galleryItem:focus-visible .itemDescription {
+    opacity: 1;
+    transform: translate3d(0%, 0%, 0);
+    transition-delay: 0.4s;
+  }
+
+  .galleryItem:hover::after,
+  .galleryItem:focus-visible::after {
+    opacity: 1;
+    transition-delay: 0.2s;
+  }
+
+  .galleryItem:hover .logoOverlay,
+  .galleryItem:focus-visible .logoOverlay {
+    opacity: 0.6;
+    transform: translate3d(0, 0, 0);
+    transition-delay: 0.3s;
+  }
+}
+
+/* Mobile styles - Hide all hover elements */
+@media (max-width: 768px) {
+  .galleryItem img {
+    cursor: default;
+    pointer-events: none;
+  }
+
+  .galleryItem::before,
+  .galleryItem::after,
+  .itemDescription,
+  .logoOverlay,
+  .itemTitle {
+    display: none;
+  }
+}
+
+/* ===========================
+   NO RESULTS MESSAGE
+   =========================== */
+.noResults {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #666;
+  font-size: 1rem;
+  padding: 3rem;
+}
+
+.Gallery.darkMode .noResults {
+  color: #d1d5db;
+}
+
+/* ===========================
+   MODAL STYLES
+   =========================== */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 0;
+}
+
+/* Hide modal on mobile devices */
+@media (max-width: 768px) {
+  .modal {
+    display: none;
+  }
+}
+
+.modalContent {
+  position: relative;
+  background: transparent;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.closeButton {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 2rem;
+  color: rgb(190, 190, 190);
+  z-index: 10;
+  /* Drop shadow effect on the X text */
+
+}
+
+/* Remove focus effects for mouse clicks on close button */
+.closeButton:focus:not(:focus-visible) {
+  outline: none !important;
+  transform: none !important;
+}
+
+.closeButton:hover {
+  transform: scale(1.1);
+  color: #ff9d9d;
+
+}
+
+.modalImage {
+  width: 75vw;
+  max-width: 75vw;
+  height: auto;
+  max-height: 90vh;
+  object-fit: contain;
+  display: block;
+  border-radius: 0;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* ===========================
+   ANIMATIONS
+   =========================== */
+@keyframes focusSlideIn {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+  to {
+    width: 100%;
+    opacity: 1;
+  }
+}
+
+@keyframes glowPulse {
+  0% {
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1),
+      0 0 20px rgba(37, 99, 235, 0.4), 0 0 40px rgba(37, 99, 235, 0.2),
+      inset 0 0 15px rgba(37, 99, 235, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.15),
+      0 0 30px rgba(37, 99, 235, 0.6), 0 0 60px rgba(37, 99, 235, 0.3),
+      inset 0 0 20px rgba(37, 99, 235, 0.15);
+  }
+  100% {
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1),
+      0 0 20px rgba(37, 99, 235, 0.4), 0 0 40px rgba(37, 99, 235, 0.2),
+      inset 0 0 15px rgba(37, 99, 235, 0.1);
+  }
+}
+
+/* ===========================
+   RESPONSIVE DESIGN
+   =========================== */
+@media (max-width: 768px) {
+  .portfolioTabs {
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+
+  .portfolioTabs button {
+    padding: 0.8rem 1.5rem;
+  }
+
+  .portfolioGallery {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+
+  .portfolioGallery:has(.galleryItem:nth-child(3)):not(
+      :has(.galleryItem:nth-child(5))
+    ),
+  .portfolioGallery:has(.galleryItem:nth-child(4)):not(
+      :has(.galleryItem:nth-child(5))
+    ) {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    max-width: none;
+  }
+
+  .modalContent {
+    width: 90vw;
+    max-width: 90vw;
+  }
+
+  .modalImage {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .Gallery {
+    width: 85%;
+  }
+}
+
+@media (max-width: 480px) {
+  .portfolioTabs {
+    border-bottom: none;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .portfolioTabs button {
+    border-bottom: 1px solid rgb(173, 174, 184);
+    border-left: 2px solid transparent;
+    text-align: left;
+  }
+
+  .portfolioTabs button.active {
+    border-bottom-color: 1px solid #637cf7;
+  }
+
+  .portfolioGallery {
+    grid-template-columns: 1fr;
+  }
+
+  .Gallery {
+    width: 95%;
+  }
+}
+
+/* ===================================
+   FOCUS STATES - GALLERY COMPONENTS
+   =================================== */
+
+/* Gallery items - bottom border style */
+.galleryItem:focus {
+  outline: none !important;
+}
+
+.galleryItem:focus-visible {
+  outline: none !important;
+}
+
+.galleryItem:focus-visible::after {
+  bottom: -6px !important;
+  display: block !important;
+}
+
+/* Modal close button - circular focus like other round buttons */
+.closeButton:focus {
+  outline: none !important;
+}
+
+.closeButton:focus-visible {
+  outline: 2px solid #667eea !important;
+  outline-offset: 3px !important;
+  border-radius: 50% !important;
+}
+
+/* Remove bottom border for close button since it's circular */
+.closeButton:focus-visible::after {
+  display: none !important;
+}
+
+/* Dark mode for close button focus */
+.Gallery.darkMode .closeButton:focus-visible {
+  outline-color: #9f7aea !important;
+}
+
+/* Portfolio tabs - bottom border style */
+.portfolioTabs button:focus {
+  outline: none !important;
+}
+
+.portfolioTabs button:focus-visible {
+  outline: none !important;
+}
+
+.portfolioTabs button:focus-visible::after {
+  bottom: -4px !important;
+  display: block !important;
+}

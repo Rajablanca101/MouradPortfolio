@@ -1,0 +1,230 @@
+/* SVGArt.module.css - Simplified version based on working SVGBranding */
+
+/* ===================
+   LAYOUT & STRUCTURE
+   =================== */
+
+.container {
+  position: relative;
+  width: 100%;
+  padding-top: 4rem;
+}
+
+.svgWrapper {
+  width: 60%;
+  margin: 0 auto;
+}
+
+.svgObject,
+.svgImage {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.textBox {
+  width: 60%;
+  margin: 2rem auto 0 auto;
+  padding: 2rem;
+  background: transparent;
+  border: 2px solid;
+  border-image: linear-gradient(
+      -45deg,
+      #b8860b,
+      #cd853f,
+      #daa520,
+      #d2691e,
+      #cc7a00,
+      #b8860b
+    )
+    1;  
+  border-image-slice: 1;
+  animation: gradientBorder 3s ease infinite;
+  margin-bottom: 15rem;
+
+  margin-top: 0rem;
+}
+
+/* Disable textBox animation when animations are paused */
+.container.animationsPaused .textBox {
+  animation: none;
+  border-image: linear-gradient(
+      -45deg,
+      #b8860b,
+      #cd853f,
+      #daa520,
+      #d2691e,
+      #cc7a00,
+      #b8860b
+    )
+    1;
+}
+
+/* ===================
+   ACCESSIBILITY
+   =================== */
+
+/* Screen reader only content */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Reduced motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  .textBox {
+    animation: none;
+    /* Static gradient border for reduced motion */
+    border-image: linear-gradient(
+        -45deg,
+        #b8860b,
+        #cd853f,
+        #daa520,
+        #d2691e,
+        #cc7a00,
+        #b8860b
+      )
+      1;
+  }
+}
+
+/* ===================
+   ANIMATIONS
+   =================== */
+
+@keyframes gradientBorder {
+  0% {
+    border-image: linear-gradient(
+        -45deg,
+        #b8860b,
+        #cd853f,
+        #daa520,
+        #d2691e,
+        #cc7a00,
+        #b8860b
+      )
+      1;
+    filter: brightness(1);
+  }
+  25% {
+    border-image: linear-gradient(
+        0deg,
+        #b8860b,
+        #cd853f,
+        #daa520,
+        #d2691e,
+        #cc7a00,
+        #b8860b
+      )
+      1;
+    filter: brightness(1.2);
+  }
+  50% {
+    border-image: linear-gradient(
+        45deg,
+        #b8860b,
+        #cd853f,
+        #daa520,
+        #d2691e,
+        #cc7a00,
+        #b8860b
+      )
+      1;
+    filter: brightness(1.4);
+  }
+  75% {
+    border-image: linear-gradient(
+        90deg,
+        #b8860b,
+        #cd853f,
+        #daa520,
+        #d2691e,
+        #cc7a00,
+        #b8860b
+      )
+      1;
+    filter: brightness(1.2);
+  }
+  100% {
+    border-image: linear-gradient(
+        -45deg,
+        #b8860b,
+        #cd853f,
+        #daa520,
+        #d2691e,
+        #cc7a00,
+        #b8860b
+      )
+      1;
+    filter: brightness(1);
+  }
+}
+
+/* ===================
+   THEME SUPPORT
+   =================== */
+
+/* System preference based themes */
+@media (prefers-color-scheme: light) {
+  .svgObject,
+  .svgImage {
+    filter: invert(1);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .svgObject,
+  .svgImage {
+    filter: none;
+  }
+}
+
+/* Class-based theme system */
+body.light-theme .container .svgObject,
+body.light-theme .container .svgImage,
+body.light .container .svgObject,
+body.light .container .svgImage {
+  filter: invert(1);
+}
+
+body.dark-theme .container .svgObject,
+body.dark-theme .container .svgImage,
+body.dark .container .svgObject,
+body.dark .container .svgImage {
+  filter: none;
+}
+
+/* ===================
+   RESPONSIVE DESIGN
+   =================== */
+
+@media (max-width: 768px) {
+  .svgWrapper {
+    width: 100%;
+  }
+
+  .textBox {
+    width: 90%;
+    padding: 3rem 1.5rem 1.5rem 1.5rem;
+  }
+}
+
+/* ===================
+   HIGH CONTRAST MODE
+   =================== */
+
+@media (prefers-contrast: high) {
+  .textBox {
+    border-width: 3px;
+    /* Solid border for high contrast mode */
+    border-image: none;
+    border-color: currentColor;
+  }
+}

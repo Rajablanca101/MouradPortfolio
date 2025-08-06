@@ -1,0 +1,43 @@
+/* Component Container */
+.wrapper {
+  width: 100%;
+  padding-top: 2rem;
+}
+
+.container {
+  width: 100%;
+}
+
+/* Dark mode styles */
+.darkMode {
+  /* Add any container-specific dark mode styles here if needed */
+}
+
+.headingDark {
+  color: #7efe89;
+}
+
+.paragraphDark {
+  color: #e0e0e0;
+}
+
+/* If you need to style the .paragraph class that's used in the JSX */
+.paragraph {
+  line-height: 1.6;
+  margin-top: 1rem;
+}
+
+/* Responsive Design */
+/* Tablets (768px and below) */
+@media (max-width: 768px) {
+  .container {
+    width: 90%;
+  }
+}
+
+/* Mobile (480px and below) */
+@media (max-width: 480px) {
+  .container {
+    width: 95%;
+  }
+}

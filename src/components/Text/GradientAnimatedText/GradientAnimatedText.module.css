@@ -1,0 +1,40 @@
+/* Component Container */
+.wrapper {
+  width: 100%;
+  padding-top: 2rem;
+}
+
+.container {
+  width: 100%;
+}
+
+/* Animations */
+@keyframes shine {
+  to {
+    background-position: -400% center;
+  }
+}
+
+/* CRITICAL WCAG FIX: Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  @keyframes shine {
+    to {
+      background-position: 0% center;
+    }
+  }
+}
+
+/* Responsive Design */
+/* Tablets (768px and below) */
+@media (max-width: 768px) {
+  .container {
+    width: 90%;
+  }
+}
+
+/* Mobile (480px and below) */
+@media (max-width: 480px) {
+  .container {
+    width: 95%;
+  }
+}

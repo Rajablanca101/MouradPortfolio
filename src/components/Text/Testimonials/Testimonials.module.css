@@ -1,0 +1,593 @@
+/* WCAG FIXES: CRITICAL WCAG FIX - Added visually hidden utility for screen reader only content */
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link styling - Matching Header style */
+.skipContent {
+  position: fixed !important; /* Changed to fixed like Header */
+  left: -9999px !important; /* This hides it off-screen */
+  top: 20px !important; /* Position from top of viewport */
+  z-index: 99999 !important; /* Maximum z-index to ensure it's always on top */
+  padding: 12px 20px !important; /* Increased padding like Header */
+  background-color: #000000 !important; /* Black background for contrast */
+  color: #ffffff !important; /* White text color */
+  text-decoration: none !important;
+  border-radius: 4px !important;
+  font-size: 12px !important; /* Larger for better visibility */
+  font-weight: 600 !important; /* Bolder weight */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, sans-serif !important; /* System font stack */
+  white-space: nowrap !important; /* Prevents text wrapping */
+  transition: none !important; /* Prevents animation when appearing */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important; /* Added shadow */
+  display: block !important; /* Ensure it's displayed as block */
+  width: auto !important; /* Auto width based on content */
+  height: auto !important; /* Auto height based on content */
+  margin: 0 !important; /* Reset any margins */
+}
+
+/* Show skip link when focused (tab key pressed) */
+.skipContent:focus {
+  left: 5px !important; /* Position close to left edge with small margin */
+  outline-offset: 2px !important;
+}
+
+/* ===========================
+   FOCUS STATES - Matching Header Style
+   =========================== */
+/* *:focus-visible::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #1d45c7;
+  animation: focusSlideIn 0.3s ease-out;
+  pointer-events: none;
+  z-index: 9999;
+} */
+
+/* Dark mode focus states */
+/* body.dark-mode *:focus-visible::after,
+.darkMode *:focus-visible::after,
+[class*="darkMode"] *:focus-visible::after {
+  background: #ff00bb;
+} */
+
+/* Buttons and interactive elements - adjust positioning */
+.testimonials button:focus-visible::after,
+.testimonials a:focus-visible::after,
+.testimonials [role="button"]:focus-visible::after,
+.testimonials [role="switch"]:focus-visible::after,
+.testimonials label:focus-visible::after,
+.testimonials [tabindex]:focus-visible::after {
+  bottom: -4px; /* Slightly less gap for buttons/links for visual balance */
+}
+
+.footerContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 90%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+  gap: 40px;
+}
+
+/* Container Styles */
+.testimonialSlider {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 2rem;
+}
+
+.testimonialContainer {
+  position: relative;
+  padding: 4rem 8rem;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  margin-bottom: 12.1rem;
+  cursor: pointer;
+  animation: fadeIn 0.6s ease-out;
+  border-radius: 0.5rem;
+
+  /* Default (Light mode) neumorphism */
+  background-color: #e0e5ec;
+  box-shadow: inset 4px 4px 8px #a3b1c6, inset -4px -4px 8px #ffffff;
+  border: none;
+}
+
+/* Dark mode neumorphism */
+.testimonialSlider[data-theme="dark"] .testimonialContainer {
+  background-color: #1a1f3a;
+  box-shadow: inset 8px 8px 16px #0d1021, inset -8px -8px 16px #272f59,
+    3px 3px 6px #0d1021, -3px -3px 6px #272f59;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+/* WCAG FIXES: CRITICAL WCAG FIX - Enhanced focus styles with border glow */
+.testimonialContainer:focus-visible {
+  outline: none !important;
+  border: 2px solid #2563eb !important;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1), 0 0 20px rgba(37, 99, 235, 0.4),
+    0 0 40px rgba(37, 99, 235, 0.2), inset 0 0 15px rgba(37, 99, 235, 0.1) !important;
+  animation: glowPulse 2s ease-in-out infinite !important;
+  border-radius: 0.5rem !important;
+}
+
+.testimonialSlider[data-theme="dark"] .testimonialContainer:focus-visible {
+  outline: none !important;
+  border: 2px solid #2563eb !important;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1), 0 0 20px rgba(37, 99, 235, 0.4),
+    0 0 40px rgba(37, 99, 235, 0.2), inset 0 0 15px rgba(37, 99, 235, 0.1) !important;
+  animation: glowPulse 2s ease-in-out infinite !important;
+  border-radius: 0.5rem !important;
+}
+
+/* Hover effects */
+.testimonialContainer:hover {
+  box-shadow: 10px 10px 20px #a3b1c6, -10px -10px 20px #ffffff,
+    0 0 20px rgba(37, 99, 235, 0.05);
+  transform: translateY(-2px);
+}
+
+.testimonialSlider[data-theme="dark"] .testimonialContainer:hover {
+  box-shadow: 10px 10px 20px #0d1021, -10px -10px 20px #272f59,
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 0 20px rgba(3, 238, 255, 0.05);
+  transform: translateY(-2px);
+}
+
+/* Active states */
+.testimonialContainer:active {
+  transform: translateY(0);
+}
+
+.testimonialContent {
+  overflow: hidden;
+  position: relative;
+  min-height: 180px;
+}
+
+/* Slide Animation */
+.testimonialSlide {
+  transition: transform 800ms cubic-bezier(0.4, 0, 0.2, 1);
+  width: 100%;
+  opacity: 1;
+}
+
+.slideLeft {
+  transform: translateX(-100%);
+  opacity: 0;
+}
+
+.slideRight {
+  transform: translateX(100%);
+  opacity: 0;
+}
+
+/* Content Layout */
+.testimonialInner {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.testimonialText {
+  flex: 1;
+  position: relative;
+  animation: fadeIn 1s ease-in-out;
+}
+
+/* Text Styles */
+.testimonialQuote {
+  line-height: 1.8;
+  /* Default (Light mode) color */
+  color: #3d3d3d;
+  font-size: 1.2rem;
+  line-height: 1.8rem;
+  margin-bottom: 1rem;
+  font-weight: 400;
+  position: relative;
+  z-index: 2;
+  animation: fadeInUp 1s ease-out 0.2s both;
+  margin-left: -4rem;
+  margin-right: -4rem;
+  padding-left: 4rem;
+  padding-right: 4rem;
+}
+
+/* Dark mode text color */
+.testimonialSlider[data-theme="dark"] .testimonialQuote {
+  color: #e9e9e9;
+}
+
+.testimonialAuthor {
+  margin-top: 3rem;
+  font-weight: 400;
+  /* Default (Light mode) color */
+  color: #111827;
+  margin-bottom: 0.25rem;
+  animation: fadeInUp 1s ease-out 0.4s both;
+}
+
+/* Dark mode author color */
+.testimonialSlider[data-theme="dark"] .testimonialAuthor {
+  color: rgba(149, 165, 255, 0.95);
+}
+
+.testimonialRole {
+  font-size: 0.875rem;
+  /* Default (Light mode) color */
+  color: #4b5563;
+  font-weight: 300;
+  animation: fadeInUp 1s ease-out 0.6s both;
+}
+
+/* Dark mode role color */
+.testimonialSlider[data-theme="dark"] .testimonialRole {
+  color: #bfc2c6;
+}
+
+/* Navigation with Neumorphism */
+.testimonialNav {
+  position: absolute;
+  top: 50%;
+  left: 20px;
+  right: 20px;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  z-index: 2;
+}
+
+.testimonialNav button {
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+
+  /* Default (Light mode) neumorphism for buttons */
+  background-color: #e0e5ec;
+  box-shadow: 3px 3px 6px #a3b1c6, -3px -3px 6px #ffffff;
+  color: #2563eb;
+}
+
+/* Dark mode button styles */
+.testimonialSlider[data-theme="dark"] .testimonialNav button {
+  background-color: #1a1f3a;
+  box-shadow: 3px 3px 6px #0d1021, -3px -3px 6px #272f59;
+  color: #60a5fa;
+}
+
+/* WCAG FIXES: CRITICAL WCAG FIX - Enhanced disabled state styling */
+.testimonialNav button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* WCAG FIXES: CRITICAL WCAG FIX - Enhanced focus styles for navigation buttons */
+.testimonialNav button:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.testimonialSlider[data-theme="dark"] .testimonialNav button:focus-visible {
+  outline: 2px solid #03eeff;
+  outline-offset: 2px;
+}
+
+.testimonialNav button:hover:not(:disabled) {
+  box-shadow: inset 2px 2px 4px #a3b1c6, inset -2px -2px 4px #ffffff;
+  transform: scale(1.05);
+}
+
+.testimonialSlider[data-theme="dark"]
+  .testimonialNav
+  button:hover:not(:disabled) {
+  box-shadow: inset 2px 2px 4px #0d1021, inset -2px -2px 4px #272f59;
+  transform: scale(1.05);
+}
+
+.testimonialNav button:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+/* Dots with Neumorphism */
+.testimonialDots {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.testimonialDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+
+  /* Default (Light mode) neumorphism for dots */
+  background-color: #e0e5ec;
+  box-shadow: inset 2px 2px 3px #a3b1c6, inset -2px -2px 3px #ffffff;
+}
+
+/* Dark mode dot styles */
+.testimonialSlider[data-theme="dark"] .testimonialDot {
+  background-color: #1a1f3a;
+  box-shadow: inset 2px 2px 3px #0d1021, inset -2px -2px 3px #272f59;
+}
+
+/* WCAG FIXES: CRITICAL WCAG FIX - Enhanced disabled state for dots */
+.testimonialDot:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* WCAG FIXES: CRITICAL WCAG FIX - Enhanced focus styles for dots */
+.testimonialDot:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.testimonialSlider[data-theme="dark"] .testimonialDot:focus-visible {
+  outline: 2px solid #03eeff;
+  outline-offset: 2px;
+}
+
+.testimonialDot.active {
+  background-color: #2563eb;
+  box-shadow: 0 0 8px rgba(37, 99, 235, 0.5);
+}
+
+.testimonialSlider[data-theme="dark"] .testimonialDot.active {
+  background-color: #60a5fa;
+  box-shadow: 0 0 8px rgba(96, 165, 250, 0.5);
+}
+
+.testimonialDot:hover:not(.active):not(:disabled) {
+  transform: scale(1.2);
+  box-shadow: 2px 2px 4px #a3b1c6, -2px -2px 4px #ffffff;
+}
+
+.testimonialSlider[data-theme="dark"]
+  .testimonialDot:hover:not(.active):not(:disabled) {
+  transform: scale(1.2);
+  box-shadow: 2px 2px 4px #0d1021, -2px -2px 4px #272f59;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes focusSlideIn {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+  to {
+    width: 100%;
+    opacity: 1;
+  }
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1),
+      0 0 20px rgba(37, 99, 235, 0.4), 0 0 40px rgba(37, 99, 235, 0.2),
+      inset 0 0 15px rgba(37, 99, 235, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2),
+      0 0 30px rgba(37, 99, 235, 0.6), 0 0 50px rgba(37, 99, 235, 0.3),
+      inset 0 0 20px rgba(37, 99, 235, 0.15);
+  }
+}
+
+@keyframes glowPulseDark {
+  0%,
+  100% {
+    box-shadow: 0 0 0 4px rgba(3, 238, 255, 0.1),
+      0 0 20px rgba(3, 238, 255, 0.4), 0 0 40px rgba(3, 238, 255, 0.2),
+      inset 0 0 15px rgba(3, 238, 255, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(3, 238, 255, 0.2),
+      0 0 30px rgba(3, 238, 255, 0.6), 0 0 50px rgba(3, 238, 255, 0.3),
+      inset 0 0 20px rgba(3, 238, 255, 0.15);
+  }
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1),
+      0 0 20px rgba(37, 99, 235, 0.4), 0 0 40px rgba(37, 99, 235, 0.2),
+      inset 0 0 15px rgba(37, 99, 235, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2),
+      0 0 30px rgba(37, 99, 235, 0.6), 0 0 50px rgba(37, 99, 235, 0.3),
+      inset 0 0 20px rgba(37, 99, 235, 0.15);
+  }
+}
+
+@keyframes glowPulseDark {
+  0%,
+  100% {
+    box-shadow: 0 0 0 4px rgba(3, 238, 255, 0.1),
+      0 0 20px rgba(3, 238, 255, 0.4), 0 0 40px rgba(3, 238, 255, 0.2),
+      inset 0 0 15px rgba(3, 238, 255, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(3, 238, 255, 0.2),
+      0 0 30px rgba(3, 238, 255, 0.6), 0 0 50px rgba(3, 238, 255, 0.3),
+      inset 0 0 20px rgba(3, 238, 255, 0.15);
+  }
+}
+
+/* Accessibility - High Contrast Mode */
+@media (prefers-contrast: high) {
+  .testimonialContainer {
+    box-shadow: inset 4px 4px 8px #a3b1c6, inset -4px -4px 8px #ffffff,
+      0 0 0 2px #5e5e5e;
+  }
+
+  .testimonialSlider[data-theme="dark"] .testimonialContainer {
+    box-shadow: inset 8px 8px 16px #0d1021, inset -8px -8px 16px #272f59,
+      0 0 0 2px rgba(255, 255, 255, 0.2);
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 640px) {
+  .testimonialSlider {
+    padding: 0 1rem;
+  }
+
+  .testimonialContainer {
+    padding: 1.5rem 3rem;
+  }
+
+  .testimonialInner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .testimonialQuote {
+    font-size: 1rem;
+    padding-left: 0;
+    padding-right: 0;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+    max-width: 90%;
+    text-align: left;
+  }
+
+  .testimonialAuthor {
+    padding-left: 0;
+  }
+
+  .testimonialRole {
+    padding-left: 0;
+  }
+
+  .testimonialNav {
+    left: 10px;
+    right: 10px;
+  }
+
+  .testimonialNav button {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .testimonialContainer,
+  .testimonialSlide,
+  .testimonialNav button,
+  .testimonialDot {
+    transition: none;
+  }
+
+  .testimonialContainer,
+  .testimonialText {
+    animation: none;
+  }
+}
+
+/* ===================================
+   FOCUS STATES - TESTIMONIAL COMPONENTS
+   =================================== */
+
+/* Testimonial navigation arrows - circular focus like toggle button */
+.testimonials .testimonialNav button:focus-visible,
+.testimonials [class*="testimonialNav"] button:focus-visible {
+  outline: 2px solid #667eea !important;
+  outline-offset: 3px !important;
+  border-radius: 50% !important;
+}
+
+/* Remove the bottom border for nav arrows since they get circular focus */
+.testimonials .testimonialNav button:focus-visible::after,
+.testimonials [class*="testimonialNav"] button:focus-visible::after {
+  display: none !important;
+}
+
+/* Dark mode for testimonial nav button focus */
+.testimonials body.dark-mode .testimonialNav button:focus-visible,
+.testimonials body.dark-mode [class*="testimonialNav"] button:focus-visible,
+.testimonials .darkMode .testimonialNav button:focus-visible,
+.testimonials .darkMode [class*="testimonialNav"] button:focus-visible,
+.testimonials [class*="darkMode"] .testimonialNav button:focus-visible,
+.testimonials [class*="darkMode"] [class*="testimonialNav"] button:focus-visible {
+  outline-color: #9f7aea !important;
+}
+
+/* Testimonial dots - keep bottom border */
+.testimonialSlider .testimonialDot:focus-visible,
+.testimonialSlider [class*="testimonialDot"]:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.testimonialSlider .testimonialDot:focus-visible::after,
+.testimonialSlider [class*="testimonialDot"]:focus-visible::after {
+  bottom: -4px;
+  display: block !important;
+}
+
+/* Testimonial container - border glow for keyboard navigation */
+.testimonialSlider .testimonialContainer:focus-visible,
+.testimonialSlider [class*="testimonialContainer"]:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.testimonialSlider .testimonialContainer:focus-visible::after,
+.testimonialSlider [class*="testimonialContainer"]:focus-visible::after {
+  display: none !important;
+}

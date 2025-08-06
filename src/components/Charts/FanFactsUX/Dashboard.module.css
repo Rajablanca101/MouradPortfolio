@@ -1,0 +1,138 @@
+/* Dashboard.module.css - Component controls its own styles */
+
+/* Dark mode background */
+.dashboard {
+  min-height: 100vh;
+  width: 100%;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* WCAG FIXES: Skip link for keyboard navigation accessibility */
+.skipLink {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  background: #000;
+  color: #fff;
+  padding: 8px;
+  text-decoration: none;
+  border-radius: 4px;
+  z-index: 1000;
+  font-size: 14px;
+  font-weight: 500;
+  transition: top 0.3s ease;
+}
+
+.skipLink:focus {
+  top: 6px;
+}
+
+.background {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.backgroundElements {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bgElement2 {
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, #3b82f6 0%, transparent 70%);
+  bottom: -300px;
+  right: -300px;
+}
+
+/* Light mode - hide background elements */
+body:not(.dark-mode) .dashboard .background .backgroundElements {
+  display: none;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  padding: 2rem 0;
+}
+
+/* WCAG FIXES: Main content landmark styling */
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem 0;
+  }
+}
+
+/* DashboardHeader styles moved here to avoid duplication */
+.header {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 2rem;
+  width: 90%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.content {
+  text-align: center;
+  width: 100%;
+}
+
+/* Title with maximum specificity to override App.css */
+.dashboard .container .header .content .title {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: #3c8bf9;
+  text-align: center;
+}
+
+/* Dark mode title - explicit override */
+body.dark-mode .dashboard .container .header .content .title {
+  color: #3c8bf9 !important; /* Only use !important here if absolutely necessary */
+}
+
+/* Light mode title - explicit override */
+body:not(.dark-mode) .dashboard .container .header .content .title {
+  color: #050796;
+}
+
+/* Responsive Design */
+@media (min-width: 640px) {
+  .header {
+    flex-direction: row;
+    margin-bottom: 3rem;
+  }
+
+  .content {
+    text-align: left;
+  }
+
+  .dashboard .container .header .content .title {
+    font-size: 3rem;
+  }
+}
+
+/* WCAG FIXES: High contrast mode support */
+@media (prefers-contrast: high) {
+  .dashboard .container .header .content .title {
+    font-weight: 600;
+  }
+
+  .skipLink {
+    border: 2px solid #fff;
+  }
+}

@@ -1,0 +1,217 @@
+/* Main container that holds both text layers */
+.container {
+  position: relative;
+  width: 100%;
+  height: 80px;
+  margin: 3rem auto;
+  overflow: visible; /* Allow content to be visible outside container bounds */
+  display: flex;
+  justify-content: center; /* Center content horizontally */
+  align-items: center; /* Center content vertically */
+}
+
+/* Red text - base layer with blur effect */
+.redText {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* Center the text perfectly */
+  font-size: 4rem;
+  text-transform: uppercase;
+  color: #b1af63!important;
+  letter-spacing: 0.2rem; /* Spacing between letters */
+  line-height: 1;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: bold;
+  white-space: nowrap; /* Prevent text wrapping */
+  z-index: 1; /* Base layer */
+  filter: blur(5px); /* Apply blur effect */
+}
+
+/* Green/Yellow text - revealed only inside the moving circle */
+.greenText {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* Center the text perfectly */
+  font-size: 4rem;
+  text-transform: uppercase;
+  color: #ffe600!important;
+  letter-spacing: 0.2rem;
+  line-height: 1;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: bold;
+  white-space: nowrap;
+  z-index: 5; /* Above red text but below border circle */
+  /* Add background to block the red text blur */
+  background-color: #141c2f;
+  padding: 20px 40px; /* Add padding to ensure full coverage */
+  /* Initial clip-path hides all text */
+  clip-path: circle(0px at 0px 50%);
+  /* Animate the clip-path to create reveal effect */
+  animation: revealText 6s ease-in-out infinite alternate;
+}
+
+/* Moving border circle that outlines the reveal area */
+.borderCircle {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 3px solid #b6b6ac!important; /* Yellow border */
+  border-radius: 50%;
+  pointer-events: none; /* Allow clicks to pass through */
+  z-index: 15; /* Place above green text */
+  animation: borderMove 6s ease-in-out infinite alternate;
+  box-sizing: border-box;
+}
+
+/* Magnifier handle */
+@media (max-width: 900px) {
+  .magnifierHandle {
+    position: absolute;
+    width: 10px;
+    height: 30px;
+    background-color: #b6b6ac;
+    bottom: -32px; /* Position below the circle */
+    left: 126%;
+    transform: translateX(-50%) rotate(135deg); /* Center and angle the handle */
+    transform-origin: top center;
+    border-radius: 5px 5px 0 0;
+  }
+}
+@media (min-width: 901px) {
+  .magnifierHandle {
+    position: absolute;
+    width: 10px;
+    height: 40px;
+    background-color: #b6b6ac;
+    bottom: -60px; /* Position below the circle */
+    left: 125%;
+    transform: translateX(-50%) rotate(135deg); /* Center and angle the handle */
+    transform-origin: top center;
+    border-radius: 5px 5px 0 0;
+  }
+}
+
+/* Animation for the circular reveal window */
+@keyframes revealText {
+  0% {
+    /* Start position: 400px left of center with 40px radius circle */
+    clip-path: circle(40px at calc(50% - 400px) 50%);
+  }
+  100% {
+    /* End position: 400px right of center with 40px radius circle */
+    clip-path: circle(40px at calc(50% + 400px) 50%);
+  }
+}
+
+/* Animation for the border circle movement */
+@keyframes borderMove {
+  0% {
+    /* Start position: 400px left of center */
+    left: calc(50% - 400px);
+  }
+  100% {
+    /* End position: 400px right of center */
+    left: calc(50% + 400px);
+  }
+}
+
+/* Mobile responsive styles */
+.containerMobile {
+  height: 50px; /* Smaller height for mobile */
+  margin: 2rem auto; /* Reduced margin */
+  width: 90%; /* Take only 90% of viewport width on mobile */
+  max-width: 90vw; /* Ensure it doesn't exceed 90% viewport width */
+}
+
+/* Smaller text size for mobile devices */
+.redTextMobile,
+.greenTextMobile {
+  font-size: 1.6rem; /* Reduced by 20% from 2rem */
+  letter-spacing: 0.08rem; /* Proportionally reduced letter spacing */
+}
+
+/* Adjust padding for mobile */
+.greenTextMobile {
+  padding: 10px 20px; /* Smaller padding for mobile */
+}
+
+/* Reduced blur for mobile for better readability */
+.redTextMobile {
+  filter: blur(3px);
+}
+
+/* Mobile-specific animation with adjusted values */
+.greenTextMobile {
+  animation: revealTextMobile 4s ease-in-out infinite alternate;
+}
+
+/* Mobile border circle styles */
+.borderCircleMobile {
+  width: 40px;
+  height: 40px;
+  border-width: 2px;
+  animation: borderMoveMobile 4s ease-in-out infinite alternate;
+}
+
+/* Mobile magnifier handle styles */
+.magnifierHandleMobile {
+  width: 6px;
+  height: 20px;
+  bottom: -20px;
+}
+
+/* Mobile animation with smaller movement range and circle size */
+@keyframes revealTextMobile {
+  0% {
+    /* Adjusted movement range for 90% width container */
+    clip-path: circle(20px at calc(50% - 150px) 50%);
+  }
+  100% {
+    clip-path: circle(20px at calc(50% + 150px) 50%);
+  }
+}
+
+/* Mobile border circle movement animation */
+@keyframes borderMoveMobile {
+  0% {
+    left: calc(50% - 150px);
+  }
+  100% {
+    left: calc(50% + 150px);
+  }
+}
+
+/* Dark mode color adjustments */
+.redTextDark {
+  color: #cc0000; /* Slightly darker red */
+  opacity: 0.8; /* Slight transparency for softer appearance */
+}
+
+.greenTextDark {
+  color: #00ff00; /* Keep bright green for contrast */
+  background-color: #141c2f; /* Same background for dark mode */
+}
+
+/* Dark mode border circle - enhanced visibility */
+.borderCircleDark {
+  border-color: #ffff00;
+  box-shadow: 0 0 10px rgba(255, 255, 0, 0.5); /* Add glow effect in dark mode */
+}
+
+/* Dark mode magnifier handle */
+.magnifierHandleDark {
+  box-shadow: 0 0 8px rgba(255, 255, 0, 0.5); /* Add glow to handle in dark mode */
+}
+
+/* Smooth transitions for all state changes (dark mode, resize, etc.) */
+.container,
+.redText,
+.greenText,
+.borderCircle {
+  transition: all 0.3s ease;
+}
