@@ -55,11 +55,11 @@ const testimonials = [
   },
   {
     id: 2,
-    name: "Tom Reyes",
-    role: "Marketing Strategist",
-    company: "BrightPixel",
+    name: "Kenton Doyle ",
+    role: "Director",
+    company: "Harvard Web Pubslishing",
     quote:
-        "From concept to final delivery, Mourad brought our vision to life with professionalism and care. His digital media work gave our startup a polished, confident look right from launch.",
+        "Mourad's warmth and empathy shined as he learned how to translate business needs into thoughtful user experiences. A fast-learning and terrific colleague, he was a joy to work with and will add value wherever he goes!",
   },
   {
     id: 3,
