@@ -565,12 +565,14 @@ const Footer = (): JSX.Element => {
       </div>
 
       <div className={styles.footerBottom}>
-        <span className={styles.designedBy}>
-          Content and Design by Mourad - {currentYear}
-        </span>
-        <span className={styles.designedBy}>
-          Vibe Coded with Next JS
-        </span>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px' }}>
+          <span className={styles.designedBy}>
+            Content and Design by Mourad - {currentYear}
+          </span>
+          <span className={styles.designedBy}>
+            Vibe Coded with Next JS
+          </span>
+        </div>
       </div>
 
       {/* Anchor point for skip link */}
