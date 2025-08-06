@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { useAnimation } from "../../../contexts/AnimationContext";
-import styles from "./SVGUXCOMP.module.css";
+import styles from "./SVGUXComp.module.css";
 
 // Import the images
 import UXBothWebP from "../../../../public/images/UXBoth.webp";
