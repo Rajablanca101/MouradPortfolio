@@ -3,7 +3,7 @@ const nextConfig = {
   images: {
     domains: [],
   },
-  // Disable CSS HMR to prevent the removeChild error
+
   experimental: {
     esmExternals: false,
   },
@@ -11,20 +11,20 @@ const nextConfig = {
   async headers() {
     return [
       {
-        source: '/((?!api|_next/static|_next/image|favicon.ico).*)',
+        source: "/((?!api|_next/static|_next/image|favicon.ico).*)",
         headers: [
           {
-            key: 'Cache-Control',
-            value: 'public, max-age=0, must-revalidate',
+            key: "Cache-Control",
+            value: "public, max-age=0, must-revalidate",
           },
         ],
       },
       {
-        source: '/_next/static/(.*)',
+        source: "/_next/static/(.*)",
         headers: [
           {
-            key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable',
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
           },
         ],
       },
@@ -34,7 +34,7 @@ const nextConfig = {
     // Handle SVG files as URLs instead of React components
     config.module.rules.push({
       test: /\.svg$/,
-      type: 'asset/resource',
+      type: "asset/resource",
     });
 
     // Disable CSS HMR in development to prevent errors
@@ -47,6 +47,6 @@ const nextConfig = {
 
     return config;
   },
-}
+};
 
 module.exports = nextConfig;
