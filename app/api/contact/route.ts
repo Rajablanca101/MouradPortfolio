@@ -1,8 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
+import nodemailer from 'nodemailer';
 
 export async function POST(request: NextRequest) {
   try {
-    const { name, email, message } = await request.json();
+    const body = await request.json();
+    const { name, email, message } = body as { name: string; email: string; message: string };
     
     // Validate required fields
     if (!name || !email || !message) {
@@ -20,17 +22,44 @@ export async function POST(request: NextRequest) {
         { status: 400 }
       );
     }
-    
-    // Log the message (in production, you'd send this via email or save to database)
-    console.log('Contact form submission:', {
-      name,
-      email,
-      message,
-      timestamp: new Date().toISOString()
+
+    // Create transporter
+    const transporter = nodemailer.createTransport({
+      service: 'gmail',
+      auth: {
+        user: process.env.EMAIL_USER,
+        pass: process.env.EMAIL_APP_PASSWORD,
+      },
     });
+
+    // Email options
+    const mailOptions = {
+      from: process.env.EMAIL_USER,
+      to: process.env.RECIPIENT_EMAIL,
+      subject: `Contact Form Submission from ${name}`,
+      html: `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+          <h2 style="color: #333; border-bottom: 2px solid #007bff; padding-bottom: 10px;">
+            New Contact Form Submission
+          </h2>
+          <div style="background: #f8f9fa; padding: 20px; border-radius: 5px; margin: 20px 0;">
+            <p style="margin: 10px 0;"><strong>Name:</strong> ${name}</p>
+            <p style="margin: 10px 0;"><strong>Email:</strong> ${email}</p>
+            <p style="margin: 10px 0;"><strong>Message:</strong></p>
+            <div style="background: white; padding: 15px; border-left: 4px solid #007bff; margin-top: 10px;">
+              ${message.replace(/\n/g, '<br>')}
+            </div>
+          </div>
+          <p style="color: #666; font-size: 12px; margin-top: 30px;">
+            This email was sent from your website contact form.
+          </p>
+        </div>
+      `,
+      replyTo: email,
+    };
+
+    await transporter.sendMail(mailOptions);
     
-    // For now, just return success
-    // In production, you'd integrate with an email service like SendGrid, Nodemailer, etc.
     return NextResponse.json(
       { message: 'Message sent successfully' },
       { status: 200 }
@@ -39,7 +68,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error('Contact form error:', error);
     return NextResponse.json(
-      { error: 'Internal server error' },
+      { error: 'Failed to send email' },
       { status: 500 }
     );
   }
