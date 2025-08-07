@@ -115,18 +115,6 @@
   background-clip: text;
 }
 
-/* Logo SVG Dark Mode Styles - Apply to any element with darkMode class */
-.darkMode {
-  filter: invert(1) brightness(0.9) contrast(1.1);
-  transition: filter 0.3s ease;
-}
-
-/* Light mode (default) - no filter */
-img:not(.darkMode) {
-  filter: none;
-  transition: filter 0.3s ease;
-}
-
 /* Animations */
 @keyframes fadeInLogo {
   0% {

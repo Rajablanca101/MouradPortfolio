@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import useScrollToHash from "./../components//HeaderFooter/Footer/Hooks/useScrollToHash/useScrollToHash"; // Adjust path as needed
+import useScrollToHash from "../components/HeaderFooter/Footer/Hooks/useScrollToHash/useScrollToHash"; // Adjust path as needed
 
 // Banner Components
 import BannerScalling from "../components/Banner/BannerScalling/BannerScalling";
