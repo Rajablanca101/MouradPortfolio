@@ -11,9 +11,7 @@ export default function HostnameChecker({ children }: { children: React.ReactNod
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const hostname = window.location.hostname;
-      if (hostname.includes('mourad-portfolio.com')) {
-        setShowUnderConstruction(true);
-      }
+      // Removed coming soon check - site is ready for production
     }
   }, []);
 
