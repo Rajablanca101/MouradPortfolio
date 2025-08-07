@@ -150,8 +150,8 @@
   max-width: 50%;
 }
 
-.textSection .heading {
-  color: #7efe89;
+.textSection h1 {
+  color: #7e9cfe !important;
   font-size: 1.6rem;
   text-transform: uppercase;
 }

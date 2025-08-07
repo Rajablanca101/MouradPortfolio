@@ -7,7 +7,14 @@
       "Bash(grep:*)",
       "Bash(git add:*)",
       "Bash(git commit:*)",
-      "Bash(git push:*)"
+      "Bash(git push:*)",
+      "Bash(node:*)",
+      "Bash(npm --version)",
+      "Bash(npm run dev:*)",
+      "Bash(npm install)",
+      "Bash(npx tsc:*)",
+      "Bash(npm start)",
+      "Bash(npm run build:*)"
     ],
     "deny": []
   }

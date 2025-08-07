@@ -218,7 +218,7 @@ body.dark-mode h1,
 body.dark-mode h2,
 body.dark-mode h3,
 body.dark-mode .heading {
-  color: #7efe89;
+  color: #7efe89 !important;
 }
 
 body.dark-mode p,
@@ -231,7 +231,7 @@ body.dark-mode .paragraph {
 .darkMode h2,
 .darkMode h3,
 .darkMode .heading {
-  color: #7efe89;
+  color: #7efe89 !important;
 }
 
 .darkMode p,
@@ -458,10 +458,10 @@ select:focus-visible::after {
     color: #ff0000; */
 }
 
-body.dark-mode h1,
+/* body.dark-mode h1,
 .darkMode h1 {
-  color: #00ff00; /* Bright lime green */
-}
+  color: #00ff00; 
+} */
 
 body.dark-mode h2,
 .darkMode h2 {
