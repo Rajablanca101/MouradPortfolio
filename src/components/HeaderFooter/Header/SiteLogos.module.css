@@ -29,7 +29,6 @@
   top: 10px;
 }
 
-/* Focus styles handled by App.css - removed individual focus styles */
 
 .logoSvg.logoVisible {
   opacity: 1;
