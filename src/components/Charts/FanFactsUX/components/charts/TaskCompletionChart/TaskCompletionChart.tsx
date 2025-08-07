@@ -86,8 +86,8 @@ const TaskCompletionChart = () => {
   };
 
   const renderChart = () => {
-    const centerX = 120;
-    const centerY = 120;
+    const centerX = 140;
+    const centerY = 140;
     const radius = 80;
     let currentAngle = 0;
 
@@ -100,8 +100,7 @@ const TaskCompletionChart = () => {
         </div>
 
         <svg
-          width="240"
-          height="240"
+          viewBox="0 0 280 280"
           className={styles.svg}
           role="img"
           aria-labelledby="chart-title"

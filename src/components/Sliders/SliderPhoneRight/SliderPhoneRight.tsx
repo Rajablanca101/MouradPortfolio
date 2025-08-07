@@ -376,6 +376,55 @@ const SliderPhoneRight: React.FC = () => {
                 />
               ))}
             </div>
+
+            {/* Arrow buttons container for mobile */}
+            <div className={styles.arrowContainer}>
+              <button
+                onClick={() => changeSlide(-1)}
+                disabled={currentIndex === 0}
+                className={`${styles.navButton} ${styles.navButtonLeft}`}
+                aria-label={`Previous slide. Currently showing slide ${
+                  currentIndex + 1
+                } of ${images.length}`}
+              >
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+
+              <button
+                onClick={() => changeSlide(1)}
+                disabled={currentIndex === images.length - 1}
+                className={`${styles.navButton} ${styles.navButtonRight}`}
+                aria-label={`Next slide. Currently showing slide ${
+                  currentIndex + 1
+                } of ${images.length}`}
+              >
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
           </div>
         </section>
       </div>

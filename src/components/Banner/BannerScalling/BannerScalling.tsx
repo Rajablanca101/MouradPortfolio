@@ -32,6 +32,17 @@ const BannerScalling = ({
     zoomClass ? styles[zoomClass] : ""
   } ${isPaused ? styles.animationsPaused : ""}`;
 
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 480);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
   return (
     <section
       className={styles.zoomScroll}
@@ -45,7 +56,11 @@ const BannerScalling = ({
           className={imageClassName}
           loading="lazy"
           fill
-          style={{ objectFit: "cover", objectPosition: "center center" }}
+          sizes="(max-width: 480px) 100vw, (max-width: 768px) 70vw, 70vw"
+          style={{ 
+            objectFit: isMobile ? "contain" : "cover", 
+            objectPosition: "center" 
+          }}
         />
       </div>
     </section>

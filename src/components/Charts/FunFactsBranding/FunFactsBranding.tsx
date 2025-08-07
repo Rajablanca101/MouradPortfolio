@@ -772,7 +772,7 @@ const FunFactsBranding = () => {
             <div
               className={`${commonStyles.chartCard} ${
                 !isDarkMode ? commonStyles.lightMode : ""
-              }`}
+              } ${styles.emotionsChartCard}`}
               onMouseEnter={() => setActiveChart("emotions")}
               onMouseLeave={() => setActiveChart(null)}
               role="group"

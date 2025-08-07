@@ -399,8 +399,8 @@
 
   .container .textSection .textContent,
   .container .textSection .description {
-    font-size: 0.875rem;
-    line-height: 1.6;
+    font-size: 1rem;
+    line-height: 1.8rem;
   }
 
   .container .imageSection {

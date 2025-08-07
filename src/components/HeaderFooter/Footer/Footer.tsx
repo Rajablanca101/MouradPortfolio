@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useRef } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import ContactForm from "./ContactForm";
 import Image from "next/image";
 import LogoButtom from "./LogoButtom.webp";
@@ -13,7 +13,15 @@ declare var window: Window;
 const Footer = (): JSX.Element => {
   const currentYear = new Date().getFullYear();
   const router = useRouter();
+  const pathname = usePathname();
   const isMouseClickRef = useRef(false);
+
+  // Match header logic for active states
+  const isHomePage = pathname === "/";
+  const isBrandingPage = pathname === "/Branding";
+  const isUXPage = pathname === "/UX";
+  const isAccessibilityPage = pathname === "/Accessibility";
+  const isArtPage = pathname === "/Art";
 
   // WCAG FIXES: Focus management for skip link chain
   useEffect(() => {
@@ -219,6 +227,7 @@ const Footer = (): JSX.Element => {
                   href="/"
                   onClick={(e) => handleMainLinkClick("/", e)}
                   aria-label="Navigate to Home page"
+                  className={isHomePage ? styles.activeLink : ""}
                 >
                   Home
                 </Link>
@@ -276,6 +285,7 @@ const Footer = (): JSX.Element => {
                   href="/Branding"
                   onClick={(e) => handleMainLinkClick("/Branding", e)}
                   aria-label="Navigate to Branding page"
+                  className={isBrandingPage ? styles.activeLink : ""}
                 >
                   Branding
                 </Link>
@@ -341,6 +351,7 @@ const Footer = (): JSX.Element => {
                   href="/UX"
                   onClick={(e) => handleMainLinkClick("/UX", e)}
                   aria-label="Navigate to UX page"
+                  className={isUXPage ? styles.activeLink : ""}
                 >
                   UX
                 </Link>
@@ -404,6 +415,7 @@ const Footer = (): JSX.Element => {
                   href="/Accessibility"
                   onClick={(e) => handleMainLinkClick("/Accessibility", e)}
                   aria-label="Navigate to Accessibility page"
+                  className={isAccessibilityPage ? styles.activeLink : ""}
                 >
                   Accessibility
                 </Link>
@@ -479,6 +491,7 @@ const Footer = (): JSX.Element => {
                   href="/Art"
                   onClick={(e) => handleMainLinkClick("/Art", e)}
                   aria-label="Navigate to Art page"
+                  className={isArtPage ? styles.activeLink : ""}
                 >
                   Art
                 </Link>

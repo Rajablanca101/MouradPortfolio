@@ -185,6 +185,14 @@ main.container.containerDark h1.heading.headingDark {
   }
 }
 
+/* Phone-specific styles */
+@media (max-width: 480px) {
+  .paragraph {
+    font-size: 1rem !important;
+    line-height: 1.8rem !important;
+  }
+}
+
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   .cursor {

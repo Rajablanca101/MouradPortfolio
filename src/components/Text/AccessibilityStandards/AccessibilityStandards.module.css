@@ -1,6 +1,6 @@
 /* Container and wrapper */
 .accessibilityStandards {
-  padding: 4rem 0;
+  padding: 8rem 0 4rem 0;
   width: 100%;
   max-width: 1200px;
   min-height: 100vh;
@@ -25,6 +25,13 @@
   text-align: center;
   margin-bottom: 3rem;
   color: #02ff6b; /* Override the default heading color for this specific component */
+}
+
+/* Main heading h1 styling - matches BannerSeal title color */
+.standardsWrapper h1 {
+  text-align: center;
+  margin-bottom: 3rem;
+  color: #f7e8a1 !important; /* Matches BannerSeal title color */
 }
 
 /* Cards container */
@@ -237,6 +244,21 @@
 
   .cardTitle {
     font-size: 1.25rem;
+  }
+}
+
+/* Phone-specific styles */
+@media (max-width: 480px) {
+  .accessibilityStandards {
+    padding: 18rem 0 4rem 0;
+  }
+
+  .standardsWrapper h1 {
+    font-size: 1.4rem !important;
+  }
+
+  .standardsWrapper .heading {
+    font-size: 1.4rem;
   }
 }
 

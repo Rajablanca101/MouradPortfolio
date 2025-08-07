@@ -151,7 +151,7 @@
 }
 
 .textSection h1 {
-  color: #7e9cfe !important;
+  color: #f7e8a1 !important;
   font-size: 1.6rem;
   text-transform: uppercase;
 }
@@ -245,6 +245,11 @@
     margin: 0 auto;
   }
 
+  .textSection h1 {
+    font-size: 1.5rem;
+    margin: 0 0 0.75rem 0;
+  }
+
   .textSection .heading {
     font-size: 1.5rem;
     margin: 0 0 0.75rem 0;
@@ -267,5 +272,20 @@
     max-width: 200px;
     margin: 0 auto;
     display: block;
+  }
+}
+
+/* Phone-specific styles */
+@media (max-width: 480px) {
+  .stampContainer {
+    display: none;
+  }
+
+  .textSection h1 {
+    font-size: 1.4rem;
+  }
+
+  .textSection .heading {
+    font-size: 1.4rem;
   }
 }

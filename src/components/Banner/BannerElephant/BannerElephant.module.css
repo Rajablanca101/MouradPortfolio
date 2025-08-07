@@ -109,6 +109,15 @@
     margin-top: 2.5rem;
   }
 
+  .content h1 {
+    font-size: 1.8rem;
+  }
+
+  .content p {
+    font-size: 1rem;
+    line-height: 1.8rem;
+  }
+
   .imageWrapper {
     margin-bottom: 2.5rem;
   }

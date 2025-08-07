@@ -74,9 +74,9 @@
     position: absolute;
     width: 10px;
     height: 30px;
-    background-color: #b6b6ac;
-    bottom: -32px; /* Position below the circle */
-    left: 126%;
+    background-color: #acb6af;
+    bottom: -30px!important; /* Position below the circle */
+    left: 136%!important;
     transform: translateX(-50%) rotate(135deg); /* Center and angle the handle */
     transform-origin: top center;
     border-radius: 5px 5px 0 0;

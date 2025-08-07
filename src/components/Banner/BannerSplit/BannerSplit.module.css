@@ -266,6 +266,14 @@
     height: 300px;
   }
 
+  .backgroundImage img {
+    transform: scale(1.59);
+  }
+
+  .image {
+    transform: scale(1.59);
+  }
+
   /* WCAG FIX: CRITICAL WCAG FIX - Mobile-friendly skip link */
   .skipLink {
     font-size: 12px;

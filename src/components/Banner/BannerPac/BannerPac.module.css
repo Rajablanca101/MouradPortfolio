@@ -100,6 +100,15 @@
     padding: 0.8rem;
   }
 
+  .content h1 {
+    font-size: 1.8rem;
+  }
+
+  .content p {
+    font-size: 1rem;
+    line-height: 1.8rem;
+  }
+
   .image {
     max-width: 250px;
   }
