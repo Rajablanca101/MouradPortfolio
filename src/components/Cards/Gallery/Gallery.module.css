@@ -209,6 +209,7 @@
   cursor: pointer;
   border-radius: 0;
   isolation: isolate;
+  min-height: 160px;
 }
 
 /* Remove focus effects for mouse clicks on gallery items */
@@ -223,8 +224,8 @@
 }
 
 .galleryItem img {
-  width: 100%;
-  height: auto;
+  width: 100% !important;
+  height: 160px !important;
   object-fit: cover;
   display: block;
   cursor: pointer;
@@ -375,11 +376,11 @@
   }
 }
 
-/* Mobile styles - Hide all hover elements */
+/* Mobile styles - Hide all hover elements but keep images clickable */
 @media (max-width: 768px) {
   .galleryItem img {
-    cursor: default;
-    pointer-events: none;
+    cursor: pointer;
+    pointer-events: auto;
   }
 
   .galleryItem::before,
@@ -444,13 +445,14 @@
   align-items: center;
   justify-content: center;
 }
+
 .closeButton {
   position: absolute;
   top: 16px;
   right: 16px;
   width: 40px;
   height: 40px;
-  background: transparent;
+  background: rgba(0, 0, 0, 0.5);
   border: none;
   border-radius: 50%;
   display: flex;
@@ -458,23 +460,21 @@
   justify-content: center;
   cursor: pointer;
   transition: all 0.2s ease;
-  font-size: 2rem;
-  color: rgb(190, 190, 190);
+  font-size: 1.5rem;
+  color: white;
   z-index: 10;
-  /* Drop shadow effect on the X text */
-
 }
 
 /* Remove focus effects for mouse clicks on close button */
 .closeButton:focus:not(:focus-visible) {
   outline: none !important;
+  background: rgba(0, 0, 0, 0.5) !important; /* Keep original background */
   transform: none !important;
 }
 
 .closeButton:hover {
+  background: rgba(0, 0, 0, 0.7);
   transform: scale(1.1);
-  color: #ff9d9d;
-
 }
 
 .modalImage {

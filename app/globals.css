@@ -481,7 +481,7 @@ select:focus-visible::after {
 
 body.dark-mode h1,
 .darkMode h1 {
-  color: #00ff00; /* Bright lime green */
+  color: #75fe81;
 }
 
 body.dark-mode h2,

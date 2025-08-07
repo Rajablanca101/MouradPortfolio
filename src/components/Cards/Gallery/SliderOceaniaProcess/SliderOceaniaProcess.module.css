@@ -8,10 +8,17 @@
   padding: 40px;
 }
 
+.mainWrapperDark {
+  /* Add any dark mode specific styles if needed */
+}
 
 .imageSlider {
   width: 100%;
   position: relative;
+}
+
+.imageSliderDark {
+  /* Add any dark mode specific styles if needed */
 }
 
 /* =================================

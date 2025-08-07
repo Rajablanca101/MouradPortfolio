@@ -59,7 +59,7 @@ const testimonials = [
     role: "Marketing Strategist",
     company: "BrightPixel",
     quote:
-        "From concept to final delivery, Mourad brought our vision to life with professionalism and care. His digital media work gave our startup a polished, confident look right from launch.",
+      "From concept to final delivery, Mourad brought our vision to life with professionalism and care. His digital media work gave our startup a polished, confident look right from launch.",
   },
   {
     id: 3,
@@ -67,15 +67,15 @@ const testimonials = [
     role: "Principal Software Engineer",
     company: "LastPass",
     quote:
-        "Mourad combines creativity with strategic thinking. His designs not only look stunning but also drive results. He’s a rare talent who understands both aesthetics and functionality.",
+      "Mourad combines creativity with strategic thinking. His designs not only look stunning but also drive results. He’s a rare talent who understands both aesthetics and functionality.",
   },
   {
     id: 4,
-    name: "Daniel Moore",
-    role: "Project Manager",
-    company: "Wave Interactive",
+    name: "Kenton Doyle",
+    role: "Director",
+    company: "Harvard Web Publishing",
     quote:
-      "Mourad’s collaborative spirit made him a favorite on our team. He adapts quickly, communicates clearly, and always delivers high-quality digital assets on time. A true creative partner.",
+      "Mourad's warmth and empathy shined as he learned how to translate business needs into thoughtful user experiences. A fast-learning and terrific colleague, he was a joy to work with and will add value wherever he goes.",
   },
 ];
 

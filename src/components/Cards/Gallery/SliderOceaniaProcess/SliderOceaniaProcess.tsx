@@ -1,12 +1,14 @@
 import React from "react";
-import Image from "next/image";
-import Slider from "react-slick";
+import dynamic from "next/dynamic";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+
+const Slider = dynamic(() => import("react-slick"), {
+  ssr: false,
+});
 import slides3 from "./OceaniaProcess.json";
 import styles from "./SliderOceaniaProcess.module.css";
 import { useDarkMode } from "../../../Hooks/useDarkMode";
-import { LazyLoadTypes } from "react-slick";
 
 const SliderOceaniaProcess = () => {
   const isDarkMode = useDarkMode();
@@ -25,7 +27,7 @@ const SliderOceaniaProcess = () => {
 
   // WCAG FIXES: Filter slides to get actual slide count for accessibility
   const filteredSlides = slides3.filter(
-    (item) => item.category === "Oceania-Process-Data"
+    (item) => ["user", "wireframe", "mockup"].includes(item.category)
   );
   const slideCount = filteredSlides.length;
 
@@ -41,7 +43,7 @@ const SliderOceaniaProcess = () => {
     pauseOnHover: true,
     swipeToSlide: true,
     accessibility: true,
-    lazyLoad: "ondemand" as LazyLoadTypes,
+    lazyLoad: "ondemand" as const,
     // WCAG FIXES: CRITICAL WCAG FIX - Added proper ARIA labels for carousel accessibility
     focusOnSelect: true,
     useCSS: true,
@@ -95,33 +97,23 @@ const SliderOceaniaProcess = () => {
             {filteredSlides.map((slide, index) => (
               <div key={slide.id || index} className={styles.slide}>
                 <div className={styles.slideContent}>
-                  {/* WCAG FIXES: CRITICAL WCAG FIX - Using Next.js Image component */}
-                  <div className={styles.imageWrapper}>
-                    <Image
-                      src={slide.image}
-                      alt={
-                        slide.description
-                          ? `${slide.title}: ${slide.description}`
-                          : slide.title || `Design process slide ${index + 1}`
-                      }
-                      width={1200}
-                      height={800}
-                      quality={90}
-                      loading="lazy"
-                      placeholder="blur"
-                      blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAACAAMDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAf/xAAhEAACAQMDBQAAAAAAAAAAAAABAgMABAUGIWEREiMxUf/EABUBAQEAAAAAAAAAAAAAAAAAAAMF/8QAGhEAAgIDAAAAAAAAAAAAAAAAAAECEgMRkf/aAAwDAQACEQMRAD8AltJagyeH0AthI5xdrLcNM91BF5pX2HaH9bcfaSXWGaRmknyJckliyjqTzSlT54b6bk+h0R//2Q=="
-                      className={isDarkMode ? styles.imageDark : ""}
-                      style={{
-                        width: '100%',
-                        height: 'auto',
-                        objectFit: 'contain'
-                      }}
-                      onError={(e: any) => {
-                        const target = e.target as HTMLImageElement;
-                        target.src = "/images/placeholder.png";
-                      }}
-                    />
-                  </div>
+                  {/* WCAG FIXES: CRITICAL WCAG FIX - Added proper alt text and ARIA labels for images */}
+                  <img
+                    src={slide.image}
+                    alt={
+                      slide.description
+                        ? `${slide.title}: ${slide.description}`
+                        : slide.title || `Design process slide ${index + 1}`
+                    }
+                    loading="lazy"
+                    role="img"
+                    aria-describedby={`slide-desc-${slide.id || index}`}
+                    className={isDarkMode ? styles.imageDark : ""}
+                    onError={(e: React.SyntheticEvent<HTMLImageElement>) => {
+                      const target = e.currentTarget;
+                      target.setAttribute("src", "/images/placeholder.png");
+                    }}
+                  />
                   {(slide.description || slide.title) && (
                     <p
                       className={`${styles.slideText} ${
