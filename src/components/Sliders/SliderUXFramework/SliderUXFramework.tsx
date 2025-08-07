@@ -406,8 +406,8 @@ const SliderUXFramework = () => {
                         src={imageUrl}
                         // CRITICAL WCAG FIX: Added proper alt text that describes the content
                         alt={`UX Framework ${slide.description}`}
-                        width={1200}
-                        height={800}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 90vw, 1200px"
                         onLoad={() => handleImageLoad(slide.id)}
                         onMouseMove={handleMouseMove}
                         onMouseEnter={handleMouseEnter}
@@ -417,6 +417,7 @@ const SliderUXFramework = () => {
                             magnifierEnabled && showMagnifier
                               ? "crosshair"
                               : "default",
+                          objectFit: "contain",
                         }}
                         // CRITICAL WCAG FIX: Added ARIA attributes for better screen reader support
                         role="img"

@@ -10,7 +10,7 @@ import BrandingWebP from "./BrandingBoth.webp";
 
 const SVGBranding = () => {
   const { isPaused } = useAnimation();
-  const { isDarkMode } = useDarkMode();
+  const isDarkMode = useDarkMode();
 
   // If animations are disabled, use WebP
   if (isPaused) {

@@ -45,7 +45,7 @@ const darkModeColors = {
 };
 
 const DesignCardSlider = () => {
-  const { isDarkMode } = useDarkMode();
+  const isDarkMode = useDarkMode();
   const [activeTab, setActiveTab] = useState("Print");
   const [favorites, setFavorites] = useState(new Set());
   const [favoriteCounts, setFavoriteCounts] = useState({});
