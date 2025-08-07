@@ -6,80 +6,6 @@ import styles from "./Header.module.css";
 import logoStyles from "./SiteLogos.module.css";
 import SiteLogos from "./SiteLogos";
 
-// Complete DOM type declarations
-declare global {
-  interface EventListener {
-    (evt: Event): void;
-  }
-  
-  interface EventInit {
-    bubbles?: boolean;
-    cancelable?: boolean;
-    composed?: boolean;
-  }
-  
-  interface Node {
-    appendChild(node: Node): Node;
-    remove(): void;
-  }
-  
-  interface Element {
-    closest(selectors: string): Element | null;
-  }
-  
-  interface EventTarget {
-    addEventListener(type: string, listener: EventListener): void;
-    removeEventListener(type: string, listener: EventListener): void;
-    dispatchEvent(event: Event): boolean;
-  }
-  
-  interface Document extends EventTarget {
-    body: HTMLBodyElement;
-    createElement(tagName: string): HTMLElement;
-    documentElement: HTMLElement;
-    getElementById(elementId: string): HTMLElement | null;
-  }
-  
-  interface HTMLElement extends Element, EventTarget, Node {
-    classList: DOMTokenList;
-    hasAttribute(name: string): boolean;
-    tagName: string;
-    focus(): void;
-    blur(): void;
-    scrollIntoView(options?: ScrollIntoViewOptions): void;
-    setAttribute(name: string, value: string): void;
-  }
-  
-  interface HTMLBodyElement extends HTMLElement {
-  }
-  
-  interface DOMTokenList {
-    add(...tokens: string[]): void;
-    remove(...tokens: string[]): void;
-    toggle(token: string, force?: boolean): boolean;
-  }
-  
-  interface Window extends EventTarget {
-  }
-  
-  interface Event {
-    target: EventTarget | null;
-    bubbles: boolean;
-  }
-  
-  interface ScrollIntoViewOptions {
-    behavior?: 'auto' | 'smooth';
-    block?: 'start' | 'center' | 'end' | 'nearest';
-  }
-  
-  const document: Document;
-  const window: Window;
-  
-  var Event: {
-    new(type: string, eventInitDict?: EventInit): Event;
-    prototype: Event;
-  };
-}
 
 const Header = (): JSX.Element => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -164,13 +90,13 @@ const Header = (): JSX.Element => {
     if (!isClient) return;
 
     if (isMenuOpen) {
-      (document.body as any).classList.add("menu-open");
+      document.body.classList.add("menu-open");
     } else {
-      (document.body as any).classList.remove("menu-open");
+      document.body.classList.remove("menu-open");
     }
 
     return () => {
-      (document.body as any).classList.remove("menu-open");
+      document.body.classList.remove("menu-open");
     };
   }, [isMenuOpen, isClient]);
 
@@ -183,10 +109,10 @@ const Header = (): JSX.Element => {
     setIsDarkMode(newToggleState);
 
     if (newToggleState) {
-      (document.body as any).classList.add("dark-mode");
+      document.body.classList.add("dark-mode");
       localStorage.setItem("darkMode", "true");
     } else {
-      (document.body as any).classList.remove("dark-mode");
+      document.body.classList.remove("dark-mode");
       localStorage.setItem("darkMode", "false");
     }
 
@@ -207,15 +133,15 @@ const Header = (): JSX.Element => {
     if (!isClient) return;
 
     if (isAccessibilityPage) {
-      (document.body as any).classList.add("dark-mode");
+      document.body.classList.add("dark-mode");
       setIsDarkMode(true);
     } else {
       const savedDarkMode = localStorage.getItem("darkMode");
       if (savedDarkMode === "false" && !isToggleOn) {
-        (document.body as any).classList.remove("dark-mode");
+        document.body.classList.remove("dark-mode");
         setIsDarkMode(false);
       } else {
-        (document.body as any).classList.add("dark-mode");
+        document.body.classList.add("dark-mode");
         setIsDarkMode(true);
       }
     }
@@ -228,31 +154,31 @@ const Header = (): JSX.Element => {
     const applyDarkModeStyles = () => {
       // Apply styles to body
       if (isDarkMode) {
-        (document.body as any).classList.add(styles.darkModeBody);
+        document.body.classList.add(styles.darkModeBody);
 
         // Create or update the background element
-        let bgElement = (document as any).getElementById("dark-mode-bg");
+        let bgElement = document.getElementById("dark-mode-bg");
         if (!bgElement) {
           bgElement = document.createElement("div");
-          (bgElement as any).id = "dark-mode-bg";
-          (bgElement as any).className = styles.darkModeBackground;
-          (document.body as any).appendChild(bgElement);
+          bgElement.id = "dark-mode-bg";
+          bgElement.className = styles.darkModeBackground;
+          document.body.appendChild(bgElement);
         }
       } else {
-        (document.body as any).classList.remove(styles.darkModeBody);
+        document.body.classList.remove(styles.darkModeBody);
 
         // Remove background element
-        const bgElement = (document as any).getElementById("dark-mode-bg");
+        const bgElement = document.getElementById("dark-mode-bg");
         if (bgElement) {
           bgElement.remove();
         }
       }
 
       // Apply to html and root
-      (document.documentElement as any).classList.toggle(styles.htmlRoot, true);
-      const root = (document as any).getElementById("root");
+      document.documentElement.classList.toggle(styles.htmlRoot, true);
+      const root = document.getElementById("root");
       if (root) {
-        (root as any).classList.toggle(styles.rootContainer, true);
+        root.classList.toggle(styles.rootContainer, true);
       }
     };
 
@@ -281,13 +207,13 @@ const Header = (): JSX.Element => {
           target.closest('[role="button"]') !== null;
 
         if (clickableElements.includes(target.tagName) || hasClickableRole) {
-          (target as any).classList.add("clicked");
+          target.classList.add("clicked");
         }
       }
     };
 
-    (document as any).addEventListener("click", handleClick);
-    return () => (document as any).removeEventListener("click", handleClick);
+    document.addEventListener("click", handleClick);
+    return () => document.removeEventListener("click", handleClick);
   }, [isDarkMode, isClient]);
 
   // Close menu when clicking outside
@@ -305,8 +231,8 @@ const Header = (): JSX.Element => {
       }
     };
 
-    (document as any).addEventListener("click", handleClickOutside);
-    return () => (document as any).removeEventListener("click", handleClickOutside);
+    document.addEventListener("click", handleClickOutside);
+    return () => document.removeEventListener("click", handleClickOutside);
   }, [isMenuOpen, isClient]);
 
   const toggleMenu = () => {
@@ -319,11 +245,11 @@ const Header = (): JSX.Element => {
 
     // Hide the skip link by blurring it
     const target = e.currentTarget as HTMLAnchorElement;
-    (target as any).blur();
+    target.blur();
 
     // For Art page, skip to footer
     if (isArtPage) {
-      const footerSection = (document as any).getElementById("footer-section");
+      const footerSection = document.getElementById("footer-section");
       if (footerSection) {
         // Scroll to footer
         footerSection.scrollIntoView({
@@ -333,7 +259,7 @@ const Header = (): JSX.Element => {
 
         // Focus on the footer section to trigger the glow effect
         setTimeout(() => {
-          (footerSection as any).focus();
+          footerSection.focus();
 
           // Manually trigger focus event to ensure Footer's focus handler runs
           const focusEvent = new Event("focus", { bubbles: true });
@@ -341,18 +267,18 @@ const Header = (): JSX.Element => {
         }, 500); // Wait for scroll to complete
       }
     } else if (isAccessibilityPage) {
-      const dataSourcesElement = (document as any).getElementById("sources-heading");
+      const dataSourcesElement = document.getElementById("sources-heading");
       if (dataSourcesElement) {
         dataSourcesElement.scrollIntoView({
           behavior: "smooth",
           block: "start",
         });
         // Focus on the data sources button
-        (dataSourcesElement as any).focus();
+        dataSourcesElement.focus();
       }
     } else if (pathname === "/") {
       // For home page, skip to testimonials section
-      const testimonialsElement = (document as any).getElementById(
+      const testimonialsElement = document.getElementById(
         "testimonials-heading"
       );
       if (testimonialsElement) {
@@ -364,19 +290,19 @@ const Header = (): JSX.Element => {
             block: "start",
           });
           // Focus on the testimonials heading for screen readers
-          (testimonialsElement as any).focus();
+          testimonialsElement.focus();
         }
       }
     } else if (isUXPage) {
       // For UX page, skip to SliderUXFramework instead of gallery
-      const sliderUXElement = (document as any).getElementById("slider-ux-framework");
+      const sliderUXElement = document.getElementById("slider-ux-framework");
       if (sliderUXElement) {
         sliderUXElement.scrollIntoView({ behavior: "smooth", block: "start" });
         // Small delay to ensure scroll completes before focusing
         setTimeout(() => {
           // Make the element focusable
           sliderUXElement.setAttribute("tabindex", "-1");
-          (sliderUXElement as any).focus();
+          sliderUXElement.focus();
 
           // Trigger a focus event to ensure our handler runs
           const focusEvent = new Event("focus", { bubbles: true });
@@ -385,10 +311,10 @@ const Header = (): JSX.Element => {
       }
     } else {
       // For other pages, skip to main content
-      const mainElement = (document as any).getElementById("main");
+      const mainElement = document.getElementById("main");
       if (mainElement) {
         mainElement.scrollIntoView({ behavior: "smooth", block: "start" });
-        (mainElement as any).focus();
+        mainElement.focus();
       }
     }
   };
