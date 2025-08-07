@@ -16,13 +16,7 @@ export function middleware(request: NextRequest) {
     return NextResponse.next()
   }
   
-  // Show under construction for custom domain only (check both www and non-www)
-  if (hostname.includes('mourad-portfolio.com')) {
-    console.log('>>> MATCHED! Redirecting to under construction')
-    const url = request.nextUrl.clone()
-    url.pathname = '/under-construction'
-    return NextResponse.rewrite(url)
-  }
+  // Under construction mode disabled - site is now live!
   
   console.log('>>> Not matched, proceeding normally')
   // Allow normal access for Vercel URLs
