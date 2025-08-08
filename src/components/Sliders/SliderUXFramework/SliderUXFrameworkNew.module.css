@@ -1,0 +1,376 @@
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skipContent {
+  position: fixed !important;
+  left: -9999px !important;
+  top: 20px !important;
+  z-index: 99999 !important;
+  padding: 12px 20px !important;
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  border-radius: 4px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, sans-serif !important;
+  white-space: nowrap !important;
+  transition: none !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important;
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+}
+
+.skipContent:focus {
+  left: 5px !important;
+  outline-offset: 2px !important;
+}
+
+.componentWrapper {
+  display: block;
+  width: 100% !important;
+  max-width: 100%;
+  margin: 0 auto;
+  position: relative;
+  outline: none;
+}
+
+.componentWrapper:focus-visible {
+  outline: none;
+  border: 2px solid #2563eb !important;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1), 0 0 20px rgba(37, 99, 235, 0.4),
+    0 0 40px rgba(37, 99, 235, 0.2), inset 0 0 15px rgba(37, 99, 235, 0.1) !important;
+  animation: glowPulse 2s ease-in-out infinite !important;
+  border-radius: 0.5rem;
+}
+
+.imageSlider {
+  margin: 0 auto;
+  border-radius: 8px;
+  padding: 1.5rem 0.5rem;
+  transition: transform 0.3s ease;
+  position: relative;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.controlsContainer {
+  display: flex;
+  justify-content: center;
+  padding-top: 2rem;
+}
+
+.toggleContainer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.toggleLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggleInput {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.toggleSlider {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 24px;
+  background-color: #afafaf;
+  border-radius: 24px;
+  transition: background-color 0.3s ease;
+}
+
+.toggleSlider:before {
+  content: "";
+  position: absolute;
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+}
+
+.toggleInput:checked + .toggleSlider {
+  background-color: rgb(44, 142, 255);
+}
+
+.toggleInput:checked + .toggleSlider:before {
+  transform: translateX(26px);
+}
+
+.toggleText {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgb(44, 142, 255);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.magnifierIcon {
+  transition: all 0.3s ease;
+  filter: brightness(0) saturate(100%) invert(80%) sepia(0%) saturate(0%)
+    hue-rotate(0deg) brightness(80%) contrast(100%);
+}
+
+.toggleLabel:hover .magnifierIcon {
+  transform: scale(1.05);
+  filter: brightness(0) saturate(100%) invert(70%) sepia(0%) saturate(0%)
+    hue-rotate(0deg) brightness(70%) contrast(100%);
+}
+
+.slideContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.imageWrapper {
+  width: 100%;
+  height: 700px;
+  position: relative;
+  overflow: hidden;
+  display: block;
+  background-color: transparent;
+}
+
+.customArrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+  color: rgb(67, 115, 248);
+  cursor: pointer;
+  background: white;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.customArrow:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transform: scale(1.05);
+}
+
+.customArrow:focus-visible {
+  outline: 2px solid #667eea !important;
+  outline-offset: 3px !important;
+}
+
+.prevArrow {
+  position: absolute;
+  left: 160px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.nextArrow {
+  position: absolute;
+  right: 160px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.magnifierMask {
+  background-color: rgb(109, 109, 255);
+  pointer-events: none;
+  z-index: 99;
+  border: 1px solid rgb(44, 142, 255);
+}
+
+.magnifier {
+  border: 1px solid rgb(44, 142, 255);
+  pointer-events: none;
+  z-index: 100;
+  overflow: hidden;
+}
+
+/* Custom Dots Navigation */
+.dotsContainer {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 12px 0;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  background-color: rgba(148, 163, 184, 0.3);
+  opacity: 1;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 0;
+  position: relative;
+}
+
+.dot::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: rgba(148, 163, 184, 0.1);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dot:hover {
+  background-color: rgba(148, 163, 184, 0.5);
+  transform: scale(1.1);
+}
+
+.dot:hover::after {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.dot:focus-visible {
+  outline: 2px solid rgba(99, 102, 241, 0.5);
+  outline-offset: 4px;
+}
+
+.activeDot {
+  background-color: rgb(99, 102, 241);
+  transform: scale(1.2);
+}
+
+.activeDot:hover {
+  background-color: rgb(79, 70, 229);
+  transform: scale(1.3);
+}
+
+/* Dark Mode Styles */
+.componentWrapper[data-theme="dark"] .imageSlider {
+  border: none;
+  background: transparent;
+}
+
+.componentWrapper[data-theme="dark"] .toggleSlider {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.componentWrapper[data-theme="dark"] .toggleInput:checked + .toggleSlider {
+  background-color: rgb(67, 115, 248);
+}
+
+.componentWrapper[data-theme="dark"] .magnifierIcon {
+  filter: brightness(0) saturate(100%) invert(80%) sepia(0%) saturate(0%)
+    hue-rotate(0deg) brightness(80%) contrast(100%);
+}
+
+.componentWrapper[data-theme="dark"] .toggleLabel:hover .magnifierIcon {
+  transform: scale(1.05);
+  filter: brightness(0) saturate(100%) invert(70%) sepia(0%) saturate(0%)
+    hue-rotate(0deg) brightness(70%) contrast(100%);
+}
+
+.componentWrapper[data-theme="dark"] .magnifierMask {
+  background-color: rgb(14, 14, 53);
+  border: 2px solid #9f96ff;
+}
+
+.componentWrapper[data-theme="dark"] .magnifier {
+  border: 2px solid rgb(44, 142, 255);
+  box-shadow: 0 0 20px rgb(0, 2, 48), inset 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.componentWrapper[data-theme="dark"] .customArrow {
+  color: #b1aafd;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.componentWrapper[data-theme="dark"] .customArrow:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Dark Mode Dots - Modern Style */
+.componentWrapper[data-theme="dark"] .dot {
+  background-color: rgba(203, 213, 225, 0.2);
+  opacity: 1;
+}
+
+.componentWrapper[data-theme="dark"] .dot::after {
+  background-color: rgba(203, 213, 225, 0.08);
+}
+
+.componentWrapper[data-theme="dark"] .dot:hover {
+  background-color: rgba(203, 213, 225, 0.4);
+}
+
+.componentWrapper[data-theme="dark"] .activeDot {
+  background-color: rgb(139, 92, 246);
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.4);
+}
+
+.componentWrapper[data-theme="dark"] .activeDot:hover {
+  background-color: rgb(124, 58, 237);
+  box-shadow: 0 0 16px rgba(139, 92, 246, 0.6);
+}
+
+.componentWrapper[data-theme="dark"] .dot:focus-visible {
+  outline-color: rgba(139, 92, 246, 0.6);
+}
+
+/* Animations */
+@keyframes glowPulse {
+  0% {
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1),
+      0 0 20px rgba(37, 99, 235, 0.4), 0 0 40px rgba(37, 99, 235, 0.2),
+      inset 0 0 15px rgba(37, 99, 235, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.15),
+      0 0 30px rgba(37, 99, 235, 0.6), 0 0 60px rgba(37, 99, 235, 0.3),
+      inset 0 0 20px rgba(37, 99, 235, 0.15);
+  }
+  100% {
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1),
+      0 0 20px rgba(37, 99, 235, 0.4), 0 0 40px rgba(37, 99, 235, 0.2),
+      inset 0 0 15px rgba(37, 99, 235, 0.1);
+  }
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+  .componentWrapper {
+    display: none;
+  }
+}

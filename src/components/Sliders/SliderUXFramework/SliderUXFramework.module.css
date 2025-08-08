@@ -233,6 +233,8 @@
   height: 700px;
   position: relative;
   overflow: hidden;
+  display: block;
+  background-color: transparent;
 }
 
 /* Slide Content */
@@ -293,12 +295,12 @@
 }
 
 .prevArrow {
-  left: 145px !important;
+  left: 445px !important;
   right: auto !important;
 }
 
 .nextArrow {
-  right: 145px !important;
+  right: 445px !important;
   left: auto !important;
 }
 
@@ -328,34 +330,43 @@
 }
 
 .imageSlider .slick-dots li button {
-  width: 8px;
-  height: 8px;
-  padding: 0;
+  width: 12px !important;
+  height: 12px !important;
+  padding: 0 !important;
   background: transparent;
   border: none;
+  position: relative;
+  display: block;
 }
 
 .imageSlider .slick-dots li button:before {
   content: "";
   display: block;
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background-color: rgb(192, 193, 201);
-  opacity: 1;
+  background-color: #ffd700;
+  opacity: 0.7;
   font-size: 0;
   line-height: 0;
   transition: all 0.3s ease;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: none;
 }
 
 .imageSlider .slick-dots li button:hover:before {
-  background-color: rgb(135, 145, 253);
-  transform: scale(1.2);
+  background-color: #ffd700;
+  opacity: 0.9;
+  transform: translate(-50%, -50%) scale(1.2);
 }
 
 .imageSlider .slick-dots li.slick-active button:before {
-  background-color: rgb(135, 145, 253);
-  transform: scale(1.25);
+  background-color: #ffd700;
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.25);
 }
 
 /* Dark Mode Styles */
@@ -412,18 +423,30 @@
   transform: translateY(-50%) !important;
 }
 
+.componentWrapper[data-theme="dark"] .imageSlider .slick-dots li button:before {
+  background-color: #ffd700 !important;
+  opacity: 0.9 !important;
+  border: none !important;
+}
+
 .componentWrapper[data-theme="dark"]
   .imageSlider
   .slick-dots
   li
-  button:hover:before,
+  button:hover:before {
+  background-color: #ffd700 !important;
+  opacity: 1 !important;
+  transform: translate(-50%, -50%) scale(1.2);
+}
+
 .componentWrapper[data-theme="dark"]
   .imageSlider
   .slick-dots
   li.slick-active
   button:before {
-  background-color: #9f96ff;
-  opacity: 1;
+  background-color: #ffd700 !important;
+  opacity: 1 !important;
+  transform: translate(-50%, -50%) scale(1.25);
 }
 
 /* ===========================
@@ -492,7 +515,9 @@
 
 /* SliderUX toggle input - special handling for checkbox + label pattern */
 .componentWrapper .toggleInput:focus-visible + .toggleSlider,
-.componentWrapper [class*="toggleInput"]:focus-visible + [class*="toggleSlider"] {
+.componentWrapper
+  [class*="toggleInput"]:focus-visible
+  + [class*="toggleSlider"] {
   outline: 2px solid #667eea !important;
   outline-offset: 3px !important;
   border-radius: 24px !important;
@@ -500,32 +525,33 @@
 
 /* Dark mode for toggle input focus */
 .componentWrapper[data-theme="dark"] .toggleInput:focus-visible + .toggleSlider,
-.componentWrapper[data-theme="dark"] [class*="toggleInput"]:focus-visible + [class*="toggleSlider"] {
-  outline-color: #9f7aea !important;
+.componentWrapper[data-theme="dark"]
+  [class*="toggleInput"]:focus-visible
+  + [class*="toggleSlider"] {
+  outline-color: #00ff44 !important;
 }
 
-/* SliderUX dots - remove from tab order */
-.componentWrapper .imageSlider .slick-dots li button,
-.componentWrapper [class*="imageSlider"] .slick-dots li button {
-  pointer-events: none !important;
-  cursor: default !important;
+/* SliderUX dots - make them focusable and accessible */
+.componentWrapper .imageSlider .slick-dots li button {
+  cursor: pointer;
 }
 
-.componentWrapper .imageSlider .slick-dots li button:focus,
-.componentWrapper [class*="imageSlider"] .slick-dots li button:focus,
-.componentWrapper .imageSlider .slick-dots li button:focus-visible,
-.componentWrapper [class*="imageSlider"] .slick-dots li button:focus-visible {
-  outline: none !important;
-  box-shadow: none !important;
+.componentWrapper .imageSlider .slick-dots li button:focus-visible {
+  outline: 2px solid #667eea !important;
+  outline-offset: 2px !important;
+  border-radius: 50% !important;
 }
 
-.componentWrapper .imageSlider .slick-dots li button:focus-visible::after,
-.componentWrapper [class*="imageSlider"] .slick-dots li button:focus-visible::after {
-  display: none !important;
+/* Dark mode for dots focus */
+.componentWrapper[data-theme="dark"]
+  .imageSlider
+  .slick-dots
+  li
+  button:focus-visible {
+  outline-color: #a6ff00 !important;
 }
 
-/* Remove focus:not(:focus-visible) to let App.css handle all focus states */
-.componentWrapper .imageSlider .slick-dots li button:focus:not(:focus-visible),
-.componentWrapper [class*="imageSlider"] .slick-dots li button:focus:not(:focus-visible) {
+/* Remove focus effects for mouse clicks on dots */
+.componentWrapper .imageSlider .slick-dots li button:focus:not(:focus-visible) {
   outline: none !important;
 }

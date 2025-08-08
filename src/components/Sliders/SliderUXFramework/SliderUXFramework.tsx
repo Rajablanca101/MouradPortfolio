@@ -111,6 +111,12 @@ const SliderUXFramework = () => {
   // CRITICAL WCAG FIX: Added state for current slide to announce changes
   const [currentSlide, setCurrentSlide] = useState(0);
   const [showSkipLink, setShowSkipLink] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+
+  // Mount effect to prevent hydration issues
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   // Tab key skip link visibility management
   useEffect(() => {
@@ -291,7 +297,7 @@ const SliderUXFramework = () => {
   };
 
   const settings = {
-    dots: false, // Disabled dots to fix keyboard navigation
+    dots: isMounted,
     arrows: true,
     infinite: true,
     speed: 500,
@@ -418,11 +424,15 @@ const SliderUXFramework = () => {
                               ? "crosshair"
                               : "default",
                           objectFit: "contain",
+                          pointerEvents: "auto",
+                          position: "absolute",
+                          inset: 0,
                         }}
                         // CRITICAL WCAG FIX: Added ARIA attributes for better screen reader support
                         role="img"
                         aria-describedby={`slide-description-${slide.id}`}
                         priority={index === 0}
+                        unoptimized={true}
                       />
                     </div>
                     {/* CRITICAL WCAG FIX: Added hidden description for each slide */}

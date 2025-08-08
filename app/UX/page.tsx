@@ -4,7 +4,7 @@ import useScrollToHash from "../../src/components/HeaderFooter/Footer/Hooks/useS
 
 // Import UX-related components
 import SVGUXComp from "../../src/components/SVGS/SVGUX/SVGUXComp";
-import SliderUXFramework from "../../src/components/Sliders/SliderUXFramework/SliderUXFramework";
+import SliderUXFrameworkNew from "../../src/components/Sliders/SliderUXFramework/SliderUXFrameworkNew";
 import FanFactsUX from "../../src/components/Charts/FanFactsUX/Dashboard";
 import SliderPhoneLeft from "../../src/components/Sliders/SliderPhoneLeft/SliderPhoneLeft";
 import SliderPhoneRight from "../../src/components/Sliders/SliderPhoneRight/SliderPhoneRight";
@@ -23,7 +23,7 @@ const UX = React.memo(function UX() {
         <SVGUXComp />
       </div>
       <div id="slider-ux-framework">
-        <SliderUXFramework />
+        <SliderUXFrameworkNew />
       </div>
       <div id="text-skewed-ux">
         <TextSkewedux />
