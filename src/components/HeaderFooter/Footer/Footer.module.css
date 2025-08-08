@@ -212,6 +212,9 @@ body.dark-mode .footer.maintainGlow,
 
 .footerMenuTitle a:hover {
   color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
 }
 
 .footerMenuTitle a.activeLink {
@@ -249,6 +252,9 @@ body.dark-mode .footer.maintainGlow,
 
 .footerSubmenu a:hover {
   color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
 }
 
 /* Focus styles controlled by App.css */
