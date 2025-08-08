@@ -54,6 +54,7 @@ const DesignCardSlider = () => {
   const [canScrollRight, setCanScrollRight] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
   const [showSwipeIndicator, setShowSwipeIndicator] = useState(true);
+  const [isLoadingFavorites, setIsLoadingFavorites] = useState(true);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   // WCAG FIXES: Added refs for focus management and live region
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -61,6 +62,42 @@ const DesignCardSlider = () => {
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const appContainerRef = useRef<HTMLDivElement>(null);
   const skipLinkRef = useRef<HTMLAnchorElement>(null);
+  
+  // Load favorites from API on component mount
+  useEffect(() => {
+    const loadFavorites = async () => {
+      try {
+        const response = await fetch('/api/favorites', {
+          credentials: 'include', // Important for cookies
+        });
+        if (response.ok) {
+          const data = await response.json();
+          const loadedFavorites = data.favorites || {};
+          
+          // Convert string keys to match the design ID format
+          const favoritedDesigns = new Set<string>();
+          const counts: Record<string, number> = {};
+          
+          Object.entries(loadedFavorites).forEach(([id, count]) => {
+            if (typeof count === 'number' && count > 0) {
+              favoritedDesigns.add(id);
+              counts[id] = count;
+            }
+          });
+          
+          setFavorites(favoritedDesigns);
+          setFavoriteCounts(counts);
+        }
+      } catch (error) {
+        console.error('Error loading favorites:', error);
+      } finally {
+        setIsLoadingFavorites(false);
+      }
+    };
+    
+    loadFavorites();
+  }, []);
+  
   // Add a new effect to handle search input changes
   useEffect(() => {
     const handleInput = () => {
@@ -309,9 +346,21 @@ const DesignCardSlider = () => {
     }
   };
 
-  const toggleFavorite = (designId: string) => {
+  const toggleFavorite = async (designId: string) => {
     const wasFavorited = favorites.has(designId);
+    const action = wasFavorited ? 'decrement' : 'increment';
     
+    // Get the base count from the original data
+    const getBaseCount = () => {
+      const allDesigns = [...(designData.Print || []), ...(designData.logos || [])];
+      const design = allDesigns.find(d => d.id.toString() === designId);
+      return design?.favorites || 0;
+    };
+    
+    const baseCount = getBaseCount();
+    const currentUserCount = favoriteCounts[designId] || 0;
+    
+    // Optimistically update UI
     setFavorites((prev) => {
       const newFavorites = new Set(prev);
       if (wasFavorited) {
@@ -322,14 +371,64 @@ const DesignCardSlider = () => {
       return newFavorites;
     });
     
-    // Update count based on the previous state
+    // Update count optimistically - this is the user's personal count, not the base count
     setFavoriteCounts((prevCounts) => {
-      const currentCount = prevCounts[designId] || designData[activeTab]?.find(d => d.id === designId)?.favorites || 0;
       return {
         ...prevCounts,
-        [designId]: wasFavorited ? Math.max(0, currentCount - 1) : currentCount + 1,
+        [designId]: wasFavorited ? Math.max(0, currentUserCount - 1) : currentUserCount + 1,
       };
     });
+    
+    // Make API call
+    try {
+      const response = await fetch('/api/favorites', {
+        method: 'POST',
+        credentials: 'include', // Important for cookies
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ designId, action }),
+      });
+      
+      if (!response.ok) {
+        // Revert on error
+        setFavorites((prev) => {
+          const newFavorites = new Set(prev);
+          if (wasFavorited) {
+            newFavorites.add(designId);
+          } else {
+            newFavorites.delete(designId);
+          }
+          return newFavorites;
+        });
+        
+        setFavoriteCounts((prevCounts) => {
+          return {
+            ...prevCounts,
+            [designId]: wasFavorited ? currentUserCount + 1 : Math.max(0, currentUserCount - 1),
+          };
+        });
+      }
+    } catch (error) {
+      console.error('Error updating favorite:', error);
+      // Revert on error
+      setFavorites((prev) => {
+        const newFavorites = new Set(prev);
+        if (wasFavorited) {
+          newFavorites.add(designId);
+        } else {
+          newFavorites.delete(designId);
+        }
+        return newFavorites;
+      });
+      
+      setFavoriteCounts((prevCounts) => {
+        return {
+          ...prevCounts,
+          [designId]: wasFavorited ? currentUserCount + 1 : Math.max(0, currentUserCount - 1),
+        };
+      });
+    }
   };
 
   const handleTabChange = (tabId: string) => {
@@ -601,17 +700,28 @@ const DesignCardSlider = () => {
             role="list"
             aria-label={`${activeTab} designs`}
           >
-            {currentDesigns.length > 0 ? (
-              currentDesigns.map((design) => (
-                <DesignCard
-                  key={design.id}
-                  design={design}
-                  onFavorite={toggleFavorite}
-                  isFavorited={favorites.has(design.id)}
-                  onImageClick={setEnlargedImage}
-                  favoriteCount={favoriteCounts[design.id] || design.favorites}
-                />
-              ))
+            {isLoadingFavorites ? (
+              <div className={styles.loadingMessage} role="status">
+                Loading favorites...
+              </div>
+            ) : currentDesigns.length > 0 ? (
+              currentDesigns.map((design) => {
+                const designId = design.id.toString();
+                const baseCount = design.favorites || 0;
+                const userCount = favoriteCounts[designId] || 0;
+                const totalCount = baseCount + userCount;
+                
+                return (
+                  <DesignCard
+                    key={design.id}
+                    design={design}
+                    onFavorite={() => toggleFavorite(designId)}
+                    isFavorited={favorites.has(designId)}
+                    onImageClick={setEnlargedImage}
+                    favoriteCount={totalCount}
+                  />
+                );
+              })
             ) : (
               <div
                 className={styles.noResultsMessage}
