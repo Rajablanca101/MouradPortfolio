@@ -359,7 +359,7 @@ const ContactForm = () => {
       {/* Success/Error Messages */}
       {submitStatus === "success" && (
         <div className={styles.successMessage} role="alert">
-          Message sent successfully! We&apos;ll get back to you soon.
+          Message sent successfully! I&apos;ll get back to you soon.
         </div>
       )}
 
