@@ -1,26 +1,32 @@
-import { Analytics } from "@vercel/analytics/next"
-import { AnimationProvider } from '../src/contexts/AnimationContext'
-import Header from '../src/components/HeaderFooter/Header/Header'
-import Footer from '../src/components/HeaderFooter/Footer/Footer'
-import WideColorfulScrollbar from '../src/components/HeaderFooter/WideColorfulScrollbar/WideColorfulScrollbar'
-import AnimationToggle from '../src/components/AnimationToggle/AnimationToggle'
-import HostnameChecker from './components/HostnameChecker'
-import './globals.css'
+import { Analytics } from "@vercel/analytics/next";
+import { AnimationProvider } from "../src/contexts/AnimationContext";
+import Header from "../src/components/HeaderFooter/Header/Header";
+import Footer from "../src/components/HeaderFooter/Footer/Footer";
+import WideColorfulScrollbar from "../src/components/HeaderFooter/WideColorfulScrollbar/WideColorfulScrollbar";
+import AnimationToggle from "../src/components/AnimationToggle/AnimationToggle";
+import HostnameChecker from "./components/HostnameChecker";
+import "./globals.css";
 
 export const metadata = {
-  title: 'My Portfolio',
-  description: 'A portfolio showcasing UX, Accessibility, Branding, and Art work',
-}
+  title: "Mourad Portfolio",
+  description:
+    "A portfolio showcasing UX, Accessibility, Branding, and Art work",
+  icons: {
+    icon: "/images/logo/Favicon.png",
+  },
+};
 
 export default function RootLayout({
   children,
 }: {
-  children: React.ReactNode
+  children: React.ReactNode;
 }) {
   return (
     <html lang="en">
       <head>
-        <style dangerouslySetInnerHTML={{__html: `
+        <style
+          dangerouslySetInnerHTML={{
+            __html: `
           *{box-sizing:border-box}
           html,body{overflow-x:hidden;width:100%;max-width:100%;margin:0;padding:0}
           body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen,Ubuntu,Cantarell,sans-serif;color:#979797;font-size:1.3rem;line-height:1.5;font-weight:300;background:linear-gradient(to bottom,#ffffff 0%,#e0e5ec 100%)!important;min-height:100vh;background-attachment:fixed}
@@ -28,8 +34,12 @@ export default function RootLayout({
           .app{display:flex;flex-direction:column;min-height:100vh}
           .main{flex:1;display:flex;flex-direction:column}
           .content-container{flex:1}
-        `}} />
-        <script dangerouslySetInnerHTML={{__html: `
+        `,
+          }}
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
           (function(){
             // Production-only bfcache optimization  
             if (!'${process.env.NODE_ENV}'.includes('development')) {
@@ -57,7 +67,9 @@ export default function RootLayout({
               });
             }
           })();
-        `}} />
+        `,
+          }}
+        />
       </head>
       <body>
         <HostnameChecker>
@@ -66,9 +78,7 @@ export default function RootLayout({
               <WideColorfulScrollbar />
               <Header />
               <div className="main">
-                <div className="content-container">
-                  {children}
-                </div>
+                <div className="content-container">{children}</div>
               </div>
               <AnimationToggle />
               <Footer />
@@ -78,5 +88,5 @@ export default function RootLayout({
         <Analytics />
       </body>
     </html>
-  )
+  );
 }
