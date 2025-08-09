@@ -72,11 +72,11 @@ const BannerSplit = () => {
   // Image selection based on dark mode
   const getImage = (name: string) => {
     if (name === "Devigner") {
-      return isDarkMode ? "/images/BannerSplit/DevignerDark.webp" : "/images/BannerSplit/Devigner.webp";
+      return isDarkMode ? "/images/BannerSplit/DevignerDark.png" : "/images/BannerSplit/Devigner.png";
     } else if (name === "Left") {
-      return isDarkMode ? "/images/BannerSplit/LeftDark.webp" : "/images/BannerSplit/Left.webp";
+      return isDarkMode ? "/images/BannerSplit/LeftDark.png" : "/images/BannerSplit/Left.png";
     } else if (name === "Right") {
-      return isDarkMode ? "/images/BannerSplit/RightDark.webp" : "/images/BannerSplit/Right.webp";
+      return isDarkMode ? "/images/BannerSplit/RightDark.png" : "/images/BannerSplit/Right.png";
     }
     return "";
   };
