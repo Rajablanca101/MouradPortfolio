@@ -47,11 +47,11 @@ const ChevronRight = () => (
 const testimonials = [
   {
     id: 1,
-    name: "Layla Haddad",
-    role: "Creative Director",
-    company: "Northbridge Agency",
+    name: "Selina Sarmiento",
+    role: "Director of Admissions and Recruitment",
+    company: "Harvard Medical School",
     quote:
-      "Working with Mourad was a turning point for our brand. His eye for design, attention to detail, and deep understanding of digital media helped elevate our visual identity in a way that truly connected with our audience.",
+      "Mourad is a pleasure to work with; enthusiastic, kind, and eager to learn. He quickly grasps new concepts and brings a positive, can-do attitude that will make him an asset to any team",
   },
   {
     id: 2,
@@ -59,8 +59,8 @@ const testimonials = [
     role: "Director",
     company: "Harvard Web Pubslishing",
     quote:
-
-        "Mourad's warmth and empathy shined as he learned how to translate business needs into thoughtful user experiences. A fast-learning and terrific colleague, he was a joy to work with and will add value wherever he goes!"},
+      "Mourad's warmth and empathy shined as he learned how to translate business needs into thoughtful user experiences. A fast-learning and terrific colleague, he was a joy to work with and will add value wherever he goes!",
+  },
 
   {
     id: 3,
