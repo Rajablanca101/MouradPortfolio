@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next"
 import { AnimationProvider } from '../src/contexts/AnimationContext'
 import Header from '../src/components/HeaderFooter/Header/Header'
 import Footer from '../src/components/HeaderFooter/Footer/Footer'
@@ -74,6 +75,7 @@ export default function RootLayout({
             </div>
           </AnimationProvider>
         </HostnameChecker>
+        <Analytics />
       </body>
     </html>
   )
