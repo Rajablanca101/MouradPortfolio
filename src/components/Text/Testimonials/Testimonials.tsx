@@ -334,7 +334,9 @@ export default function TestimonialSlider(): JSX.Element {
                   {testimonials[currentIndex].name}
                 </div>
                 <div className={styles.testimonialRole}>
-                  {testimonials[currentIndex].role},{" "}
+                  {testimonials[currentIndex].role}
+                </div>
+                <div className={styles.testimonialCompany}>
                   {testimonials[currentIndex].company}
                 </div>
               </div>

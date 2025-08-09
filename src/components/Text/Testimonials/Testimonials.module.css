@@ -238,6 +238,20 @@
   color: #bfc2c6;
 }
 
+.testimonialCompany {
+  font-size: 0.875rem;
+  /* Light pistachio color */
+  color: #872fb0;
+  font-weight: 300;
+  animation: fadeInUp 1s ease-out 0.6s both;
+  margin-top: 0.25rem;
+}
+
+/* Dark mode company color - slightly brighter pistachio for better contrast */
+.testimonialSlider[data-theme="dark"] .testimonialCompany {
+  color: #b05df9;
+}
+
 /* Navigation with Neumorphism */
 .testimonialNav {
   position: absolute;
@@ -331,8 +345,9 @@
 
 /* Dark mode dot styles */
 .testimonialSlider[data-theme="dark"] .testimonialDot {
-  background-color: #1a1f3a;
-  box-shadow: inset 2px 2px 3px #0d1021, inset -2px -2px 3px #272f59;
+  background-color: #60a5fa; /* Light blue for better visibility */
+  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.2), inset -1px -1px 2px rgba(255, 255, 255, 0.1);
+  opacity: 0.5; /* Slightly transparent to differentiate from active */
 }
 
 /* WCAG FIXES: CRITICAL WCAG FIX - Enhanced disabled state for dots */
@@ -360,6 +375,7 @@
 .testimonialSlider[data-theme="dark"] .testimonialDot.active {
   background-color: #60a5fa;
   box-shadow: 0 0 8px rgba(96, 165, 250, 0.5);
+  opacity: 1; /* Full opacity for active dot */
 }
 
 .testimonialDot:hover:not(.active):not(:disabled) {
@@ -571,7 +587,10 @@
 .testimonials .darkMode .testimonialNav button:focus-visible,
 .testimonials .darkMode [class*="testimonialNav"] button:focus-visible,
 .testimonials [class*="darkMode"] .testimonialNav button:focus-visible,
-.testimonials [class*="darkMode"] [class*="testimonialNav"] button:focus-visible {
+.testimonials
+  [class*="darkMode"]
+  [class*="testimonialNav"]
+  button:focus-visible {
   outline-color: #9f7aea !important;
 }
 
