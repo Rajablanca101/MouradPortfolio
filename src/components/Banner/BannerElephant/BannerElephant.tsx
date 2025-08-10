@@ -6,6 +6,54 @@ import imgElephant from "./Elephant.webp";
 
 declare const IntersectionObserver: any;
 
+const HighlightedText = ({ text }: { text: string }) => {
+  const wordsToHighlight = [
+    { word: "ARIA roles", color: "#9292ff" },
+    { word: "keyboard accessibility", color: "#9292ff" },
+    { word: "semantic HTML", color: "#9292ff" },
+    { word: "color contrast", color: "#9292ff" },
+    { word: "graphs", color: "#9292ff" },
+    { word: "images", color: "#9292ff" },
+    { word: "visual", color: "#9292ff" },
+    { word: "hearing", color: "#9292ff" },
+    { word: "physical", color: "#9292ff" },
+    { word: "motor", color: "#9292ff" },
+    { word: "cognitive or learning impairment", color: "#9292ff" },
+    { word: "flashing content", color: "#9292ff" },
+    { word: "(ADA)", color: "#92ffc1" },
+    { word: "Section 508", color: "#92ffc1" },
+    { word: "(WCAG)", color: "#92ffc1" }
+  ];
+
+  const createRegexPattern = () => {
+    const escapedWords = wordsToHighlight.map(({ word }) => 
+      word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    );
+    return new RegExp(`(${escapedWords.join('|')})`, 'gi');
+  };
+
+  const parts = text.split(createRegexPattern());
+
+  return (
+    <>
+      {parts.map((part, index) => {
+        const matchedWord = wordsToHighlight.find(
+          ({ word }) => word.toLowerCase() === part.toLowerCase()
+        );
+        
+        if (matchedWord) {
+          return (
+            <span key={index} style={{ color: matchedWord.color }}>
+              {part}
+            </span>
+          );
+        }
+        return <React.Fragment key={index}>{part}</React.Fragment>;
+      })}
+    </>
+  );
+};
+
 export default function BannerElephant({ imageAlt = "Elephant illustration" }) {
   const [isVisible, setIsVisible] = useState(false);
   const isDarkMode = useDarkMode();
@@ -13,7 +61,7 @@ export default function BannerElephant({ imageAlt = "Elephant illustration" }) {
 
   useEffect(() => {
     if (!IntersectionObserver) return;
-    
+
     const observer = new IntersectionObserver(
       ([entry]: any[]) => {
         if (entry.isIntersecting) {
@@ -43,12 +91,17 @@ export default function BannerElephant({ imageAlt = "Elephant illustration" }) {
       data-theme={isDarkMode ? "dark" : "light"}
     >
       <div className={styles.content}>
-        <h1 aria-level={2}>It&rsquo;s Time to Address the Elephant in the Room</h1>
+        <h1 aria-level={2}>
+          It&rsquo;s Time to Address the Elephant in the Room
+        </h1>
         <p className="paragraph">
-        Whether it&rsquo;s a Word document, PowerPoint presentation, or PDF, accessibility is the key to effective communication with your audience.
+          <HighlightedText text="Whether you're working with a webpage, Word document, PowerPoint presentation, or PDF, accessibility is the key to effective communication with all audiences." />
           <br />
           <br />
-    Educating ourselves on ADA, Section 508, and WCAG standards is essential to ensure that all design elements are inclusive and compliant.
+          <HighlightedText text="To create inclusive and compliant designs, it's important to understand standards such as the Americans with Disabilities Act (ADA), Section 508, and the Web Content Accessibility Guidelines (WCAG)." />
+          <br />
+          <br />
+          <HighlightedText text="This includes the proper use of ARIA roles, ensuring keyboard accessibility, employing semantic HTML elements, maintaining sufficient color contrast, and using visuals like graphs and images appropriately—all while respecting the needs of users with visual, hearing, physical, motor, and cognitive or learning impairments, as well as those sensitive to flashing content." />
         </p>
       </div>
       <div
