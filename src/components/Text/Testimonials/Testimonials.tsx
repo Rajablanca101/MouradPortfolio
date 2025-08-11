@@ -46,7 +46,7 @@ const ChevronRight = () => (
 // Testimonial data
 const testimonials = [
   {
-    id: 1,
+    id: 4,
     name: "Selina Sarmiento",
     role: "Director of Admissions and Recruitment",
     company: "Harvard Medical School",
@@ -63,20 +63,22 @@ const testimonials = [
   },
 
   {
-    id: 3,
+    id: 1,
     name: "Abdelghani Bhala",
     role: "Principal Software Engineer",
     company: "LastPass",
     quote:
       "Mourad combines creativity with strategic thinking. His designs not only look stunning but also drive results. He’s a rare talent who understands both aesthetics and functionality.",
   },
+ 
+  
   {
-    id: 4,
-    name: "Kenton Doyle",
-    role: "Director",
-    company: "Harvard Web Publishing",
+    id: 3,
+    name: "Andrew Camuso",
+    role: "Executive Director of Dining",
+    company: "Villanova University",
     quote:
-      "Mourad's warmth and empathy shined as he learned how to translate business needs into thoughtful user experiences. A fast-learning and terrific colleague, he was a joy to work with and will add value wherever he goes.",
+      "When I hired Mourad at Harvard University, it was immediately clear that he brought a deep passion and strong desire to succeed. His dedication and drive were matched by his professionalism and positive attitude. Mourad is not only successful in his work, but also a well-rounded individual and an all-around great person to work with.",
   },
 ];
 
@@ -106,19 +108,19 @@ export default function TestimonialSlider(): JSX.Element {
       setTimeout(() => {
         // Focus the container to show the glow effect
         if (containerRef.current) {
-          (containerRef.current as any).focus();
+          containerRef.current.focus();
           // Add a class to maintain the glow effect
-          (containerRef.current as any).classList.add(styles.maintainGlow);
+          containerRef.current.classList.add(styles.maintainGlow);
         }
         // Then focus the skip link after a longer delay
         setTimeout(() => {
           if (skipToDataSourcesRef.current) {
-            (skipToDataSourcesRef.current as any).focus();
+            skipToDataSourcesRef.current.focus();
           }
           // Remove the glow class after an even longer delay
           setTimeout(() => {
             if (containerRef.current) {
-              (containerRef.current as any).classList.remove(
+              containerRef.current.classList.remove(
                 styles.maintainGlow
               );
             }
@@ -128,14 +130,14 @@ export default function TestimonialSlider(): JSX.Element {
     };
 
     // Listen for focus on the testimonials heading
-    const testimonialsHeading = (document as any).getElementById(
+    const testimonialsHeading = document.getElementById(
       "testimonials-heading"
     );
     if (testimonialsHeading) {
       testimonialsHeading.addEventListener("focus", handleFocus);
 
       // Also check if we just arrived here
-      if ((document as any).activeElement === testimonialsHeading) {
+      if (document.activeElement === testimonialsHeading) {
         handleFocus();
       }
     }
@@ -225,9 +227,11 @@ export default function TestimonialSlider(): JSX.Element {
     e.preventDefault();
 
     // Hide the skip link by blurring it
-    (e.target as any).blur();
+    if (e.target instanceof HTMLElement) {
+      e.target.blur();
+    }
 
-    const dataSourcesSection = (document as any).getElementById(
+    const dataSourcesSection = document.getElementById(
       "data-sources-section"
     );
     if (dataSourcesSection) {
@@ -236,20 +240,20 @@ export default function TestimonialSlider(): JSX.Element {
       // After scrolling, focus on the data sources toggle button to trigger glow
       setTimeout(() => {
         // Focus the toggle button first to show glow
-        const dataSourcesToggle = (document as any).getElementById(
+        const dataSourcesToggle = document.getElementById(
           "sources-heading"
         );
-        if (dataSourcesToggle) {
-          (dataSourcesToggle as any).focus();
+        if (dataSourcesToggle instanceof HTMLElement) {
+          dataSourcesToggle.focus();
         }
 
         // Then focus the skip link after a delay
         setTimeout(() => {
-          const dataSourcesSkipLink = (document as any).getElementById(
+          const dataSourcesSkipLink = document.getElementById(
             "data-sources-skip-link"
           );
-          if (dataSourcesSkipLink) {
-            (dataSourcesSkipLink as any).focus();
+          if (dataSourcesSkipLink instanceof HTMLElement) {
+            dataSourcesSkipLink.focus();
           }
         }, 1500); // Delay to show glow effect
       }, 500); // Delay to allow smooth scroll to complete
