@@ -93,7 +93,7 @@
 @media (max-width: 480px) {
   .section {
     padding: 0.8rem;
-    margin: 1.5rem auto 2rem;
+    margin: 1.5rem auto 12rem;
   }
 
   .content {

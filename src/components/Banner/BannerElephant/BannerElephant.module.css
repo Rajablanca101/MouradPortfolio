@@ -99,6 +99,9 @@
 
 /* Mobile phones */
 @media (max-width: 480px) {
+  .imageWrapper {
+    margin-top: 10rem;
+  }
   .section {
     padding: 0.8rem;
     margin: 1.5rem auto 2rem;
@@ -124,5 +127,6 @@
 
   .image {
     max-width: 320px;
+    margin-bottom: 4rem;
   }
 }

@@ -103,11 +103,11 @@
 /* Mobile devices */
 @media (max-width: 480px) {
   .tabsContainer {
-    border-bottom: 1px solid #e8e8e8;
+    /* border-bottom: 1px solid #e8e8e8; */
   }
 
   .darkMode .tabsContainer {
-    border-bottom-color: #444;
+    /* border-bottom-color: #444; */
   }
 
   .tabButton {

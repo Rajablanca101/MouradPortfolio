@@ -277,6 +277,9 @@
 
 /* Phone-specific styles */
 @media (max-width: 480px) {
+  .bannerWrapper {
+    margin-bottom: 13rem;
+  }
   .stampContainer {
     display: none;
   }

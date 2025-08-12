@@ -48,7 +48,7 @@ const BannerApps = () => {
           priority
           sizes="(max-width: 480px) 100vw, (max-width: 768px) 95vw, 80vw"
           style={{
-            objectFit: isMobile ? "cover" : "contain",
+            objectFit: "contain",
             objectPosition: "center",
           }}
         />

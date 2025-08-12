@@ -19,7 +19,7 @@
 /* If using fill prop, add this */
 .bannerImageContainer {
   position: relative;
-  width: 100%;
+  width: 130%;
   aspect-ratio: 2/1; /* Adjust based on your image ratio */
 }
 
@@ -37,7 +37,7 @@
   }
 
   .bannerImageContainer {
-    aspect-ratio: 1/1; /* Square aspect for mobile */
+    aspect-ratio: 3/2; /* Better aspect ratio for mobile to prevent cropping */
   }
 }
 
@@ -49,8 +49,9 @@
   }
 
   .bannerImageContainer {
-    aspect-ratio: 1/1; /* Square aspect for mobile */
+    aspect-ratio: 3/2; /* Better aspect ratio for mobile to prevent cropping */
     height: auto;
+    width: 1;
   }
 }
 
@@ -79,7 +80,7 @@
   }
 
   .bannerImage {
-    max-width: 100%;
+    max-width: 100% !;
     page-break-inside: avoid;
   }
 }

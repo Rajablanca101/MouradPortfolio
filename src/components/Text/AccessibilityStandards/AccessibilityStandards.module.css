@@ -250,7 +250,7 @@
 /* Phone-specific styles */
 @media (max-width: 480px) {
   .accessibilityStandards {
-    padding: 18rem 0 4rem 0;
+    padding: 3rem 0 12rem 0;
   }
 
   .standardsWrapper h1 {
