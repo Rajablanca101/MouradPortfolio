@@ -5,55 +5,30 @@ import SkillApp from "./BannerApps.webp";
 import BannerAppsPhone from "./BannerAppsPhone.webp";
 
 const BannerApps = () => {
-  // Initialize with a default value that matches your SSR expectation
-  // Using null to detect initial load
-  const [isMobile, setIsMobile] = useState<boolean | null>(null);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    // This entire effect only runs on the client
     const checkScreenSize = () => {
-      setIsMobile(globalThis.innerWidth <= 768);
+      setIsMobile(window.innerWidth <= 768);
     };
 
-    // Initial check
     checkScreenSize();
+    window.addEventListener("resize", checkScreenSize);
 
-    // Add resize listener
-    globalThis.addEventListener("resize", checkScreenSize);
-
-    // Cleanup
-    return () => {
-      globalThis.removeEventListener("resize", checkScreenSize);
-    };
+    return () => window.removeEventListener("resize", checkScreenSize);
   }, []);
 
-  const altText =
-    "Skill Apps application interface showing skill tracking and management features";
-
-  // During SSR or initial load, use desktop image as default
-  // This prevents hydration mismatches
-  const imageSrc =
-    isMobile === null ? SkillApp : isMobile ? BannerAppsPhone : SkillApp;
-
   return (
-    <section
-      className={styles.banner}
-      aria-label="Skill Apps application preview"
-    >
-      <div className={styles.bannerImageContainer}>
-        <Image
-          src={imageSrc}
-          alt={altText}
-          fill
-          priority
-          sizes="(max-width: 480px) 100vw, (max-width: 768px) 95vw, 80vw"
-          style={{
-            objectFit: "contain",
-            objectPosition: "center",
-          }}
-        />
-      </div>
-    </section>
+    <div className={styles.container}>
+      <Image
+        src={isMobile ? BannerAppsPhone : SkillApp}
+        alt="Skill Apps application interface"
+        className={styles.image}
+        priority
+        width={800}
+        height={400}
+      />
+    </div>
   );
 };
 

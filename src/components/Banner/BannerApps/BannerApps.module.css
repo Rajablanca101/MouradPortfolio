@@ -1,86 +1,33 @@
-.banner {
+.container {
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
 }
 
-.bannerImage {
-  width: 100%;
+.image {
+  width: 90%;
   height: auto;
-  object-fit: contain;
   display: block;
-  image-rendering: auto;
+  margin: 0 auto;
 }
 
-/* If using fill prop, add this */
-.bannerImageContainer {
-  position: relative;
-  width: 130%;
-  aspect-ratio: 2/1; /* Adjust based on your image ratio */
-}
-
-/* Tablet styles */
-@media (max-width: 1024px) {
-  .banner {
-    width: 80%;
-  }
-}
-
-/* Mobile styles */
 @media (max-width: 768px) {
-  .banner {
-    width: 95%;
-  }
-
-  .bannerImageContainer {
-    aspect-ratio: 3/2; /* Better aspect ratio for mobile to prevent cropping */
-  }
-}
-
-/* Small mobile styles */
-@media (max-width: 480px) {
-  .banner {
-    width: 100%;
-    padding: 0 1rem;
-  }
-
-  .bannerImageContainer {
-    aspect-ratio: 3/2; /* Better aspect ratio for mobile to prevent cropping */
-    height: auto;
-    width: 1;
-  }
-}
-
-/* High contrast mode support */
-@media (prefers-contrast: high) {
-  .bannerImage {
-    filter: contrast(1.2);
-    border: 1px solid currentColor;
-  }
-}
-
-/* Reduced motion preference support */
-@media (prefers-reduced-motion: reduce) {
-  .banner,
-  .bannerImage {
-    animation: none !important;
-    transition: none !important;
-  }
-}
-
-/* Print styles */
-@media print {
-  .banner {
+  .container {
     width: 100%;
     max-width: none;
   }
+  
+  .image {
+    width: 90%;
+  }
+}
 
-  .bannerImage {
-    max-width: 100% !;
-    page-break-inside: avoid;
+@media (max-width: 480px) {
+  .container {
+    width: 100%;
+  }
+  
+  .image {
+    width: 90%;
   }
 }
