@@ -6,7 +6,6 @@ import styles from "./Header.module.css";
 import logoStyles from "./SiteLogos.module.css";
 import SiteLogos from "./SiteLogos";
 
-
 const Header = (): JSX.Element => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isToggleOn, setIsToggleOn] = useState(true);
@@ -389,7 +388,7 @@ const Header = (): JSX.Element => {
                   fadeOut ? logoStyles.textFadingOut : ""
                 }`}
               >
-                MOURAD PORTFOLIO
+                MOURAD VISUALS
               </span>
             </div>
           </div>
