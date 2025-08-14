@@ -45,8 +45,16 @@ const ChevronRight = () => (
 
 // Testimonial data
 const testimonials = [
+    {
+    id: 1,
+    name: "Melissa Brown",
+    role: "MANAGING DIRECTOR, CENTER FOR WORKPLACE DEVELOPMENT",
+    company: "Harvard Human Resources",
+    quote:
+      "Mourad is a highly skilled graphic designer and artist who creates innovative, visually appealing content. He is an agile learner who proactively seeks out opportunities to develop and grow. Combining exceptional technical skills with strong relationship-building, customer service and unmatched positivity, Mourad is a true gem to work with!",
+  },
   {
-    id: 4,
+    id: 5,
     name: "Selina Sarmiento",
     role: "Director of Admissions and Recruitment",
     company: "Harvard Medical School",
@@ -54,7 +62,7 @@ const testimonials = [
       "Mourad is a pleasure to work with; enthusiastic, kind, and eager to learn. He quickly grasps new concepts and brings a positive, can-do attitude that will make him an asset to any team",
   },
   {
-    id: 2,
+    id: 3,
     name: "Kenton Doyle ",
     role: "Director",
     company: "Harvard Web Pubslishing",
@@ -63,7 +71,7 @@ const testimonials = [
   },
 
   {
-    id: 1,
+    id: 2,
     name: "Abdelghani Bhala",
     role: "Principal Software Engineer",
     company: "LastPass",
@@ -73,7 +81,7 @@ const testimonials = [
  
   
   {
-    id: 3,
+    id: 4,
     name: "Andrew Camuso",
     role: "Executive Director of Dining",
     company: "Villanova University",
