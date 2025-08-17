@@ -111,8 +111,8 @@
 }
 
 .colorBox {
-  width: 20px;
-  height: 20px;
+  width: 14px;
+  height: 14px;
   flex-shrink: 0;
 }
 
@@ -191,8 +191,8 @@
   }
 
   .colorBox {
-    width: 14px; /* Reduced from 20px (30% smaller) */
-    height: 14px; /* Reduced from 20px (30% smaller) */
+    width: 10px; /* Reduced from 20px (30% smaller) */
+    height: 10px; /* Reduced from 20px (30% smaller) */
   }
 
   .skillName {

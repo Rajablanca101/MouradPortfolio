@@ -11,8 +11,6 @@ const Header = (): JSX.Element => {
   const [isToggleOn, setIsToggleOn] = useState(true);
   const [showLogo, setShowLogo] = useState(false);
   const [showText, setShowText] = useState(false);
-  const [fadeOut, setFadeOut] = useState(false);
-  const [logoKey, setLogoKey] = useState(0);
   const [isDarkMode, setIsDarkMode] = useState(true);
   const [isClient, setIsClient] = useState(false);
 
@@ -48,41 +46,38 @@ const Header = (): JSX.Element => {
     }
   }, [isClient]);
 
-  // Logo animation timer
+  // Logo animation timer - repeats every 20 seconds
   useEffect(() => {
-    const logoTimer = setTimeout(() => {
+    const runAnimation = () => {
       setShowLogo(true);
-    }, 100);
+      
+      const textTimer = setTimeout(() => {
+        setShowText(true);
+      }, 3000);
 
-    const textTimer = setTimeout(() => {
-      setShowText(true);
-    }, 3000);
-
-    const fadeOutTimer = setTimeout(() => {
-      setFadeOut(true);
-    }, 14000);
-
-    const reloadTimer = setTimeout(() => {
-      setShowLogo(false);
-      setShowText(false);
-      setFadeOut(false);
-      setLogoKey((prev) => prev + 1);
-
-      setTimeout(() => {
-        setShowLogo(true);
+      const reloadTimer = setTimeout(() => {
+        setShowLogo(false);
+        setShowText(false);
+        
         setTimeout(() => {
-          setShowText(true);
-        }, 3000);
-      }, 100);
-    }, 15000);
+          runAnimation();
+        }, 100);
+      }, 20000);
+
+      return () => {
+        clearTimeout(textTimer);
+        clearTimeout(reloadTimer);
+      };
+    };
+
+    const logoTimer = setTimeout(() => {
+      runAnimation();
+    }, 100);
 
     return () => {
       clearTimeout(logoTimer);
-      clearTimeout(textTimer);
-      clearTimeout(fadeOutTimer);
-      clearTimeout(reloadTimer);
     };
-  }, [logoKey]);
+  }, []);
 
   // Menu body class management
   useEffect(() => {
@@ -375,18 +370,15 @@ const Header = (): JSX.Element => {
           <div className={styles.logosContainer}>
             <div className={logoStyles.logoAnimationContainer}>
               <SiteLogos
-                key={logoKey}
                 className={`${logoStyles.logoSvg} ${
                   showLogo ? logoStyles.logoVisible : ""
-                } ${fadeOut ? logoStyles.logoFadingOut : ""}`}
+                }`}
                 isDarkMode={isDarkMode}
               />
               <span
                 className={`${logoStyles.logoText} ${styles.logoText} ${
                   isDarkMode ? styles.darkMode : ""
-                } ${showText ? logoStyles.logoVisible : ""} ${
-                  fadeOut ? logoStyles.textFadingOut : ""
-                }`}
+                } ${showText ? logoStyles.logoVisible : ""}`}
               >
                 MOURAD VISUALS
               </span>
@@ -437,7 +429,7 @@ const Header = (): JSX.Element => {
           >
             Accessibility
           </Link>
-          <Link
+          {/* <Link
             href="/Art"
             className={`${styles.menuItem} ${
               pathname === "/Art" ? styles.active : ""
@@ -445,7 +437,7 @@ const Header = (): JSX.Element => {
             onClick={() => setIsMenuOpen(false)}
           >
             Art
-          </Link>
+          </Link> */}
         </nav>
 
         {/* WCAG FIXES: Added aria-label for hamburger menu - CRITICAL WCAG FIX */}

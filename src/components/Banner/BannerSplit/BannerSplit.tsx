@@ -1,8 +1,6 @@
 import React, { useState, useEffect } from "react";
-import Image from "next/image";
 import { useDarkMode } from "../../Hooks/useDarkMode";
 import styles from "./BannerSplit.module.css";
-import TextWheel from "./TextWheel";
 
 declare const window: any;
 
@@ -52,31 +50,13 @@ const BannerSplit = () => {
 
   const transformValue = getTransformValue();
 
-  // Background opacity calculations
-  const fadeInEnd = 0.3;
-  const fadeOutStart = 0.4;
-  const fadeOutEnd = 0.5;
-
-  let backgroundOpacity = 0;
-  if (scrollProgress <= fadeInEnd) {
-    backgroundOpacity = scrollProgress / fadeInEnd;
-  } else if (scrollProgress >= fadeOutStart && scrollProgress <= fadeOutEnd) {
-    backgroundOpacity =
-      1 - (scrollProgress - fadeOutStart) / (fadeOutEnd - fadeOutStart);
-  } else if (scrollProgress < fadeOutStart) {
-    backgroundOpacity = 1;
-  }
-
-  const backgroundScale = 0.8 + scrollProgress * 0.2;
 
   // Image selection based on dark mode
   const getImage = (name: string) => {
-    if (name === "Devigner") {
-      return isDarkMode ? "/images/BannerSplit/DevignerDark.png" : "/images/BannerSplit/Devigner.png";
-    } else if (name === "Left") {
-      return isDarkMode ? "/images/BannerSplit/LeftDark.png" : "/images/BannerSplit/Left.png";
+    if (name === "Left") {
+      return isDarkMode ? "/images/BannerSplit/LeftDark.svg" : "/images/BannerSplit/Left.svg";
     } else if (name === "Right") {
-      return isDarkMode ? "/images/BannerSplit/RightDark.png" : "/images/BannerSplit/Right.png";
+      return isDarkMode ? "/images/BannerSplit/RightDark.svg" : "/images/BannerSplit/Right.svg";
     }
     return "";
   };
@@ -89,41 +69,6 @@ const BannerSplit = () => {
       data-theme={isDarkMode ? "dark" : "light"}
       tabIndex={-1}
     >
-      {/* Text overlay */}
-      <div
-        className={styles.textOverlay}
-        style={{
-          transform: `translate(-50%, calc(-50% + ${
-            containerHeight * 0.4
-          }px + ${scrollProgress * -100}px))`,
-        }}
-        tabIndex={-1}
-      >
-        <TextWheel />
-      </div>
-
-      {/* Background image */}
-      <div
-        className={styles.backgroundImage}
-        style={{
-          opacity: backgroundOpacity,
-          transform: `scale(${backgroundScale})`,
-          height: `${containerHeight}px`,
-        }}
-        tabIndex={-1}
-      >
-        <Image
-          src={getImage("Devigner")}
-          alt=""
-          role="presentation"
-          aria-hidden="true"
-          tabIndex={-1}
-          width={1200} // Add appropriate dimensions
-          height={486} // Based on aspect ratio
-          quality={90}
-          priority={false}
-        />
-      </div>
 
       {/* Split hero section */}
       <div
@@ -138,7 +83,7 @@ const BannerSplit = () => {
             style={{ transform: `translateX(${-transformValue}px)` }}
             tabIndex={-1}
           >
-            <Image
+            <img
               src={getImage("Left")}
               alt=""
               role="presentation"
@@ -151,10 +96,6 @@ const BannerSplit = () => {
                 objectPosition:
                   effectiveWidth < 768 ? "right bottom" : "right center",
               }}
-              width={600} // Add appropriate dimensions
-              height={486} // Based on aspect ratio
-              quality={90}
-              priority={false}
             />
           </div>
 
@@ -164,7 +105,7 @@ const BannerSplit = () => {
             style={{ transform: `translateX(${transformValue}px)` }}
             tabIndex={-1}
           >
-            <Image
+            <img
               src={getImage("Right")}
               alt=""
               role="presentation"
@@ -177,10 +118,6 @@ const BannerSplit = () => {
                 objectPosition:
                   effectiveWidth < 768 ? "left bottom" : "left center",
               }}
-              width={600} // Add appropriate dimensions
-              height={486} // Based on aspect ratio
-              quality={90}
-              priority={false}
             />
           </div>
         </div>

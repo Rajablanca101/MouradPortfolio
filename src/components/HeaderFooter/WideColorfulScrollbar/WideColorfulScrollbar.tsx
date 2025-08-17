@@ -44,7 +44,7 @@ const WideColorfulScrollbar = () => {
 
       scrollTimeout = setTimeout(() => {
         setIsScrolling(false);
-      }, 150);
+      }, 100);
 
       hideTimeout = setTimeout(() => {
         if (!isDragging) {
@@ -68,7 +68,7 @@ const WideColorfulScrollbar = () => {
       if (!isDragging) return;
 
       const windowHeight = window.innerHeight;
-      const scrollbarHeight = 50;
+      const scrollbarHeight = 100;
       const availableSpace = windowHeight - scrollbarHeight;
       
       const mouseY = e.clientY;
@@ -121,32 +121,18 @@ const WideColorfulScrollbar = () => {
     }
   };
 
-  const getScrollbarText = () => {
-    const percentage = Math.round(scrollPosition * 100);
-    return `${percentage}%`;
+  const getProgressBarHeight = () => {
+    const maxHeight = 100; // 100px container - no padding
+    return Math.max(4, scrollPosition * maxHeight);
   };
 
   const getScrollbarStyle = () => {
     const windowHeight = typeof window !== 'undefined' ? window.innerHeight : 0;
-    const scrollbarHeight = 50;
+    const scrollbarHeight = 100;
     const availableSpace = windowHeight - scrollbarHeight;
     const topPosition = scrollPosition * availableSpace;
 
-    let red, green, blue;
-
-    if (scrollPosition <= 0.5) {
-      const ratio = scrollPosition / 0.5;
-      red = Math.round(0 + (0 - 0) * ratio);
-      green = Math.round(204 + (128 - 204) * ratio);
-      blue = Math.round(102 + (255 - 102) * ratio);
-    } else {
-      const ratio = (scrollPosition - 0.5) / 0.5;
-      red = Math.round(0 + (255 - 0) * ratio);
-      green = Math.round(128 + (0 - 128) * ratio);
-      blue = Math.round(255 + (255 - 255) * ratio);
-    }
-
-    const background = `rgb(${red}, ${green}, ${blue})`;
+    const background = '#6b7280';
 
     return {
       background,
@@ -165,7 +151,11 @@ const WideColorfulScrollbar = () => {
       role="presentation"
       aria-hidden="true"
     >
-      <span className={styles.customScrollbarText} aria-hidden="true" data-percentage={getScrollbarText()}></span>
+      <div 
+        className={styles.customScrollbarProgress} 
+        style={{ height: `${getProgressBarHeight()}px` }}
+        aria-hidden="true"
+      ></div>
     </div>
   );
 };

@@ -10,7 +10,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 70%;
+  width: 80%;
   gap: 4rem;
   margin: 4rem auto;
   overflow: hidden;
@@ -19,12 +19,12 @@
 }
 
 .content {
-  width: 40%;
+  width: 50%;
   padding: 20px;
 }
 
 .imageWrapper {
-  width: 60%;
+  width: 50%;
   opacity: 0;
   transform: perspective(1000px) scaleY(0.1) rotateX(-90deg);
   transform-origin: bottom center;

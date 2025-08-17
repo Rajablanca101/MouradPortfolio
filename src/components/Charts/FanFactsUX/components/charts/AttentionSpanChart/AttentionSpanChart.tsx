@@ -12,6 +12,7 @@ import { chartData } from "../../data/chartData";
 import MetricCard from "../../MetricCard/MetricCard";
 import { useDarkMode } from "../../../../../Hooks/useDarkMode";
 import styles from "./AttentionSpanChart.module.css";
+import cardStyles from "../../MetricCard/MetricCard.module.css";
 
 const AttentionSpanChart = () => {
   const isDarkMode = useDarkMode();
@@ -20,7 +21,7 @@ const AttentionSpanChart = () => {
   const metricValueStyle = {
     fontSize: '2rem',
     fontWeight: isDarkMode ? 700 : 800,
-    color: isDarkMode ? '#7aff97' : '#f032e0',
+    color: isDarkMode ? '#8eb5e2' : '#4a6090',
   };
 
   const metricLabelStyle: React.CSSProperties = {
@@ -64,7 +65,7 @@ const AttentionSpanChart = () => {
         y={y}
         width={width}
         height={height}
-        fill={isHovered ? "#10B981" : fill}
+        fill={isHovered ? "#8eb5e2" : fill}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         style={{ cursor: "pointer" }}
@@ -88,7 +89,7 @@ const AttentionSpanChart = () => {
       title="User Attention Span in seconds"
       icon={undefined}
       onClick={undefined}
-      className=""
+      className={cardStyles.attentionCard}
       aria-label="User Attention Span metric"
       aria-describedby="chart-description"
     >
@@ -165,7 +166,7 @@ const AttentionSpanChart = () => {
                 domain={[0, "dataMax"]}
               />
               <Tooltip content={<CustomTooltip />} cursor={false} />
-              <Bar dataKey="percentage" fill="#fe0076" shape={<CustomBar />} />
+              <Bar dataKey="percentage" fill="#5679b4" shape={<CustomBar />} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -175,7 +176,7 @@ const AttentionSpanChart = () => {
           <div className={styles.legendItem}>
             <div
               className={styles.legendColor}
-              style={{ backgroundColor: "#fe0076" }}
+              style={{ backgroundColor: "#5679b4" }}
               aria-hidden="true"
             ></div>
             <span style={legendTextStyle}>

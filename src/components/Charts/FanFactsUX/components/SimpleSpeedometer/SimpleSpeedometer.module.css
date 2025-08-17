@@ -25,7 +25,7 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
   text-align: center;
-  color: #059669;
+  color: #5c7fb0;
   margin: 0 0 0.1rem 0;
   display: block;
 }
@@ -34,7 +34,7 @@
 body.dark-mode .title,
 .dark-mode .title,
 [data-theme="dark"] .title {
-  color: #00ff77 !important;
+  color: #8eb5e2 !important;
 }
 
 /* Subtitle - Light mode as default */
@@ -79,18 +79,18 @@ body.dark-mode .backgroundArc,
 
 .progressArc {
   fill: none;
-  stroke: #059669;
+  stroke: #5c7fb0;
   stroke-width: 12;
 }
 
 body.dark-mode .progressArc,
 .dark-mode .progressArc,
 [data-theme="dark"] .progressArc {
-  stroke: #00ff2f !important;
+  stroke: #8eb5e2 !important;
 }
 
 .needle {
-  stroke: #dc2626;
+  stroke: #7da6dd;
   stroke-width: 4;
   stroke-linecap: round;
 }
@@ -98,7 +98,7 @@ body.dark-mode .progressArc,
 body.dark-mode .needle,
 .dark-mode .needle,
 [data-theme="dark"] .needle {
-  stroke: #ef4444 !important;
+  stroke: #96bce9 !important;
 }
 
 .centerDot {

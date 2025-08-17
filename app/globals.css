@@ -59,9 +59,21 @@ h2,
 h3 {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
     Ubuntu, Cantarell, sans-serif;
-  color: #f86868;
+  color: #97a7ff;
   text-transform: uppercase;
   font-size: 1.8rem;
+  font-weight: 400;
+  margin: 0 0 1rem 0;
+  line-height: 1.2;
+  letter-spacing: 0.03rem;
+}
+
+h1 {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, sans-serif;
+  color: #97a7ff;
+  text-transform: uppercase;
+  font-size: 2.2rem;
   font-weight: 400;
   margin: 0 0 1rem 0;
   line-height: 1.2;
@@ -71,7 +83,7 @@ h3 {
 h2 {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
     Ubuntu, Cantarell, sans-serif;
-  color: #333cbd;
+  color: #97a7ff;
   text-transform: uppercase;
   font-size: 1.8rem;
   font-weight: 400;
@@ -83,7 +95,7 @@ h2 {
 h3 {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
     Ubuntu, Cantarell, sans-serif;
-  color: #f1a80a;
+  color: #97a7ff;
   text-transform: uppercase;
   font-size: 1.8rem;
   font-weight: 400;
@@ -95,7 +107,7 @@ h3 {
 p {
   font-size: 1rem;
   line-height: 1.8rem;
-  color: #3c3c3c;
+  color: #727272;
   font-weight: 400;
   margin: 0 0 1rem 0;
 }
@@ -172,7 +184,7 @@ iframe {
 .heading {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
     Ubuntu, Cantarell, sans-serif;
-  color: #f86868;
+  color: #97a7ff;
   text-transform: uppercase;
   font-size: 1.8rem;
   font-weight: 400;
@@ -184,7 +196,7 @@ iframe {
 .paragraph {
   font-size: 1rem;
   line-height: 1.8rem;
-  color: #3c3c3c;
+  color: #727272;
   font-weight: 400;
   margin: 0 0 1rem 0;
 }
@@ -239,12 +251,12 @@ body.dark-mode h1,
 body.dark-mode h2,
 body.dark-mode h3,
 body.dark-mode .heading {
-  color: #7efe89;
+  color: #97a7ff;
 }
 
 body.dark-mode p,
 body.dark-mode .paragraph {
-  color: #d7d7d7;
+  color: #dddddd;
 }
 
 /* Dark Mode Context Classes */
@@ -252,12 +264,12 @@ body.dark-mode .paragraph {
 .darkMode h2,
 .darkMode h3,
 .darkMode .heading {
-  color: #7efe89;
+  color: #97a7ff;
 }
 
 .darkMode p,
 .darkMode .paragraph {
-  color: #d7d7d7;
+  color: #dddddd;
 }
 
 /* Special handling for gradient text in dark mode */
@@ -481,29 +493,29 @@ select:focus-visible::after {
 
 body.dark-mode h1,
 .darkMode h1 {
-  color: #75fe81;
+  color: #97a7ff;
 }
 
 body.dark-mode h2,
 .darkMode h2 {
-  color: #8ff8ff; /* Mint green */
+  color: #97a7ff;
 }
 
 body.dark-mode .heading,
 .darkMode .heading {
-  color: #ffad14;
+  color: #97a7ff;
 }
 
 p,
 .paragraph {
-  color: #000000;
+  color: #727272;
 }
 
 body.dark-mode p,
 body.dark-mode .paragraph,
 .darkMode p,
 .darkMode .paragraph {
-  color: #ffffff;
+  color: #dddddd;
 }
 
 /* Disable gradient effect in high contrast mode for better readability */

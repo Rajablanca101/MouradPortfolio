@@ -5,7 +5,7 @@
   grid-template-columns: 1fr;
   gap: 1rem;
   padding: 0;
-  margin: 0 auto !important;
+  margin: 0 auto 3rem auto !important;
 }
 
 /* Visually hidden heading for accessibility */
@@ -38,29 +38,22 @@
   animation: fadeIn 0.6s ease-out;
 
   /* Dark mode neumorphism */
-  background-color: #1a1f3a;
-  box-shadow: inset 8px 8px 16px #0d1021, inset -8px -8px 16px #272f59,
-    3px 3px 6px #0d1021, -3px -3px 6px #272f59;
-  border: 1px solid rgba(255, 255, 255, 0.03);
+  background-color: transparent;
+  border: none;
 }
 
 /* Neumorphism style for cards - Light Mode */
 .insightsSection[data-theme="light"] .grid .card {
-  background-color: #e0e5ec;
-  box-shadow: inset 4px 4px 8px #a3b1c6, inset -4px -4px 8px #ffffff;
+  background-color: transparent;
   border: none;
 }
 
 /* Hover effects */
 .insightsSection .grid .card:hover {
-  box-shadow: 10px 10px 20px #0d1021, -10px -10px 20px #272f59,
-    inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 0 20px rgba(3, 238, 255, 0.05);
   transform: translateY(-2px);
 }
 
 .insightsSection[data-theme="light"] .grid .card:hover {
-  box-shadow: 10px 10px 20px #a3b1c6, -10px -10px 20px #ffffff,
-    0 0 20px rgba(37, 99, 235, 0.05);
   transform: translateY(-2px);
 }
 
@@ -89,11 +82,11 @@
   letter-spacing: -0.04em;
   line-height: 0.85;
   transition: all 0.4s ease;
-  color: #a53efa;
+  color: #8eb5e2;
 }
 
 .insightsSection[data-theme="light"] .card .content .value {
-  color: #7c3aed;
+  color: #6890d1;
   font-weight: 600;
 }
 
@@ -113,14 +106,11 @@
 }
 
 .insightsSection .card .reference {
-  position: absolute;
-  bottom: 10px;
-  right: 10px;
   font-size: 0.75rem;
   font-weight: 400;
   color: #9ca3af; /* Increased contrast for dark mode */
-  z-index: 3;
-  pointer-events: none;
+  margin-top: 0.5rem;
+  text-align: center;
 }
 
 .insightsSection[data-theme="light"] .card .reference {
@@ -242,18 +232,17 @@
 } */
 
 /* .insightsSection[data-theme="light"] .grid .card:focus {
-  outline-color: #2563eb;
+  outline-color: #4a6090;
 } */
 
 /* .insightsSection[data-theme="dark"] .grid .card:focus {
-  outline-color: #03eeff;
+  outline-color: #8eb5e2;
 } */
 
 /* Print Styles */
 @media print {
   .insightsSection .grid .card {
     break-inside: avoid;
-    box-shadow: none;
     border: 1px solid #ccc;
   }
 }

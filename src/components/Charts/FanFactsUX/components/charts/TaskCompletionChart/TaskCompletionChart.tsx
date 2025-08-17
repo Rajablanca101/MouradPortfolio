@@ -3,6 +3,7 @@ import { chartData } from "../../data/chartData";
 import MetricCard from "../../MetricCard/MetricCard";
 import { useDarkMode } from "../../../../../Hooks/useDarkMode";
 import styles from "./TaskCompletionChart.module.css";
+import cardStyles from "../../MetricCard/MetricCard.module.css";
 
 declare const requestAnimationFrame: any;
 
@@ -16,7 +17,7 @@ const TaskCompletionChart = () => {
   const metricValueStyle: React.CSSProperties = {
     fontSize: "2rem",
     fontWeight: isDarkMode ? 700 : 800,
-    color: isDarkMode ? "#7aff97" : "#f032e0",
+    color: isDarkMode ? "#8eb5e2" : "#4a6090",
     marginBottom: "8px",
     animation: "pulse 2s ease-out",
   };
@@ -211,7 +212,7 @@ const TaskCompletionChart = () => {
       title="Task Completion Rate"
       icon={undefined}
       onClick={undefined}
-      className={undefined}
+      className={cardStyles.taskCompletionCard}
       aria-label="Task completion rate metrics and chart"
       aria-describedby="task-completion-description"
     >

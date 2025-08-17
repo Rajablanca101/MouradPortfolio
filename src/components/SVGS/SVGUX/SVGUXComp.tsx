@@ -4,9 +4,9 @@ import { useAnimation } from "../../../contexts/AnimationContext";
 import styles from "./SVGUXComp.module.css";
 
 // Import the images
-import UXBothWebP from "../../../../public/images/UXBoth.webp";
-import SVGUXImageSmall from "../../../../public/images/SVGUXImageSmall.svg";
-import SVGUXImage from "../../../../public/images/SVGUXImage.svg";
+import UXBothWebP from "./UXBoth.webp";
+import SVGUXImageSmall from "./SVGUXImageSmall.svg";
+import SVGUXImage from "./SVGUXImage.svg";
 
 const SVGUX = () => {
   const { isPaused } = useAnimation();

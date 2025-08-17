@@ -102,49 +102,40 @@
   animation: fadeIn 0.6s ease-out;
   border-radius: 0.5rem;
 
-  /* Default (Light mode) neumorphism */
-  background-color: #e0e5ec;
-  box-shadow: inset 4px 4px 8px #a3b1c6, inset -4px -4px 8px #ffffff;
+  /* Default (Light mode) */
   border: none;
 }
 
-/* Dark mode neumorphism */
+/* Dark mode */
 .testimonialSlider[data-theme="dark"] .testimonialContainer {
-  background-color: #1a1f3a;
-  box-shadow: inset 8px 8px 16px #0d1021, inset -8px -8px 16px #272f59,
-    3px 3px 6px #0d1021, -3px -3px 6px #272f59;
-  border: 1px solid rgba(255, 255, 255, 0.03);
+  border: none;
 }
 
-/* WCAG FIXES: CRITICAL WCAG FIX - Enhanced focus styles with border glow */
+/* WCAG FIXES: CRITICAL WCAG FIX - Enhanced focus styles with border */
 .testimonialContainer:focus-visible {
   outline: none !important;
-  border: 2px solid #2563eb !important;
-  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1), 0 0 20px rgba(37, 99, 235, 0.4),
-    0 0 40px rgba(37, 99, 235, 0.2), inset 0 0 15px rgba(37, 99, 235, 0.1) !important;
-  animation: glowPulse 2s ease-in-out infinite !important;
+  border-left: 6px solid #2563eb !important;
+  border-top: 2px solid #2563eb !important;
+  border-right: 2px solid #2563eb !important;
+  border-bottom: 2px solid #2563eb !important;
   border-radius: 0.5rem !important;
 }
 
 .testimonialSlider[data-theme="dark"] .testimonialContainer:focus-visible {
   outline: none !important;
-  border: 2px solid #2563eb !important;
-  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1), 0 0 20px rgba(37, 99, 235, 0.4),
-    0 0 40px rgba(37, 99, 235, 0.2), inset 0 0 15px rgba(37, 99, 235, 0.1) !important;
-  animation: glowPulse 2s ease-in-out infinite !important;
+  border-left: 6px solid #2563eb !important;
+  border-top: 2px solid #2563eb !important;
+  border-right: 2px solid #2563eb !important;
+  border-bottom: 2px solid #2563eb !important;
   border-radius: 0.5rem !important;
 }
 
 /* Hover effects */
 .testimonialContainer:hover {
-  box-shadow: 10px 10px 20px #a3b1c6, -10px -10px 20px #ffffff,
-    0 0 20px rgba(37, 99, 235, 0.05);
   transform: translateY(-2px);
 }
 
 .testimonialSlider[data-theme="dark"] .testimonialContainer:hover {
-  box-shadow: 10px 10px 20px #0d1021, -10px -10px 20px #272f59,
-    inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 0 20px rgba(3, 238, 255, 0.05);
   transform: translateY(-2px);
 }
 
@@ -306,14 +297,12 @@
 }
 
 .testimonialNav button:hover:not(:disabled) {
-  box-shadow: inset 2px 2px 4px #a3b1c6, inset -2px -2px 4px #ffffff;
   transform: scale(1.05);
 }
 
 .testimonialSlider[data-theme="dark"]
   .testimonialNav
   button:hover:not(:disabled) {
-  box-shadow: inset 2px 2px 4px #0d1021, inset -2px -2px 4px #272f59;
   transform: scale(1.05);
 }
 
@@ -483,13 +472,11 @@
 /* Accessibility - High Contrast Mode */
 @media (prefers-contrast: high) {
   .testimonialContainer {
-    box-shadow: inset 4px 4px 8px #a3b1c6, inset -4px -4px 8px #ffffff,
-      0 0 0 2px #5e5e5e;
+    border-left: 6px solid #5e5e5e;
   }
 
   .testimonialSlider[data-theme="dark"] .testimonialContainer {
-    box-shadow: inset 8px 8px 16px #0d1021, inset -8px -8px 16px #272f59,
-      0 0 0 2px rgba(255, 255, 255, 0.2);
+    border-left: 6px solid rgba(255, 255, 255, 0.4);
   }
 }
 

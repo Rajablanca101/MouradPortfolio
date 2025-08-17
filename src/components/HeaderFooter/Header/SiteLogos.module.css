@@ -55,7 +55,7 @@
 
 /* Logo Text Styles */
 .logoText {
-  font-size: 0.9rem;
+  font-size: 0.63rem;
   padding-top: 10px;
   letter-spacing: 1px;
   white-space: nowrap;
@@ -68,7 +68,7 @@
   position: relative;
   text-transform: uppercase;
   overflow: hidden;
-  background: linear-gradient(90deg, #070649, #ffffff, #070649);
+  background: linear-gradient(90deg, #c3c2c2, #ffffff, #c3c2c2);
   background-repeat: no-repeat;
   background-size: 80%;
   -webkit-background-clip: text;
@@ -82,7 +82,7 @@
 .logoText.logoVisible {
   opacity: 1;
   visibility: visible;
-  animation: fadeIn 0.6s ease-in forwards, shineText 3s linear 0.6s 1 forwards;
+  animation: fadeIn 0.6s ease-in forwards, shineText 3s linear 0.6s 1 forwards, fadeInAfterShine 2s ease-in-out 3.6s forwards;
   animation-fill-mode: both;
 }
 
@@ -103,15 +103,19 @@
 .logoText.darkMode {
   background: linear-gradient(
     90deg,
-    #0e0a44,
-    rgba(255, 255, 255, 0.5),
-    #0e0a44
+    #c3c2c2,
+    #ffffff,
+    #c3c2c2
   );
   background-repeat: no-repeat;
   background-size: 80%;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+}
+
+.logoText.darkMode.logoVisible {
+  animation: fadeIn 0.6s ease-in forwards, shineText 3s linear 0.6s 1 forwards, fadeInAfterShine 2s ease-in-out 3.6s forwards;
 }
 
 /* Animations */
@@ -236,6 +240,32 @@
   }
 }
 
+@keyframes fadeInAfterShine {
+  0% {
+    opacity: 1;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  10% {
+    opacity: 0;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  60% {
+    opacity: 0;
+    -webkit-text-fill-color: #c3c2c2;
+    color: #c3c2c2;
+    background: none;
+  }
+  100% {
+    opacity: 1;
+    -webkit-text-fill-color: #c3c2c2;
+    color: #c3c2c2;
+    background: none;
+  }
+}
+
+
 /* Responsive Styles */
 @media (max-width: 1024px) {
   .logoAnimationContainer .logoSvg {
@@ -243,7 +273,7 @@
   }
 
   .logoText {
-    font-size: 0.9rem;
+    font-size: 0.63rem;
     letter-spacing: 0.8px;
   }
 }
@@ -254,7 +284,7 @@
   }
 
   .logoText {
-    font-size: 1rem;
+    font-size: 0.7rem;
     padding-top: 10px;
     white-space: nowrap;
     text-align: center;
@@ -265,7 +295,7 @@
     position: relative;
     text-transform: uppercase;
     overflow: hidden;
-    background: linear-gradient(90deg, #333, #fff, #333);
+    background: linear-gradient(90deg, #c3c2c2, #ffffff, #c3c2c2);
     background-repeat: no-repeat;
     background-size: 80%;
     -webkit-background-clip: text;
@@ -276,7 +306,12 @@
     mask-image: linear-gradient(to right, black 0%, black 100%);
   }
 
+  .logoText.logoVisible {
+    animation: fadeIn 0.6s ease-in forwards, shineText 3s linear 0.6s 1 forwards, fadeInAfterShine 2s ease-in-out 3.6s forwards;
+  }
+
   .logoAnimationContainer {
     gap: 0.2rem;
   }
+
 }

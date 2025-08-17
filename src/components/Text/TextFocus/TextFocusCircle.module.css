@@ -18,7 +18,7 @@
   transform: translate(-50%, -50%); /* Center the text perfectly */
   font-size: 4rem;
   text-transform: uppercase;
-  color: #b1af63!important;
+  color: #ffffff!important;
   letter-spacing: 0.2rem; /* Spacing between letters */
   line-height: 1;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -36,7 +36,7 @@
   transform: translate(-50%, -50%); /* Center the text perfectly */
   font-size: 4rem;
   text-transform: uppercase;
-  color: #ffe600!important;
+  color: #ffffff!important;
   letter-spacing: 0.2rem;
   line-height: 1;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -188,12 +188,12 @@
 
 /* Dark mode color adjustments */
 .redTextDark {
-  color: #cc0000; /* Slightly darker red */
+  color: #ffffff; /* White text */
   opacity: 0.8; /* Slight transparency for softer appearance */
 }
 
 .greenTextDark {
-  color: #00ff00; /* Keep bright green for contrast */
+  color: #ffffff; /* White text */
   background-color: #141c2f; /* Same background for dark mode */
 }
 

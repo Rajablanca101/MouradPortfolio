@@ -80,8 +80,10 @@
   pointer-events: none; /* Disable all mouse interactions */
   user-select: none; /* Disable text selection */
   width: 100vw;
-  margin-left: calc(-50vw + 50%);
-  margin-right: calc(-50vw + 50%);
+  margin: 0;
+  padding: 0;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 /* Remove focus outline from all elements */
@@ -177,6 +179,7 @@
 }
 
 .image {
+  width: 100%;
   height: 100%;
   display: block;
 }

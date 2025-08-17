@@ -30,8 +30,8 @@ export default function Timeline() {
       {
         id: "discover",
         step: 1,
-        date: "Step 1",
-        title: "Discover",
+        date: "PHASE 1",
+        title: "Discover & Study",
         company: "Research – Empathy Map – Persona",
         description:
           "Understand user needs through research, map emotions and pain points, and create realistic user personas to guide design decisions.",
@@ -39,7 +39,7 @@ export default function Timeline() {
       {
         id: "define-ideate",
         step: 2,
-        date: "Step 2",
+        date: "PHASE 2",
         title: "Define & Ideate",
         company: "User Journey Map – Brainstorming – User Task – User Flow",
         description:
@@ -48,7 +48,7 @@ export default function Timeline() {
       {
         id: "design-test",
         step: 3,
-        date: "Step 3",
+        date: "PHASE 3",
         title: "Design & Test",
         company: "Wireframes – Prototypes – Testing",
         description:
@@ -70,7 +70,7 @@ export default function Timeline() {
         return targetHeight.current;
       }
 
-      const newHeight = current + difference * 0.04;
+      const newHeight = current + difference * 0.08;
       animationId.current = requestAnimationFrame(animateProgressLine);
       return newHeight;
     });
@@ -80,6 +80,7 @@ export default function Timeline() {
     if (!timelineRef.current) return;
 
     const timelineRect = timelineRef.current.getBoundingClientRect();
+    const viewportHeight = window.innerHeight;
     const newVisible = new Set();
     let newCurrentStep = 0;
 
@@ -88,7 +89,13 @@ export default function Timeline() {
         const milestoneRect = ref.getBoundingClientRect();
         const relativePosition = milestoneRect.top - timelineRect.top;
 
-        if (progressHeight >= relativePosition - 30) {
+        // Check if milestone should be visible based on progress line height and viewport position
+        const shouldBeVisible =
+          progressHeight >= relativePosition - 20 ||
+          (milestoneRect.top < viewportHeight * 0.8 &&
+            milestoneRect.bottom > 0);
+
+        if (shouldBeVisible) {
           newVisible.add(id);
           // WCAG FIXES: CRITICAL WCAG FIX - Update current step for screen readers
           const stepData = timelineData.find((item) => item.id === id);
@@ -115,19 +122,30 @@ export default function Timeline() {
 
     const timelineRect = timelineRef.current.getBoundingClientRect();
     const viewportHeight = window.innerHeight;
-    const scrollTrigger = viewportHeight * 0.6;
+    const scrollTrigger = viewportHeight * 0.7; // Adjusted trigger point
 
     const lastMilestone = Object.values(milestoneRefs.current).pop();
     if (!lastMilestone) return;
 
     const lastMilestoneRect = lastMilestone.getBoundingClientRect();
-    const maxHeight = lastMilestoneRect.top - timelineRect.top;
+    const timelineTop = timelineRect.top;
+    const maxHeight = lastMilestoneRect.top - timelineTop;
 
-    let newTarget = scrollTrigger - timelineRect.top;
-    newTarget = Math.max(0, Math.min(newTarget, maxHeight));
+    // Calculate progress based on how much of the timeline has scrolled into view
+    let scrollProgress = 0;
 
-    if (Math.abs(targetHeight.current - newTarget) > 1) {
-      targetHeight.current = newTarget;
+    if (timelineTop < scrollTrigger) {
+      // Timeline is in view, calculate progress
+      const scrolledDistance = scrollTrigger - timelineTop;
+      const totalTimelineHeight = timelineRect.height;
+
+      // Normalize progress to be between 0 and maxHeight
+      scrollProgress = (scrolledDistance / totalTimelineHeight) * maxHeight;
+      scrollProgress = Math.max(0, Math.min(scrollProgress, maxHeight));
+    }
+
+    if (Math.abs(targetHeight.current - scrollProgress) > 1) {
+      targetHeight.current = scrollProgress;
 
       if (!animationId.current) {
         animationId.current = requestAnimationFrame(animateProgressLine);
@@ -136,7 +154,10 @@ export default function Timeline() {
   }, [animateProgressLine]);
 
   // WCAG FIXES: CRITICAL WCAG FIX - Keyboard navigation support
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLLIElement>, stepId: string) => {
+  const handleKeyDown = (
+    event: React.KeyboardEvent<HTMLLIElement>,
+    stepId: string
+  ) => {
     const currentIndex = timelineData.findIndex((item) => item.id === stepId);
     let targetIndex = currentIndex;
 
@@ -178,11 +199,21 @@ export default function Timeline() {
       handleScrollProgress();
     };
 
+    // Add scroll event listener
     window.addEventListener("scroll", handleScroll, { passive: true });
+
+    // Also add resize event listener to recalculate on window resize
+    const handleResize = () => {
+      handleScrollProgress();
+    };
+    window.addEventListener("resize", handleResize, { passive: true });
+
+    // Initial calculation
     handleScroll();
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleResize);
       if (animationId.current) {
         cancelAnimationFrame(animationId.current);
       }

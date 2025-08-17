@@ -28,10 +28,10 @@ export const chartData = {
   ],
 
   accessibility: [
-    { issue: "Cognition", affected: 13.9, fill: "#34D399" },
-    { issue: "Mobility", affected: 12.2, fill: "#F472B6" },
-    { issue: "Independent Living", affected: 7.7, fill: "#A78BFA" },
-    { issue: "Hearing", affected: 6.2, fill: "#FBBF24" },
+    { issue: "Cognition", affected: 13.9, fill: "#7da6dd" },
+    { issue: "Mobility", affected: 12.2, fill: "#5c7fb0" },
+    { issue: "Independent Living", affected: 7.7, fill: "#6890d1" },
+    { issue: "Hearing", affected: 6.2, fill: "#96bce9" },
   ],
   conversion: [
     { page: "Food", rate: 5.8 },
@@ -44,8 +44,8 @@ export const chartData = {
   ],
 
   taskCompletion: [
-    { name: "Completed", value: 78, color: "#8B5CF6" },
-    { name: "Abandoned", value: 22, color: "#F472B6" },
+    { name: "Completed", value: 78, color: "#5679b4" },
+    { name: "Abandoned", value: 22, color: "#7da6dd" },
   ],
 
   engagement: [

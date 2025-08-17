@@ -1,60 +1,54 @@
 "use client";
-import React from "react";
-import useScrollToHash from "../components/HeaderFooter/Footer/Hooks/useScrollToHash/useScrollToHash"; // Adjust path as needed
+import React, { lazy, Suspense } from "react";
+import useScrollToHash from "../components/HeaderFooter/Footer/Hooks/useScrollToHash/useScrollToHash";
 
-// Banner Components
-import BannerScalling from "../components/Banner/BannerScalling/BannerScalling";
-import BannerApps from "../components/Banner/BannerApps/BannerApps";
+// Critical above-the-fold components (load immediately)
 import BannerSplit from "../components/Banner/BannerSplit/BannerSplit";
-
-// Text Components
-import DynamicBoxHome from "../components/Text/DynamicBoxHome/DynamicBoxHome";
-// import SlideInHeading from "../components/Text/SlideInHeading/SlideInHeading";
-import Testimonials from "../components/Text/Testimonials/Testimonials";
-import TextBoxHome from "../components/Text/TextBoxHome/TextBoxHome";
 import TextShadow from "../components/Text/TextShadow/TextShadow";
-import SlideInHeading from "../components/Text/SlideInHeading/SlideInHeading";
+import TextBoxHome from "../components/Text/TextBoxHome/TextBoxHome";
+import LoadingSpinner from "../components/UI/LoadingSpinner/LoadingSpinner";
 
-// Chart Components
-import FunFactsDesign from "../components/Charts/FunFactsDesign/FunFactsDesign";
-
-// Other Components
-import BannerTextChart from "../components/Banner/BannerTextChart/BannerTextChart";
+// Lazy load heavy components below the fold
+const BannerApps = lazy(() => import("../components/Banner/BannerApps/BannerApps"));
+const BannerTextChart = lazy(() => import("../components/Banner/BannerTextChart/BannerTextChart"));
+const Testimonials = lazy(() => import("../components/Text/Testimonials/Testimonials"));
+const SlideInHeading = lazy(() => import("../components/Text/SlideInHeading/SlideInHeading"));
 
 const Home = React.memo(function Home() {
   useScrollToHash(); // Add the hook to handle hash scrolling
 
   return (
     <div id="main" className="home-page">
+      {/* Critical above-the-fold content */}
       <div id="banner-split-wheel">
         <BannerSplit />
-      </div>
-      <div id="text-box">
-        <TextBoxHome />
-      </div>
-      <div id="lazy-image-two">
-        <BannerScalling />
-      </div>
-      <div id="dynamic-box">
-        <DynamicBoxHome />
       </div>
       <div id="text-shadow">
         <TextShadow />
       </div>
-      <div id="skill-apps">
-        <BannerApps />
-      </div>
-      <div id="two-comp">
-        <BannerTextChart />
+      <div id="text-box">
+        <TextBoxHome />
       </div>
 
-      <div id="testimonials">
-        <SlideInHeading className="">IN THEIR OWN WORDS</SlideInHeading>
-        <Testimonials />
-      </div>
-      <div id="fun-facts-design">
-        <FunFactsDesign />
-      </div>
+      {/* Below-the-fold content with lazy loading */}
+      <Suspense fallback={<LoadingSpinner height="600px" message="Loading applications..." />}>
+        <div id="skill-apps" style={{ marginBottom: '200px' }}>
+          <BannerApps />
+        </div>
+      </Suspense>
+
+      <Suspense fallback={<LoadingSpinner height="400px" message="Loading charts..." />}>
+        <div id="two-comp">
+          <BannerTextChart />
+        </div>
+      </Suspense>
+
+      <Suspense fallback={<LoadingSpinner height="300px" message="Loading testimonials..." />}>
+        <div id="testimonials">
+          <SlideInHeading className="">IN THEIR OWN WORDS</SlideInHeading>
+          <Testimonials />
+        </div>
+      </Suspense>
     </div>
   );
 });

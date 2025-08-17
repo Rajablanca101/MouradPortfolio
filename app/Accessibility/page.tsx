@@ -24,27 +24,28 @@ const Accessibility = React.memo(function Accessibility() {
       <div id="text-focus-circle">
         <TextFocusCircle />
       </div>
-      <div id="yellow-banner">
+      {/* <div id="yellow-banner">
         <BannerYellow />
-      </div>
-      <div id="text-box-accessibility">
+      </div> */}
+      {/* <div id="text-box-accessibility">
         <TextBoxAccessibility />
-      </div>
+      </div> */}
       <div id="banner-elephant">
         <BannerElephant />
+      </div>
+           <div id="three-boxes">
+        <BannerSeal />
       </div>
       <div id="accessibility-standards">
         <AccessibilityStandards />
       </div>
-      <div id="three-boxes">
-        <BannerSeal />
-      </div>
-      <div id="banner-pac">
+ 
+      {/* <div id="banner-pac">
         <BannerPac />
-      </div>
-      <div id="fun-facts-accessibility">
+      </div> */}
+      {/* <div id="fun-facts-accessibility">
         <FunFactsAccessibility />
-      </div>
+      </div> */}
     </div>
   );
 });

@@ -55,7 +55,7 @@
   font-family: "Poppins", sans-serif;
   color: #1a1a1a;
   font-size: 28px;
-  opacity: 0;
+  opacity: 1;
   display: flex;
   align-items: baseline;
   position: relative;
@@ -65,8 +65,8 @@
 }
 
 .titleDot {
-  width: 0px;
-  height: 0px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: rgb(0, 222, 141);
   margin-left: 5px;
@@ -95,7 +95,7 @@
 }
 
 .animatedRole p {
-  opacity: 0;
+  opacity: 1;
   font-weight: 400;
   font-family: "Lato", sans-serif;
   color: #4a4a4a;

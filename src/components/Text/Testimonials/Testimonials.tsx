@@ -1,9 +1,9 @@
-import { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import {
   useAnimation,
   useControlledTimeout,
 } from "../../../contexts/AnimationContext";
-import { useDarkMode } from "../../Hooks/useDarkMode"; // Import the custom hook
+import { useDarkMode } from "../../Hooks/useDarkMode";
 import styles from "./Testimonials.module.css";
 
 // Custom SVG icons
@@ -43,7 +43,7 @@ const ChevronRight = () => (
   </svg>
 );
 
-// Testimonial data
+// Testimonial data - memoized to prevent recreation
 const testimonials = [
     {
     id: 1,
@@ -76,7 +76,7 @@ const testimonials = [
     role: "Principal Software Engineer",
     company: "LastPass",
     quote:
-      "Mourad combines creativity with strategic thinking. His designs not only look stunning but also drive results. He’s a rare talent who understands both aesthetics and functionality.",
+      "Mourad combines creativity with strategic thinking. His designs not only look stunning but also drive results. He's a rare talent who understands both aesthetics and functionality.",
   },
  
   
@@ -90,7 +90,7 @@ const testimonials = [
   },
 ];
 
-export default function TestimonialSlider(): JSX.Element {
+const TestimonialSlider = React.memo(function TestimonialSlider(): JSX.Element {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
   const [slideDirection, setSlideDirection] = useState("right");
@@ -179,35 +179,31 @@ export default function TestimonialSlider(): JSX.Element {
     }
   };
 
-  const goToPrevious = () => {
+  const goToPrevious = useCallback(() => {
     if (isAnimating) return;
 
     setSlideDirection("left");
     setIsAnimating(true);
 
     setTimeout(() => {
-      setCurrentIndex(
-        currentIndex === 0 ? testimonials.length - 1 : currentIndex - 1
-      );
+      setCurrentIndex(prev => prev === 0 ? testimonials.length - 1 : prev - 1);
       setIsAnimating(false);
     }, 800);
-  };
+  }, [isAnimating]);
 
-  const goToNext = () => {
+  const goToNext = useCallback(() => {
     if (isAnimating) return;
 
     setSlideDirection("right");
     setIsAnimating(true);
 
     setTimeout(() => {
-      setCurrentIndex(
-        currentIndex === testimonials.length - 1 ? 0 : currentIndex + 1
-      );
+      setCurrentIndex(prev => prev === testimonials.length - 1 ? 0 : prev + 1);
       setIsAnimating(false);
     }, 800);
-  };
+  }, [isAnimating]);
 
-  const goToSpecific = (index: number) => {
+  const goToSpecific = useCallback((index: number) => {
     if (isAnimating || index === currentIndex) return;
 
     setSlideDirection(index > currentIndex ? "right" : "left");
@@ -217,7 +213,7 @@ export default function TestimonialSlider(): JSX.Element {
       setCurrentIndex(index);
       setIsAnimating(false);
     }, 800);
-  };
+  }, [isAnimating, currentIndex]);
 
   // WCAG FIXES: CRITICAL WCAG FIX - Update live region when testimonial changes
   useEffect(() => {
@@ -409,4 +405,8 @@ export default function TestimonialSlider(): JSX.Element {
       <div id="after-testimonials"></div>
     </section>
   );
-}
+});
+
+TestimonialSlider.displayName = 'TestimonialSlider';
+
+export default TestimonialSlider;

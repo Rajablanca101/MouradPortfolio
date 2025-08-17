@@ -47,7 +47,7 @@
 .bgElement2 {
   width: 800px;
   height: 800px;
-  background: radial-gradient(circle, #3b82f6 0%, transparent 70%);
+  background: radial-gradient(circle, #6890d1 0%, transparent 70%);
   bottom: -300px;
   right: -300px;
 }
@@ -96,18 +96,18 @@ body:not(.dark-mode) .dashboard .background .backgroundElements {
   font-weight: 500;
   letter-spacing: 0.025em;
   text-transform: uppercase;
-  color: #3c8bf9;
+  color: #7da6dd;
   text-align: center;
 }
 
 /* Dark mode title - explicit override */
 body.dark-mode .dashboard .container .header .content .title {
-  color: #3c8bf9 !important; /* Only use !important here if absolutely necessary */
+  color: #7da6dd !important; /* Only use !important here if absolutely necessary */
 }
 
 /* Light mode title - explicit override */
 body:not(.dark-mode) .dashboard .container .header .content .title {
-  color: #050796;
+  color: #4a6090;
 }
 
 /* Responsive Design */

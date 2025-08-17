@@ -10,7 +10,7 @@ export const useChartStyles = () => {
       metricValue: {
         fontSize: "2rem",
         fontWeight: isDarkMode ? 700 : 800,
-        color: isDarkMode ? "#7aff97" : "#f032e0",
+        color: isDarkMode ? "#8eb5e2" : "#4a6090",
         margin: 0,
       },
       metricLabel: {

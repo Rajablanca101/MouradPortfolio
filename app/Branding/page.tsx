@@ -13,7 +13,7 @@ import TextLowerThird from "../../src/components/Text/TextLowerThird/TextLowerTh
 import TheHeadingBranding from "../../src/components/Text/TheHeadingBranding/TheHeadingBranding";
 
 // Chart Components
-import FunFactsBranding from "../../src/components/Charts/FunFactsBranding/FunFactsBranding";
+// import FunFactsBranding from "../../src/components/Charts/FunFactsBranding/FunFactsBranding";
 
 // Card Components
 import SwippingCards from "../../src/components/Cards/SwippingCards/DesignSwippingCards";
@@ -28,8 +28,11 @@ const Branding = React.memo(function Branding() {
 
   return (
     <div className="branding-page">
-      <div id="svg-branding">
+      {/* <div id="svg-branding">
         <SVGBranding />
+      </div> */}
+       <div id="text-skewed-branding">
+        <TextSkewedBranding />
       </div>
       <div id="swipping-cards">
         <SwippingCards />
@@ -40,9 +43,7 @@ const Branding = React.memo(function Branding() {
         role="region"
         aria-label="Content after design gallery"
       ></div>
-      <div id="text-skewed-branding">
-        <TextSkewedBranding />
-      </div>
+     
       <div id="gradient-animated-text">
         <GradientAnimatedTextBranding />
       </div>
@@ -55,12 +56,12 @@ const Branding = React.memo(function Branding() {
       <div id="text-lower-third">
         <TextLowerThird />
       </div>
-      <div id="video-section">
+      <div id="video-section" style={{ marginBottom: '400px' }}>
         <BannerVideo />
       </div>
-      <div id="fun-facts-branding" tabIndex={-1}>
+      {/* <div id="fun-facts-branding" tabIndex={-1}>
         <FunFactsBranding />
-      </div>
+      </div> */}
     </div>
   );
 });

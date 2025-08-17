@@ -30,11 +30,7 @@ const TextBox = () => {
           way I perceive ideas and bring them to life. Additionally, I&apos;m a
           certified Accessibility Document Specialist (ADS) through the
           International Association of Accessibility Professionals (IAAP).
-          <br />
-          <br />
-          With over a decade of experience, I design for impact—across web, UX,
-          print, and motion—always with a focus on clarity, inclusivity, and the
-          user.
+       
         </p>
       </main>
     </>

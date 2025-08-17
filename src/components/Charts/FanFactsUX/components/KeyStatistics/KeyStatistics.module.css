@@ -34,14 +34,14 @@
 /* Dark mode title with higher specificity */
 body.dark-mode .container[data-theme="dark"] .header .title,
 .container[data-theme="dark"] .header .title {
-  color: #03eeff;
+  color: #8eb5e2;
   font-weight: 400;
 }
 
 /* Light mode title with higher specificity */
 body:not(.dark-mode) .container[data-theme="light"] .header .title,
 .container[data-theme="light"] .header .title {
-  color: #2563eb;
+  color: #4a6090;
   font-weight: 600;
 }
 
@@ -124,7 +124,7 @@ body:not(.dark-mode) .container[data-theme="light"] .header .title,
 
 /* WCAG FIXES: CRITICAL WCAG FIX - Enhanced focus styles for better keyboard navigation visibility */
 /* .container[data-theme="dark"] .card:focus {
-  outline: 3px solid #03eeff;
+  outline: 3px solid #8eb5e2;
   outline-offset: 3px;
   box-shadow: 10px 10px 20px #0d1021, -10px -10px 20px #272f59,
     inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 0 20px rgba(3, 238, 255, 0.05);
@@ -132,7 +132,7 @@ body:not(.dark-mode) .container[data-theme="light"] .header .title,
 } */
 
 /* .container[data-theme="light"] .card:focus {
-  outline: 3px solid #2563eb;
+  outline: 3px solid #4a6090;
   outline-offset: 3px;
   box-shadow: 10px 10px 20px #a3b1c6, -10px -10px 20px #ffffff,
     0 0 20px rgba(37, 99, 235, 0.05);
@@ -162,7 +162,7 @@ body:not(.dark-mode) .container[data-theme="light"] .header .title,
   line-height: 1.2;
   text-transform: uppercase;
   transition: all 0.3s ease;
-  color: #60a5fa;
+  color: #7da6dd;
 }
 
 .container[data-theme="light"] .card .cardContent .cardTitle {
@@ -175,7 +175,7 @@ body:not(.dark-mode) .container[data-theme="light"] .header .title,
   line-height: 1.2;
   text-transform: uppercase;
   transition: all 0.3s ease;
-  color: #2563eb;
+  color: #4a6090;
 }
 
 /* Card Fact - Override App.css p styles */
@@ -241,14 +241,14 @@ body:not(.dark-mode) .container[data-theme="light"] .header .title,
   font-family: "Inter", sans-serif;
   font-weight: 600;
   font-size: 0.875rem;
-  color: #34d399;
+  color: #6890d1;
 }
 
 .container[data-theme="light"] .card .cardContent .cardFact .highlighted {
   font-family: "Inter", sans-serif;
   font-weight: 600;
   font-size: 0.875rem;
-  color: #059669;
+  color: #5c7fb0;
 }
 
 /* Animations */
@@ -289,11 +289,11 @@ body:not(.dark-mode) .container[data-theme="light"] .header .title,
 } */
 
 /* .container[data-theme="light"] .card:focus-visible {
-  outline-color: #2563eb;
+  outline-color: #4a6090;
 } */
 
 /* .container[data-theme="dark"] .card:focus-visible {
-  outline-color: #03eeff;
+  outline-color: #8eb5e2;
 } */
 
 /* Responsive Design */

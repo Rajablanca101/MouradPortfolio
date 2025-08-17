@@ -13,6 +13,7 @@ import { chartData } from "../../data/chartData";
 import MetricCard from "../../MetricCard/MetricCard";
 import { useDarkMode } from "../../../../../Hooks/useDarkMode";
 import styles from "./EngagementChart.module.css";
+import cardStyles from "../../MetricCard/MetricCard.module.css";
 
 const EngagementChart = () => {
   const isDarkMode = useDarkMode();
@@ -21,7 +22,7 @@ const EngagementChart = () => {
   const metricValueStyle: React.CSSProperties = {
     fontSize: "1.9rem",
     fontWeight: isDarkMode ? 700 : 800,
-    color: isDarkMode ? "#7aff97" : "#f032e0",
+    color: isDarkMode ? "#8eb5e2" : "#4a6090",
   };
 
   const metricLabelStyle: React.CSSProperties = {
@@ -60,7 +61,7 @@ const EngagementChart = () => {
   };
 
   return (
-    <MetricCard title="Daily Engagement Pattern">
+    <MetricCard title="Daily Engagement Pattern" className={cardStyles.engagementCard}>
       <div className={styles.container}>
         {/* Added semantic heading and proper ARIA structure */}
         <div
@@ -123,8 +124,8 @@ const EngagementChart = () => {
                     x2="0"
                     y2="1"
                   >
-                    <stop offset="5%" stopColor="#FBBF24" stopOpacity={0.6} />
-                    <stop offset="95%" stopColor="#FBBF24" stopOpacity={0.1} />
+                    <stop offset="5%" stopColor="#8eb5e2" stopOpacity={0.6} />
+                    <stop offset="95%" stopColor="#8eb5e2" stopOpacity={0.1} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid
@@ -166,12 +167,12 @@ const EngagementChart = () => {
                 <Area
                   type="monotone"
                   dataKey="engagement"
-                  stroke="#FBBF24"
+                  stroke="#7da6dd"
                   strokeWidth={3}
                   fill="url(#engagementGradient)"
                   dot={{
                     r: 5,
-                    fill: "#FBBF24",
+                    fill: "#7da6dd",
                     strokeWidth: 2,
                     stroke: isDarkMode ? "#fff" : "#1e293b",
                   }}

@@ -67,12 +67,14 @@
   font-size: 5rem;
   font-weight: 600;
   text-transform: uppercase;
-  color: #7967ff !important;
+  color: white !important;
+  opacity: 0.4;
 }
 
 .container .pageContainer .pageTitle.lightMode {
-  color: #f86868 !important;
+  color: white !important;
   font-weight: 900;
+  opacity: 0.4;
 }
 
 .container .pageContainer .pageSubtitle {
@@ -118,33 +120,31 @@
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   animation: fadeInUp 0.6s ease-out;
 
-  /* Dark mode neumorphism */
-  background: #1a1f3a;
-  box-shadow: 8px 8px 16px #0d1021, -8px -8px 16px #272f59,
-    inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+  /* Remove background and shadows */
+  background: transparent;
+  box-shadow: none;
   border: none;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 /* Light mode chart cards */
 .container .pageContainer .chartCard.lightMode {
-  background: #e0e5ec;
+  background: transparent;
   border: none;
-  box-shadow: inset 4px 4px 8px #a3b1c6, inset -4px -4px 8px #ffffff;
+  box-shadow: none;
 }
 
 /* Chart card hover states */
 .container .pageContainer .chartCard:hover,
 .container .pageContainer .chartCard.chartCardHover {
   transform: translateY(-2px);
-  box-shadow: 10px 10px 20px #0d1021, -10px -10px 20px #272f59,
-    inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 0 20px rgba(3, 238, 255, 0.05);
+  box-shadow: none;
 }
 
 .container .pageContainer .chartCard.lightMode:hover,
 .container .pageContainer .chartCard.chartCardHover.lightMode {
-  box-shadow: inset 2px 2px 4px #a3b1c6, inset -2px -2px 4px #ffffff;
+  box-shadow: none;
   transform: translateY(-2px);
 }
 
@@ -163,45 +163,45 @@
   margin-bottom: 0.25rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #03eeff;
+  color: #e0e5ec;
 }
 
 .container .chartCard .chartTitle.lightMode {
-  color: #2563eb;
+  color: #e0e5ec;
   font-weight: 600;
 }
 
 /* Chart title color variants */
 .container .chartCard .chartTitle.chartTitleRed {
-  color: #fb7185;
+  color: #e0e5ec;
 }
 
 .container .chartCard .chartTitle.chartTitleRed.lightMode {
-  color: #dc2626;
+  color: #e0e5ec;
 }
 
 .container .chartCard .chartTitle.chartTitleBlue {
-  color: #60a5fa;
+  color: #e0e5ec;
 }
 
 .container .chartCard .chartTitle.chartTitleBlue.lightMode {
-  color: #2563eb;
+  color: #e0e5ec;
 }
 
 .container .chartCard .chartTitle.chartTitleGreen {
-  color: #34d399;
+  color: #e0e5ec;
 }
 
 .container .chartCard .chartTitle.chartTitleGreen.lightMode {
-  color: #059669;
+  color: #e0e5ec;
 }
 
 .container .chartCard .chartTitle.chartTitleViolet {
-  color: #a78bfa;
+  color: #e0e5ec;
 }
 
 .container .chartCard .chartTitle.chartTitleViolet.lightMode {
-  color: #7c3aed;
+  color: #e0e5ec;
 }
 
 .container .chartCard .chartSubtitle {
@@ -232,14 +232,16 @@
   text-align: center;
   margin-bottom: 3rem;
   letter-spacing: 0.025em;
-  color: #03eeff;
+  color: white;
   text-transform: uppercase;
   margin-top: 6rem;
+  opacity: 0.7;
 }
 
 .container .statsSection .statsTitle.lightMode {
-  color: #2563eb;
+  color: white;
   font-weight: 600;
+  opacity: 0.7;
 }
 
 .container .statsSection .statsGrid {
@@ -271,30 +273,27 @@
   cursor: pointer;
   animation: fadeIn 0.6s ease-out;
 
-  /* Dark mode neumorphism */
-  background-color: #1a1f3a;
-  box-shadow: inset 8px 8px 16px #0d1021, inset -8px -8px 16px #272f59,
-    3px 3px 6px #0d1021, -3px -3px 6px #272f59;
-  border: 1px solid rgba(255, 255, 255, 0.03);
+  /* Remove background and shadows */
+  background-color: transparent;
+  box-shadow: none;
+  border: none;
 }
 
 /* Light mode stat cards */
 .container .statsGrid .statCard.lightMode {
-  background-color: #e0e5ec;
-  box-shadow: inset 4px 4px 8px #a3b1c6, inset -4px -4px 8px #ffffff;
+  background-color: transparent;
+  box-shadow: none;
   border: none;
 }
 
 /* Stat card hover states */
 .container .statsGrid .statCard:hover {
-  box-shadow: 10px 10px 20px #0d1021, -10px -10px 20px #272f59,
-    inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 0 20px rgba(3, 238, 255, 0.05);
+  box-shadow: none;
   transform: translateY(-2px);
 }
 
 .container .statsGrid .statCard.lightMode:hover {
-  box-shadow: 10px 10px 20px #a3b1c6, -10px -10px 20px #ffffff,
-    0 0 20px rgba(37, 99, 235, 0.05);
+  box-shadow: none;
   transform: translateY(-2px);
 }
 
@@ -306,78 +305,96 @@
   font-size: 1.875rem;
   font-weight: 300;
   margin-bottom: 0.5rem;
+  color: white;
+  opacity: 0.5;
 }
 
 /* Stat number color variants */
 .container .statCard .statNumber.statNumberRed {
-  color: #fb7185;
+  color: white;
+  opacity: 0.5;
 }
 
 .container .statCard .statNumber.statNumberRed.lightMode {
-  color: #dc2626;
+  color: white;
+  opacity: 0.5;
   font-weight: 600;
 }
 
 .container .statCard .statNumber.statNumberBlue {
-  color: #60a5fa;
+  color: white;
+  opacity: 0.5;
 }
 
 .container .statCard .statNumber.statNumberBlue.lightMode {
-  color: #2563eb;
+  color: white;
+  opacity: 0.5;
   font-weight: 600;
 }
 
 .container .statCard .statNumber.statNumberGreen {
-  color: #34d399;
+  color: white;
+  opacity: 0.5;
 }
 
 .container .statCard .statNumber.statNumberGreen.lightMode {
-  color: #059669;
+  color: white;
+  opacity: 0.5;
   font-weight: 600;
 }
 
 .container .statCard .statNumber.statNumberViolet {
-  color: #a78bfa;
+  color: white;
+  opacity: 0.5;
 }
 
 .container .statCard .statNumber.statNumberViolet.lightMode {
-  color: #7c3aed;
+  color: white;
+  opacity: 0.5;
   font-weight: 600;
 }
 
 .container .statCard .statNumber.statNumberAmber {
-  color: #fbbf24;
+  color: white;
+  opacity: 0.5;
 }
 
 .container .statCard .statNumber.statNumberAmber.lightMode {
-  color: #d97706;
+  color: white;
+  opacity: 0.5;
   font-weight: 600;
 }
 
 .container .statCard .statNumber.statNumberIndigo {
-  color: #818cf8;
+  color: white;
+  opacity: 0.5;
 }
 
 .container .statCard .statNumber.statNumberIndigo.lightMode {
-  color: #4f46e5;
+  color: white;
+  opacity: 0.5;
   font-weight: 600;
 }
 
 .container .statCard .statNumber.statNumberTeal {
-  color: #2dd4bf;
+  color: white;
+  opacity: 0.5;
 }
 
 .container .statCard .statNumber.statNumberTeal.lightMode {
-  color: #0d9488;
+  color: white;
+  opacity: 0.5;
   font-weight: 600;
 }
 
 .container .statCard .statNumber.statNumberCyan {
-  color: #22d3ee;
+  color: white;
+  opacity: 0.5;
 }
 
 .container .statCard .statNumber.statNumberCyan.lightMode {
-  color: #0891b2;
+  color: white;
+  opacity: 0.5;
   font-weight: 600;
 }
 
@@ -747,7 +764,7 @@
   .container .pageContainer .chartCard {
     padding: 1rem;
     min-height: 300px;
-    box-shadow: 6px 6px 12px #0d1021, -6px -6px 12px #272f59;
+    box-shadow: none;
   }
   .container .pageContainer .chartsGrid {
     grid-template-columns: 1fr;
@@ -804,7 +821,7 @@
     margin: 0 auto;
   }
   .container .pageContainer .chartCard {
-    box-shadow: 5px 5px 10px #0d1021, -5px -5px 10px #272f59;
+    box-shadow: none;
   }
   .container .statsSection .statsGrid {
     gap: 0.5rem;

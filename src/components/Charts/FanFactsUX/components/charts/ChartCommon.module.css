@@ -61,7 +61,7 @@
 .chartCard div[class*="metric"] div[class*="metricValue"] {
   font-size: 2rem !important;
   font-weight: 700 !important;
-  color: #7aff97 !important;
+  color: #8eb5e2 !important;
 }
 
 /* Light mode metric values - CRITICAL: Must override everything */
@@ -83,7 +83,7 @@ body:not(.dark-mode) .chartCard div[class*="metric"] div[class*="metricValue"],
 .lightMode .chartCard .chartCard .container .metric .metricValue,
 .lightMode .chartCard div[class*="container"] div[class*="metric"] div[class*="metricValue"],
 .lightMode .chartCard div[class*="metric"] div[class*="metricValue"] {
-  color: #f032e0 !important;
+  color: #4a6090 !important;
   font-weight: 800 !important;
 }
 
@@ -177,7 +177,7 @@ body:not(.dark-mode) .chartCard div[class*="legend"] span[class*="legendText"],
 .chartCard div[class*="value"]:not([class*="metric"]) {
   font-size: 2rem !important;
   font-weight: 700 !important;
-  color: #7aff97 !important;
+  color: #8eb5e2 !important;
 }
 
 body:not(.dark-mode) .chartCard .value,
@@ -186,7 +186,7 @@ body:not(.dark-mode) .chartCard div[class*="value"]:not([class*="metric"]),
 .lightMode .chartCard .value,
 .lightMode .chartCard .valueLight,
 .lightMode .chartCard div[class*="value"]:not([class*="metric"]) {
-  color: #f032e0 !important;
+  color: #4a6090 !important;
   font-weight: 800 !important;
 }
 

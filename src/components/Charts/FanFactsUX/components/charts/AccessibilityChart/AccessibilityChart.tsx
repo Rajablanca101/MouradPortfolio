@@ -5,6 +5,7 @@ import MetricCard from "../../MetricCard/MetricCard";
 import { useDarkMode } from "../../../../../Hooks/useDarkMode";
 import styles from "./AccessibilityChart.module.css";
 import commonStyles from "../ChartCommon.module.css";
+import cardStyles from "../../MetricCard/MetricCard.module.css";
 
 const AccessibilityChart = () => {
   const isDarkMode = useDarkMode();
@@ -13,7 +14,7 @@ const AccessibilityChart = () => {
   const metricValueStyle = {
     fontSize: "2rem",
     fontWeight: isDarkMode ? 700 : 800,
-    color: isDarkMode ? "#7aff97" : "#f032e0",
+    color: isDarkMode ? "#8eb5e2" : "#4a6090",
   };
 
   const metricLabelStyle = {
@@ -81,7 +82,7 @@ const AccessibilityChart = () => {
       title="Accessibility Issues Distribution"
       icon={undefined}
       onClick={undefined}
-      className={undefined}
+      className={cardStyles.accessibilityCard}
       aria-label="Accessibility issues distribution metrics and chart"
       aria-describedby="accessibility-description"
     >

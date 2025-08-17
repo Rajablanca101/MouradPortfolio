@@ -212,7 +212,7 @@
 .mainTitle {
   font-size: 2rem;
   font-weight: 400;
-  color: #f86868;
+  color: #97a7ff;
   margin-bottom: 12px;
   letter-spacing: -0.02em;
 }
@@ -684,7 +684,7 @@
    =========================== */
 
 .darkMode .mainTitle {
-  color: #7efe89;
+  color: #97a7ff;
 }
 
 .darkMode .mainSubtitle {

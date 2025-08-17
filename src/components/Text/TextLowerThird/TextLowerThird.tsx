@@ -45,7 +45,7 @@ const TextLowerThird = () => {
       role="region"
     >
       <div
-        className={`${styles.animatedBox} ${isInView ? styles.animate : ""}`}
+        className={styles.animatedBox}
         // WCAG FIXES: Added ARIA live region to announce content changes - CRITICAL WCAG FIX
         aria-live="polite"
         aria-label="Service presentation with animated elements"

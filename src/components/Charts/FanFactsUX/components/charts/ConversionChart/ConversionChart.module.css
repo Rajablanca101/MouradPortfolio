@@ -63,14 +63,14 @@
 .container .metricValue {
   font-size: 2rem;
   font-weight: 700;
-  color: #84ff9c; /* Enhanced from #7aff97 for better contrast */
+  color: #8eb5e2;
   margin: 0;
   animation: counterPulse 2s ease-out;
 }
 
 /* Enhanced color contrast for light mode */
 .lightMode .container .metricValue {
-  color: #d91a72; /* Enhanced from #f032e0 for better contrast */
+  color: #4a6090;
 }
 
 /* Enhanced color contrast for dark mode */

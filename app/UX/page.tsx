@@ -4,11 +4,11 @@ import useScrollToHash from "../../src/components/HeaderFooter/Footer/Hooks/useS
 
 // Import UX-related components
 import SVGUXComp from "../../src/components/SVGS/SVGUX/SVGUXComp";
-import SliderUXFrameworkNew from "../../src/components/Sliders/SliderUXFramework/SliderUXFrameworkNew";
+// import SliderUXFrameworkNew from "../../src/components/Sliders/SliderUXFramework/SliderUXFrameworkNew";
 import FanFactsUX from "../../src/components/Charts/FanFactsUX/Dashboard";
 import SliderPhoneLeft from "../../src/components/Sliders/SliderPhoneLeft/SliderPhoneLeft";
 import SliderPhoneRight from "../../src/components/Sliders/SliderPhoneRight/SliderPhoneRight";
-import DynamicBoxUX from "../../src/components/Text/DynamicBoxUX/DynamicBoxUX";
+// import DynamicBoxUX from "../../src/components/Text/DynamicBoxUX/DynamicBoxUX";
 import TextSkewedux from "../../src/components/Text/TextSkewedux/TextSkewedux";
 import Gallery from "../../src/components/Cards/Gallery/Gallery";
 import Timeline from "../../src/components/Text/Timeline/Timeline";
@@ -22,15 +22,15 @@ const UX = React.memo(function UX() {
       <div id="svg-ux-comp">
         <SVGUXComp />
       </div>
-      <div id="slider-ux-framework">
+      {/* <div id="slider-ux-framework">
         <SliderUXFrameworkNew />
-      </div>
-      <div id="text-skewed-ux">
+      </div> */}
+      {/* <div id="text-skewed-ux">
         <TextSkewedux />
-      </div>
-      <div id="dynamic-box-ux">
+      </div> */}
+      {/* <div id="dynamic-box-ux">
         <DynamicBoxUX />
-      </div>
+      </div> */}
       <div id="timeline">
         <Timeline />
       </div>

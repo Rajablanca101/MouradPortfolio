@@ -12,6 +12,7 @@ import { Monitor } from "lucide-react";
 import { chartData } from "../../data/chartData";
 import MetricCard from "../../MetricCard/MetricCard";
 import styles from "./DeviceUsageChart.module.css";
+import cardStyles from "../../MetricCard/MetricCard.module.css";
 
 const DeviceUsageChart = () => {
   const [isDarkMode, setIsDarkMode] = useState(true);
@@ -38,7 +39,7 @@ const DeviceUsageChart = () => {
   const metricValueStyle: React.CSSProperties = {
     fontSize: "2rem",
     fontWeight: isDarkMode ? 700 : 800,
-    color: isDarkMode ? "#7aff97" : "#f032e0",
+    color: isDarkMode ? "#8eb5e2" : "#4a6090",
   };
 
   const metricLabelStyle: React.CSSProperties = {
@@ -99,9 +100,9 @@ const DeviceUsageChart = () => {
   };
 
   const legendData = [
-    { name: "Desktop", color: "#8B5CF6" },
-    { name: "Mobile", color: "#F472B6" },
-    { name: "Tablet", color: "#34D399" },
+    { name: "Desktop", color: "#5679b4" },
+    { name: "Mobile", color: "#7da6dd" },
+    { name: "Tablet", color: "#96bce9" },
   ];
 
   // Generate accessible data table for screen readers
@@ -139,7 +140,7 @@ const DeviceUsageChart = () => {
   };
 
   return (
-    <MetricCard title="Device Usage Trends (2020-2024)">
+    <MetricCard title="Device Usage Trends (2020-2024)" className={cardStyles.deviceUsageCard}>
       <div className={styles.container}>
         {/* Add proper semantic structure with headings */}
         <section aria-labelledby="device-usage-heading">
@@ -228,26 +229,26 @@ const DeviceUsageChart = () => {
                   <Line
                     type="monotone"
                     dataKey="desktop"
-                    stroke="#8B5CF6"
+                    stroke="#5679b4"
                     strokeWidth={3}
-                    dot={{ r: 4, fill: "#8B5CF6" }}
-                    activeDot={{ r: 6, fill: "#8B5CF6" }}
+                    dot={{ r: 4, fill: "#5679b4" }}
+                    activeDot={{ r: 6, fill: "#5679b4" }}
                   />
                   <Line
                     type="monotone"
                     dataKey="mobile"
-                    stroke="#F472B6"
+                    stroke="#7da6dd"
                     strokeWidth={3}
-                    dot={{ r: 4, fill: "#F472B6" }}
-                    activeDot={{ r: 6, fill: "#F472B6" }}
+                    dot={{ r: 4, fill: "#7da6dd" }}
+                    activeDot={{ r: 6, fill: "#7da6dd" }}
                   />
                   <Line
                     type="monotone"
                     dataKey="tablet"
-                    stroke="#34D399"
+                    stroke="#96bce9"
                     strokeWidth={3}
-                    dot={{ r: 4, fill: "#34D399" }}
-                    activeDot={{ r: 6, fill: "#34D399" }}
+                    dot={{ r: 4, fill: "#96bce9" }}
+                    activeDot={{ r: 6, fill: "#96bce9" }}
                   />
                 </LineChart>
               </ResponsiveContainer>

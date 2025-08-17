@@ -2,12 +2,19 @@
 const nextConfig = {
   images: {
     domains: [],
+    formats: ['image/webp', 'image/avif'],
   },
 
   experimental: {
     esmExternals: false,
   },
   trailingSlash: false,
+  
+  // Performance optimizations
+  swcMinify: true,
+  compiler: {
+    removeConsole: process.env.NODE_ENV === 'production',
+  },
   async headers() {
     return [
       {
@@ -30,12 +37,32 @@ const nextConfig = {
       },
     ];
   },
-  webpack(config, { dev }) {
+  webpack(config, { dev, isServer }) {
     // Handle SVG files as URLs instead of React components
     config.module.rules.push({
       test: /\.svg$/,
       type: "asset/resource",
     });
+
+    // Performance optimizations
+    if (!dev) {
+      // Tree shake unused code
+      config.optimization.usedExports = true;
+      config.optimization.sideEffects = false;
+      
+      // Split chunks for better caching
+      config.optimization.splitChunks = {
+        ...config.optimization.splitChunks,
+        cacheGroups: {
+          ...config.optimization.splitChunks.cacheGroups,
+          vendor: {
+            test: /[\\/]node_modules[\\/]/,
+            name: 'vendors',
+            chunks: 'all',
+          },
+        },
+      };
+    }
 
     // Disable CSS HMR in development to prevent errors
     if (dev) {

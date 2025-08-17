@@ -162,7 +162,7 @@
 /* ONLY keyboard focus (Tab navigation) shows glow effects */
 .dataSourcesToggle:focus-visible {
   outline: none !important;
-  border: 2px solid #2563eb !important;
+  border: 2px solid #4a6090 !important;
   box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1), 0 0 20px rgba(37, 99, 235, 0.4),
     0 0 40px rgba(37, 99, 235, 0.2), inset 0 0 15px rgba(37, 99, 235, 0.1) !important;
   animation: glowPulse 2s ease-in-out infinite !important;
@@ -171,7 +171,7 @@
 
 /* Dark mode focus for toggle button - ONLY keyboard */
 body.dark-mode .dataSourcesToggle:focus-visible {
-  border: 2px solid #03eeff !important;
+  border: 2px solid #8eb5e2 !important;
   box-shadow: 0 0 0 4px rgba(3, 238, 255, 0.1), 0 0 20px rgba(3, 238, 255, 0.4),
     0 0 40px rgba(3, 238, 255, 0.2), inset 0 0 15px rgba(3, 238, 255, 0.1) !important;
   animation: glowPulseDark 2s ease-in-out infinite !important;
@@ -180,7 +180,7 @@ body.dark-mode .dataSourcesToggle:focus-visible {
 /* Maintain glow class for toggle button - programmatic glow effect */
 .dataSourcesToggle.maintainGlow {
   outline: none !important;
-  border: 2px solid #2563eb !important;
+  border: 2px solid #4a6090 !important;
   box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1), 0 0 20px rgba(37, 99, 235, 0.4),
     0 0 40px rgba(37, 99, 235, 0.2), inset 0 0 15px rgba(37, 99, 235, 0.1) !important;
   animation: glowPulse 2s ease-in-out infinite !important;
@@ -188,7 +188,7 @@ body.dark-mode .dataSourcesToggle:focus-visible {
 }
 
 body.dark-mode .dataSourcesToggle.maintainGlow {
-  border: 2px solid #03eeff !important;
+  border: 2px solid #8eb5e2 !important;
   box-shadow: 0 0 0 4px rgba(3, 238, 255, 0.1), 0 0 20px rgba(3, 238, 255, 0.4),
     0 0 40px rgba(3, 238, 255, 0.2), inset 0 0 15px rgba(3, 238, 255, 0.1) !important;
   animation: glowPulseDark 2s ease-in-out infinite !important;
@@ -206,11 +206,11 @@ body.dark-mode .dataSourcesToggle.maintainGlow {
 
 /* Dark mode focus for toggle button */
 .dataSourcesToggleDark:focus-visible::after {
-  background: #9f7aea;
+  background: #6890d1;
 }
 
 .dataSourcesToggleDark {
-  color: #60a5fa;
+  color: #7da6dd;
 }
 
 .dataSourcesToggleDark:hover {
@@ -218,7 +218,7 @@ body.dark-mode .dataSourcesToggle.maintainGlow {
 }
 
 .dataSourcesToggleLight {
-  color: #2563eb;
+  color: #4a6090;
   background: #e0e5ec;
   box-shadow: 4px 4px 8px #a3b1c6, -4px -4px 8px #ffffff;
   font-weight: 500;
@@ -239,11 +239,11 @@ body.dark-mode .dataSourcesToggle.maintainGlow {
 }
 
 .dataSourcesArrowDark {
-  color: #60a5fa;
+  color: #7da6dd;
 }
 
 .dataSourcesArrowLight {
-  color: #2563eb;
+  color: #4a6090;
 }
 
 .dataSourcesArrowExpanded {
@@ -287,17 +287,17 @@ body.dark-mode .dataSourcesToggle.maintainGlow {
 .dataSourcesHeading {
   font-size: 1rem;
   margin: 0 0 0.5rem 0; /* Reduced from 0.75rem to 0.5rem */
-  color: rgb(118, 137, 243) !important; /* Cyan color for both light and dark modes */
+  color: #8b9dc3 !important;
   font-weight: 500;
 }
 
 .dataSourcesHeadingDark {
-  color: rgb(112, 245, 255) !important;
+  color: #a8b5d1 !important;
   font-weight: 500;
 }
 
 .dataSourcesHeadingLight {
-  color: #030303 !important;
+  color: #5d6b95 !important;
   font-weight: 500;
 }
 
@@ -328,11 +328,11 @@ body.dark-mode .dataSourcesToggle.maintainGlow {
 }
 
 .footenoteboldDark {
-  color: #9cabff;
+  color: #96bce9;
 }
 
 .footenoteboldLight {
-  color: #2563eb;
+  color: #4a6090;
 }
 
 /* ===========================

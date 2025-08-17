@@ -1,22 +1,22 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState, useRef, useMemo } from "react";
 import styles from "./AnimatedRings.module.css";
 import { useDarkMode } from "../../../Hooks/useDarkMode";
 
 declare const IntersectionObserver: any;
 
-const AnimatedRings = () => {
+const AnimatedRings = React.memo(() => {
   const [isVisible, setIsVisible] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const isDarkMode = useDarkMode();
 
-  const skills = [
-    { name: "Adobe CS", percentage: 90, color: "#4d78ff" },
-    { name: "Figma", percentage: 85, color: "#be4dfb" },
-    { name: "HTML", percentage: 85, color: "#fb49c4" },
-    { name: "CSS", percentage: 85, color: "#fdb30a" },
-    { name: "Accessibility", percentage: 75, color: "#1fd383" },
-    { name: "React", percentage: 60, color: "#61DAFB" },
-  ];
+  const skills = useMemo(() => [
+    { name: "Adobe CS", percentage: 90, color: "#7897ffff" },
+    { name: "Figma", percentage: 85, color: "#c558ffff" },
+    { name: "HTML", percentage: 85, color: "#ff6fd1ff" },
+    { name: "CSS", percentage: 85, color: "#ffd165ff" },
+    { name: "Accessibility", percentage: 75, color: "#77e6b4ff" },
+    { name: "React", percentage: 60, color: "#a0eaffff" },
+  ], []);
 
   useEffect(() => {
     if (!IntersectionObserver) return;
@@ -43,12 +43,14 @@ const AnimatedRings = () => {
     };
   }, [isVisible]);
 
-  // SVG dimensions
-  const size = 300;
-  const center = size / 2;
-  const maxRadius = 140;
-  const ringThickness = 10;
-  const ringGap = 10;
+  // SVG dimensions - memoized to prevent recalculation
+  const { size, center, maxRadius, ringThickness, ringGap } = useMemo(() => ({
+    size: 300,
+    center: 300 / 2,
+    maxRadius: 140,
+    ringThickness: 10,
+    ringGap: 10,
+  }), []);
 
   return (
     // CRITICAL WCAG FIX: Added semantic section with proper landmark
@@ -162,6 +164,8 @@ const AnimatedRings = () => {
       </div>
     </section>
   );
-};
+});
+
+AnimatedRings.displayName = 'AnimatedRings';
 
 export default AnimatedRings;

@@ -6,7 +6,7 @@
   z-index: 999;
   padding: 8px 16px;
   background-color: #0b0e36;
-  color: rgb(156, 156, 156); /* Light gray color */
+  color: rgb(136, 136, 136); /* Light gray color */
   text-decoration: none;
 
   border-radius: 4px;
@@ -31,18 +31,8 @@
   margin-top: 8rem;
   padding: 2rem;
   background: transparent;
-  border: 2px solid;
-  border-image: linear-gradient(
-      -45deg,
-      #b8860b,
-      #cd853f,
-      #daa520,
-      #d2691e,
-      #cc7a00,
-      #b8860b
-    )
-    1;
-  border-image-slice: 1;
+
+
   /* Animation respects user's motion preferences - critical for vestibular disorders */
   animation: gradientBorder 3s ease infinite;
   isolation: isolate;
@@ -55,91 +45,8 @@
 }
 
 /* Disable animation for users who prefer reduced motion - WCAG 2.3.3 */
-@media (prefers-reduced-motion: reduce) {
-  .boxAnimated {
-    animation: none;
-    /* Provide static border for reduced motion users */
-    border-image: linear-gradient(
-        -45deg,
-        #b8860b,
-        #cd853f,
-        #daa520,
-        #d2691e,
-        #cc7a00,
-        #b8860b
-      )
-      1;
-  }
-}
 
-.boxAnimated:focus-within {
-  outline: 2px solid #005fcc;
-  outline-offset: 2px;
-}
 
-/* Animation */
-@keyframes gradientBorder {
-  0% {
-    border-image: linear-gradient(
-        -45deg,
-        #b8860b,
-        #cd853f,
-        #daa520,
-        #d2691e,
-        #cc7a00,
-        #b8860b
-      )
-      1;
-  }
-  25% {
-    border-image: linear-gradient(
-        0deg,
-        #b8860b,
-        #cd853f,
-        #daa520,
-        #d2691e,
-        #cc7a00,
-        #b8860b
-      )
-      1;
-  }
-  50% {
-    border-image: linear-gradient(
-        45deg,
-        #b8860b,
-        #cd853f,
-        #daa520,
-        #d2691e,
-        #cc7a00,
-        #b8860b
-      )
-      1;
-  }
-  75% {
-    border-image: linear-gradient(
-        90deg,
-        #b8860b,
-        #cd853f,
-        #daa520,
-        #d2691e,
-        #cc7a00,
-        #b8860b
-      )
-      1;
-  }
-  100% {
-    border-image: linear-gradient(
-        -45deg,
-        #b8860b,
-        #cd853f,
-        #daa520,
-        #d2691e,
-        #cc7a00,
-        #b8860b
-      )
-      1;
-  }
-}
 
 /* Mobile Responsive */
 @media (max-width: 768px) {

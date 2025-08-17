@@ -45,20 +45,20 @@
 .customScrollbar {
   position: fixed;
   right: 10px;
-  width: 50px;
-  height: 50px;
-  border-radius: 25px;
+  width: 10px;
+  height: 100px;
+  border-radius: 15px;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  color: white;
-  font-weight: bold;
-  font-size: 14px;
   z-index: 1000;
   transition: opacity 0.3s ease-in-out, transform 0.2s ease;
   cursor: pointer;
   /* Mark as decorative for accessibility tools */
   user-select: none;
+  padding: 0;
+  box-sizing: border-box;
+  border: none;
 }
 
 /* Active scrolling state */
@@ -66,30 +66,19 @@
   transition: opacity 0.3s ease-in-out, transform 0.2s ease;
 }
 
-/* Text inside scrollbar */
-.customScrollbarText {
-  white-space: nowrap;
+/* Progress bar inside scrollbar */
+.customScrollbarProgress {
+  width: 100%;
+  background-color: #97a7ff;
+  border-radius: 15px;
+  transition: none;
   -webkit-user-select: none;
   -moz-user-select: none;
   -ms-user-select: none;
   user-select: none;
   pointer-events: none;
-  color: transparent;
-  position: relative;
-}
-
-/* Display text using pseudo-element */
-.customScrollbarText::after {
-  content: attr(data-percentage);
-  color: white;
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.2);
+  min-height: 4px;
 }
 
 /* Hover effect */

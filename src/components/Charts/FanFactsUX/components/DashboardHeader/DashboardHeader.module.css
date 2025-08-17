@@ -28,13 +28,13 @@
 
 /* Dark mode title */
 .titleDark {
-  color: #7967ff !important;
+  color: rgba(139, 157, 195, 0.5) !important;
   font-weight: 600;
 }
 
 /* Light mode title */
 .titleLight {
-  color: #f86868;
+  color: rgba(139, 157, 195, 0.5);
 }
 
 /* REMOVED: Focus styles for non-interactive h1 element */
@@ -59,11 +59,11 @@
 
   /* Maintain color specificity for mobile */
   .titleDark {
-    color: #7967ff;
+    color: rgba(139, 157, 195, 0.5);
   }
 
   .titleLight {
-    color: #f86868;
+    color: rgba(139, 157, 195, 0.5);
   }
 }
 

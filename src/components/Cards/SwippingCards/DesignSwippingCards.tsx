@@ -26,7 +26,7 @@ const styles = {
 
 // DARK MODE COLOR CONFIGURATION
 const darkModeColors = {
-  mainTitle: "#7efe89",
+  mainTitle: "#97a7ff",
   mainSubtitle: "#d0d0d0",
   searchTitle: "#c1c1c1",
   tabButton: "#a5a5a5",
@@ -483,11 +483,9 @@ const DesignCardSlider = () => {
 
   // Dynamic style helpers for dark mode
   const getStyle = (element) => {
-    if (!isDarkMode) return {};
-
     switch (element) {
       case "mainTitle":
-        return { color: darkModeColors.mainTitle };
+        return { color: "#97a7ff" };
       case "mainSubtitle":
         return { color: darkModeColors.mainSubtitle };
       case "searchTitle":

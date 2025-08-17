@@ -21,7 +21,6 @@ const Footer = (): JSX.Element => {
   const isBrandingPage = pathname === "/Branding";
   const isUXPage = pathname === "/UX";
   const isAccessibilityPage = pathname === "/Accessibility";
-  const isArtPage = pathname === "/Art";
 
   // WCAG FIXES: Focus management for skip link chain
   useEffect(() => {
@@ -54,7 +53,9 @@ const Footer = (): JSX.Element => {
       if (fromDataSources) {
         console.log("Arrived from data sources - staying at footer");
         // Just add the glow effect but don't move focus
-        const footerSection = (document as any).getElementById("footer-section");
+        const footerSection = (document as any).getElementById(
+          "footer-section"
+        );
         if (footerSection) {
           (footerSection as any).classList.add(styles.maintainGlow);
 
@@ -69,14 +70,18 @@ const Footer = (): JSX.Element => {
       // Original behavior for other navigation paths
       // Small delay to ensure DOM is ready
       setTimeout(() => {
-        const footerSection = (document as any).getElementById("footer-section");
+        const footerSection = (document as any).getElementById(
+          "footer-section"
+        );
         if (footerSection) {
           // Add the maintain glow class to keep the glow visible on the footer
           (footerSection as any).classList.add(styles.maintainGlow);
 
           // Focus the skip link after a short delay
           setTimeout(() => {
-            const skipLink = (document as any).getElementById("footer-skip-link");
+            const skipLink = (document as any).getElementById(
+              "footer-skip-link"
+            );
             if (skipLink) {
               console.log("Focusing footer skip link");
               (skipLink as any).focus();
@@ -141,7 +146,10 @@ const Footer = (): JSX.Element => {
       if (hash) {
         const element = (document as any).getElementById(hash);
         if (element) {
-          (element as any).scrollIntoView({ behavior: "smooth", block: "start" });
+          (element as any).scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
         }
       }
     } else {
@@ -159,7 +167,9 @@ const Footer = (): JSX.Element => {
     (e.target as any).blur();
 
     // First scroll to the contact form
-    const contactForm = (document as any).getElementById("contact-form-section");
+    const contactForm = (document as any).getElementById(
+      "contact-form-section"
+    );
     if (contactForm) {
       contactForm.scrollIntoView({ behavior: "smooth" });
 
@@ -171,7 +181,9 @@ const Footer = (): JSX.Element => {
         // The ContactForm component will handle the glow effect through its focus event listener
         // Then focus on the skip to top link after a delay
         setTimeout(() => {
-          const skipToTopLink = (document as any).getElementById("skip-to-top-link");
+          const skipToTopLink = (document as any).getElementById(
+            "skip-to-top-link"
+          );
           if (skipToTopLink) {
             (skipToTopLink as any).focus();
           }
@@ -238,15 +250,7 @@ const Footer = (): JSX.Element => {
                     href="/#text-box"
                     onClick={(e) => handleSubmenuLinkClick("/#text-box", e)}
                   >
-                    Welcome
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/#text-shadow"
-                    onClick={(e) => handleSubmenuLinkClick("/#skill-apps", e)}
-                  >
-                    Apps
+                    About me
                   </Link>
                 </li>
                 <li>
@@ -263,16 +267,6 @@ const Footer = (): JSX.Element => {
                     onClick={(e) => handleSubmenuLinkClick("/#testimonials", e)}
                   >
                     Testimonials
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/#fun-facts-design"
-                    onClick={(e) =>
-                      handleSubmenuLinkClick("/#fun-facts-design", e)
-                    }
-                  >
-                    Design Fun Facts
                   </Link>
                 </li>
               </ul>
@@ -313,32 +307,12 @@ const Footer = (): JSX.Element => {
                 </li>
                 <li>
                   <Link
-                    href="/Branding#svg-typo"
-                    onClick={(e) =>
-                      handleSubmenuLinkClick("/Branding#svg-typo", e)
-                    }
-                  >
-                    Typography
-                  </Link>
-                </li>
-                <li>
-                  <Link
                     href="/Branding#video-section"
                     onClick={(e) =>
                       handleSubmenuLinkClick("/Branding#video-section", e)
                     }
                   >
                     Video
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/Branding#fun-facts-branding"
-                    onClick={(e) =>
-                      handleSubmenuLinkClick("/Branding#fun-facts-branding", e)
-                    }
-                  >
-                    Branding Fun Facts{" "}
                   </Link>
                 </li>
               </ul>
@@ -359,16 +333,6 @@ const Footer = (): JSX.Element => {
               <ul className={styles.footerSubmenu}>
                 <li>
                   <Link
-                    href="/UX#slider-ux-framework"
-                    onClick={(e) =>
-                      handleSubmenuLinkClick("/UX#slider-ux-framework", e)
-                    }
-                  >
-                    Framework
-                  </Link>
-                </li>
-                <li>
-                  <Link
                     href="/UX#gallery"
                     onClick={(e) => handleSubmenuLinkClick("/UX#gallery", e)}
                   >
@@ -382,17 +346,7 @@ const Footer = (): JSX.Element => {
                       handleSubmenuLinkClick("/UX#slider-phone-right", e)
                     }
                   >
-                    Booking Prototype
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/UX#slider-phone-left"
-                    onClick={(e) =>
-                      handleSubmenuLinkClick("/UX#slider-phone-left", e)
-                    }
-                  >
-                    Tracking Prototype
+                    Prototype
                   </Link>
                 </li>
                 <li>
@@ -431,20 +385,7 @@ const Footer = (): JSX.Element => {
                       )
                     }
                   >
-                    Elephant
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/Accessibility#accessibility-standards"
-                    onClick={(e) =>
-                      handleSubmenuLinkClick(
-                        "/Accessibility#accessibility-standards",
-                        e
-                      )
-                    }
-                  >
-                    Standards
+                    Structure
                   </Link>
                 </li>
                 <li>
@@ -459,108 +400,15 @@ const Footer = (): JSX.Element => {
                 </li>
                 <li>
                   <Link
-                    href="/Accessibility#banner-pac"
-                    onClick={(e) =>
-                      handleSubmenuLinkClick("/Accessibility#banner-pac", e)
-                    }
-                  >
-                    PAC
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/Accessibility#fun-facts-accessibility"
+                    href="/Accessibility#accessibility-standards"
                     onClick={(e) =>
                       handleSubmenuLinkClick(
-                        "/Accessibility#fun-facts-accessibility",
+                        "/Accessibility#accessibility-standards",
                         e
                       )
                     }
                   >
-                    {" "}
-                    Accessibility Fun Facts
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            <div className={styles.footerMenuColumn}>
-              {/* WCAG FIXES: CRITICAL WCAG FIX - Changed h4 to h2 for proper heading hierarchy and added aria-label */}
-              <h2 className={styles.footerMenuTitle}>
-                <Link
-                  href="/Art"
-                  onClick={(e) => handleMainLinkClick("/Art", e)}
-                  aria-label="Navigate to Art page"
-                  className={isArtPage ? styles.activeLink : ""}
-                >
-                  Art
-                </Link>
-              </h2>
-              <ul className={styles.footerSubmenu}>
-                <li>
-                  <Link
-                    href="/Art#mass-hall"
-                    onClick={(e) => handleSubmenuLinkClick("/Art#mass-hall", e)}
-                  >
-                    Mass Hall
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/Art#ivy-street"
-                    onClick={(e) =>
-                      handleSubmenuLinkClick("/Art#art-ivy-street", e)
-                    }
-                  >
-                    Ivy Street
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/Art#kasbah"
-                    onClick={(e) =>
-                      handleSubmenuLinkClick("/Art#art-kasbah", e)
-                    }
-                  >
-                    Kasbah
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/Art#lincoln"
-                    onClick={(e) =>
-                      handleSubmenuLinkClick("/Art#art-lincoln", e)
-                    }
-                  >
-                    Lincoln
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/Art#mandala"
-                    onClick={(e) =>
-                      handleSubmenuLinkClick("/Art#art-mandala", e)
-                    }
-                  >
-                    Mandala
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/Art#dream"
-                    onClick={(e) => handleSubmenuLinkClick("/Art#art-dream", e)}
-                  >
-                    Dream
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/Art#van-gogh"
-                    onClick={(e) =>
-                      handleSubmenuLinkClick("/Art#art-van-gogh", e)
-                    }
-                  >
-                    Van Gogh
+                    Standards
                   </Link>
                 </li>
               </ul>
@@ -578,13 +426,18 @@ const Footer = (): JSX.Element => {
       </div>
 
       <div className={styles.footerBottom}>
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px' }}>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: "4px",
+          }}
+        >
           <span className={styles.designedBy}>
             Content and Design by Mourad - {currentYear}
           </span>
-          <span className={styles.designedBy}>
-            Vibe Coded with Next JS
-          </span>
+          <span className={styles.designedBy}>Vibe Coded with Next JS</span>
         </div>
       </div>
 

@@ -4,6 +4,7 @@ import { chartData } from "../../data/chartData";
 import MetricCard from "../../MetricCard/MetricCard";
 import { useDarkMode } from "../../../../../Hooks/useDarkMode";
 import styles from "./ConversionChart.module.css";
+import cardStyles from "../../MetricCard/MetricCard.module.css";
 
 declare const requestAnimationFrame: any;
 
@@ -17,7 +18,7 @@ const ConversionChart = () => {
   const metricValueStyle = {
     fontSize: "2rem",
     fontWeight: isDarkMode ? 700 : 800,
-    color: isDarkMode ? "#7aff97" : "#f032e0",
+    color: isDarkMode ? "#8eb5e2" : "#4a6090",
     margin: 0,
     animation: "counterPulse 2s ease-out",
   };
@@ -61,18 +62,12 @@ const ConversionChart = () => {
   }, []);
 
   const colors = [
-    { default: "#6366F1", hover: "#4F46E5" },
-    { default: "#10B981", hover: "#059669" },
-    { default: "#F59E0B", hover: "#D97706" },
-    { default: "#EF4444", hover: "#DC2626" },
-    { default: "#8B5CF6", hover: "#7C3AED" },
-    { default: "#06B6D4", hover: "#0891B2" },
-    { default: "#F97316", hover: "#EA580C" },
-    { default: "#EC4899", hover: "#DB2777" },
-    { default: "#84CC16", hover: "#65A30D" },
-    { default: "#14B8A6", hover: "#0D9488" },
-    { default: "#A855F7", hover: "#9333EA" },
-    { default: "#3B82F6", hover: "#2563EB" },
+    { default: "#5679b4", hover: "#4a6090" },
+    { default: "#7da6dd", hover: "#6890d1" },
+    { default: "#8eb5e2", hover: "#7da6dd" },
+    { default: "#96bce9", hover: "#8eb5e2" },
+    { default: "#6890d1", hover: "#5c7fb0" },
+    { default: "#5c7fb0", hover: "#5679b4" },
   ];
 
   const maxValue = Math.max(...chartData.conversion.map((item) => item.rate));
@@ -189,7 +184,7 @@ const ConversionChart = () => {
       title="Conversion Rates by Page"
       icon={undefined}
       onClick={undefined}
-      className=""
+      className={cardStyles.conversionCard}
       aria-label="Conversion Rates metric"
       aria-describedby="conversion-chart-description"
     >

@@ -8,21 +8,21 @@ declare const IntersectionObserver: any;
 
 const HighlightedText = ({ text }: { text: string }) => {
   const wordsToHighlight = [
-    { word: "ARIA roles", color: "#9292ff" },
-    { word: "keyboard accessibility", color: "#9292ff" },
-    { word: "semantic HTML", color: "#9292ff" },
-    { word: "color contrast", color: "#9292ff" },
-    { word: "graphs", color: "#9292ff" },
-    { word: "images", color: "#9292ff" },
-    { word: "visual", color: "#9292ff" },
-    { word: "hearing", color: "#9292ff" },
-    { word: "physical", color: "#9292ff" },
-    { word: "motor", color: "#9292ff" },
-    { word: "cognitive or learning impairment", color: "#9292ff" },
-    { word: "flashing content", color: "#9292ff" },
-    { word: "(ADA)", color: "#92ffc1" },
-    { word: "Section 508", color: "#92ffc1" },
-    { word: "(WCAG)", color: "#92ffc1" }
+    { word: "ARIA roles", color: "#97a7ff" },
+    { word: "keyboard accessibility", color: "#97a7ff" },
+    { word: "semantic HTML", color: "#97a7ff" },
+    { word: "color contrast", color: "#97a7ff" },
+    { word: "graphs", color: "#97a7ff" },
+    { word: "images", color: "#97a7ff" },
+    { word: "visual", color: "#97a7ff" },
+    { word: "hearing", color: "#97a7ff" },
+    { word: "physical", color: "#97a7ff" },
+    { word: "motor", color: "#97a7ff" },
+    { word: "cognitive or learning impairment", color: "#97a7ff" },
+    { word: "flashing content", color: "#97a7ff" },
+    { word: "(ADA)", color: "#97a7ff" },
+    { word: "Section 508", color: "#97a7ff" },
+    { word: "(WCAG)", color: "#97a7ff" }
   ];
 
   const createRegexPattern = () => {

@@ -48,8 +48,8 @@ const KeyInsightsGrid = () => {
                   {insight.value}
                 </div>
                 <p className={styles.label}>{insight.label}</p>
+                <div className={styles.reference}>*{index + 1}</div>
               </div>
-              <div className={styles.reference}>*{index + 1}</div>
             </div>
           );
         })}

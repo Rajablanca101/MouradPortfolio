@@ -77,14 +77,14 @@
 .iconLight {
   background: #e0e5ec;
   box-shadow: 3px 3px 6px #a3b1c6, -3px -3px 6px #ffffff;
-  color: #2563eb;
+  color: #4a6090;
   border: none;
 }
 
 .iconDark {
   background: #1a1f3a;
   box-shadow: 4px 4px 8px #0d1021, -4px -4px 8px #272f59;
-  color: #03eeff;
+  color: #8eb5e2;
 }
 
 /* Icon hover effects - only for interactive cards */
@@ -99,7 +99,7 @@
 
 .card[role="button"].dark:hover .iconDark {
   box-shadow: inset 3px 3px 6px #0d1021, inset -3px -3px 6px #272f59;
-  color: #00ff88;
+  color: #7da6dd;
 }
 
 /* Title styles */
@@ -116,7 +116,7 @@
 
 .titleLight {
   /* Enhanced color contrast for light mode to meet 4.5:1 ratio */
-  color: #1d4ed8;
+  color: #5c7fb0;
   font-weight: 600;
   text-shadow: none;
 }
@@ -243,11 +243,11 @@
 }
 
 .card[role="button"].light:focus-visible {
-  outline-color: #1d4ed8;
+  outline-color: #5c7fb0;
 }
 
 .card[role="button"].dark:focus-visible {
-  outline-color: #60a5fa;
+  outline-color: #7da6dd;
 }
 
 /* Ensure focus is visible even with transforms */
@@ -257,9 +257,83 @@
 }
 
 .card[role="button"].light:focus-visible:hover {
-  outline-color: #1d4ed8;
+  outline-color: #5c7fb0;
 }
 
 .card[role="button"].dark:focus-visible:hover {
-  outline-color: #60a5fa;
+  outline-color: #7da6dd;
 }
+
+/* All Chart Cards - Gray border styling */
+.deviceUsageCard.light,
+.engagementCard.light,
+.conversionCard.light,
+.accessibilityCard.light,
+.attentionCard.light,
+.taskCompletionCard.light {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 1px solid rgba(209, 213, 219, 0.5) !important;
+}
+
+.deviceUsageCard.dark,
+.engagementCard.dark,
+.conversionCard.dark,
+.accessibilityCard.dark,
+.attentionCard.dark,
+.taskCompletionCard.dark {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 1px solid rgba(107, 114, 128, 0.5) !important;
+}
+
+.deviceUsageCard[role="button"].light:hover,
+.engagementCard[role="button"].light:hover,
+.conversionCard[role="button"].light:hover,
+.accessibilityCard[role="button"].light:hover,
+.attentionCard[role="button"].light:hover,
+.taskCompletionCard[role="button"].light:hover {
+  box-shadow: none !important;
+  border: 1px solid rgba(156, 163, 175, 0.5) !important;
+}
+
+.deviceUsageCard[role="button"].dark:hover,
+.engagementCard[role="button"].dark:hover,
+.conversionCard[role="button"].dark:hover,
+.accessibilityCard[role="button"].dark:hover,
+.attentionCard[role="button"].dark:hover,
+.taskCompletionCard[role="button"].dark:hover {
+  box-shadow: none !important;
+  border: 1px solid rgba(156, 163, 175, 0.5) !important;
+}
+
+.deviceUsageCard[role="button"].light:active,
+.engagementCard[role="button"].light:active,
+.conversionCard[role="button"].light:active,
+.accessibilityCard[role="button"].light:active,
+.attentionCard[role="button"].light:active,
+.taskCompletionCard[role="button"].light:active {
+  box-shadow: none !important;
+  border: 1px solid rgba(209, 213, 219, 0.5) !important;
+}
+
+.deviceUsageCard[role="button"].dark:active,
+.engagementCard[role="button"].dark:active,
+.conversionCard[role="button"].dark:active,
+.accessibilityCard[role="button"].dark:active,
+.attentionCard[role="button"].dark:active,
+.taskCompletionCard[role="button"].dark:active {
+  box-shadow: none !important;
+  border: 1px solid rgba(107, 114, 128, 0.5) !important;
+}
+
+/* Title opacity overrides for all chart cards */
+.deviceUsageCard .title,
+.engagementCard .title,
+.conversionCard .title,
+.accessibilityCard .title,
+.attentionCard .title,
+.taskCompletionCard .title {
+  opacity: 0.5 !important;
+}
+

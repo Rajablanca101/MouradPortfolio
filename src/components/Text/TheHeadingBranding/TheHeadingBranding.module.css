@@ -13,11 +13,12 @@
 /* Typography */
 .heading {
   /* WCAG FIXES: CRITICAL WCAG FIX - Updated color to ensure WCAG AA contrast compliance */
-  /* Original: #f86868 - Updated to pass contrast requirements */
-  color: #d63031; /* Darker red for better contrast on light backgrounds */
+  /* Original: #f86868 - Updated to match design system */
+  color: #97a7ff; /* Blue color matching design system */
   text-transform: uppercase;
   /* WCAG FIXES: CRITICAL WCAG FIX - Added line-height for better readability */
   line-height: 1.4;
+  font-size: 1.8rem; /* Match global h2, h3 size */
 }
 
 /* WCAG FIXES: CRITICAL WCAG FIX - Dark mode styles using class instead of body selector */
@@ -33,7 +34,7 @@
   }
 
   .heading {
-    font-size: 1.5rem;
+    font-size: 1.5rem; /* Tablet responsive size */
     /* WCAG FIXES: CRITICAL WCAG FIX - Ensure line-height is maintained in responsive design */
     line-height: 1.4;
   }
@@ -45,7 +46,7 @@
   }
 
   .heading {
-    font-size: 2rem;
+    font-size: 1.3rem; /* Mobile responsive size matching global */
     /* WCAG FIXES: CRITICAL WCAG FIX - Ensure line-height is maintained in responsive design */
     line-height: 1.4;
   }
