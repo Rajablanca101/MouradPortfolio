@@ -20,6 +20,8 @@ const SVGUX = () => {
     
     const checkScreenSize = () => {
       setIsMobile(window.innerWidth < 768);
+
+      // dd
     };
 
     const checkMotionPreference = () => {
