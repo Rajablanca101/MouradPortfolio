@@ -1,128 +1,195 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 650 347.6">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 650 347.6">
   <!-- Generator: Adobe Illustrator 29.2.1, SVG Export Plug-In . SVG Version: 2.1.0 Build 116)  -->
   <defs>
     <style>
       .st0 {
-        fill: #ff9794;
-      }
-
-      .st1 {
-        fill: url(#linear-gradient2);
-      }
-
-      .st2 {
-        fill: url(#linear-gradient1);
-      }
-
-      .st3 {
-        fill: url(#linear-gradient3);
-      }
-
-      .st4 {
-        fill: url(#White_Black);
-      }
-
-      .st5 {
-        fill: #c1b49a;
-      }
-
-      .st6 {
-        mix-blend-mode: multiply;
-        opacity: .4;
-      }
-
-      .st7 {
-        fill: url(#linear-gradient);
-      }
-
-      .st8 {
-        fill: #808184;
-      }
-
-      .st9 {
-        isolation: isolate;
-      }
-
-      .st10 {
-        fill: #ffe292;
-      }
-
-      .st11 {
-        fill: url(#White_Black4);
-      }
-
-      .st12 {
-        fill: url(#White_Black3);
-      }
-
-      .st13 {
-        fill: url(#White_Black5);
-      }
-
-      .st14 {
-        fill: url(#White_Black2);
-      }
-
-      .st15 {
-        fill: url(#White_Black1);
-      }
-
-      .st16 {
-        fill: #a52bed;
-      }
-
-      .st17 {
-        fill: #88e0ff;
-      }
-
-      .st18 {
-        fill: #ff08ff;
-      }
-
-      .st19 {
-        fill: #8bc53f;
-      }
-
-      .st20 {
-        fill: #3fafaa;
-      }
-
-      .st21 {
-        fill: #b58fff;
-      }
-
-      .st22 {
         fill: aqua;
       }
 
-      .st23 {
-        fill: #fff;
-        font-family: MyriadPro-Bold, 'Myriad Pro';
-        font-size: 8.6px;
-        font-weight: 700;
+      .st1 {
+        letter-spacing: .2em;
       }
 
-      .st24 {
-        fill: #ffabfb;
+      .st2 {
+        fill: #8bc53f;
       }
 
-      .st25 {
+      .st3 {
+        fill: url(#White_Black2);
+      }
+
+      .st3, .st4, .st5, .st6, .st7, .st8, .st9, .st10, .st11, .st12 {
+        mix-blend-mode: multiply;
+        opacity: .6;
+      }
+
+      .st13 {
         fill: #eb008b;
       }
 
+      .st4 {
+        fill: url(#linear-gradient);
+      }
+
+      .st14 {
+        letter-spacing: .2em;
+      }
+
+      .st15 {
+        fill: #b58fff;
+      }
+
+      .st5 {
+        fill: url(#linear-gradient1);
+      }
+
+      .st16 {
+        fill: #3fafaa;
+      }
+
+      .st17 {
+        letter-spacing: .2em;
+      }
+
+      .st18 {
+        letter-spacing: .1em;
+      }
+
+      .st19 {
+        fill: #f1f1f2;
+        font-family: MyriadPro-Regular, 'Myriad Pro';
+        font-size: 9px;
+      }
+
+      .st20 {
+        letter-spacing: .2em;
+      }
+
+      .st6 {
+        fill: url(#White_Black5);
+      }
+
+      .st21 {
+        letter-spacing: -.1em;
+      }
+
+      .st7 {
+        fill: url(#White_Black1);
+      }
+
+      .st22 {
+        letter-spacing: 0em;
+      }
+
+      .st23 {
+        fill: #c1b49a;
+      }
+
+      .st24 {
+        letter-spacing: -.1em;
+      }
+
+      .st8 {
+        fill: url(#White_Black4);
+      }
+
+      .st9 {
+        fill: url(#White_Black);
+      }
+
+      .st25 {
+        fill: #ffabfb;
+      }
+
       .st26 {
+        letter-spacing: .2em;
+      }
+
+      .st27 {
+        isolation: isolate;
+      }
+
+      .st28 {
+        fill: #ffe292;
+      }
+
+      .st29 {
+        fill: #ff08ff;
+      }
+
+      .st30 {
+        letter-spacing: .2em;
+      }
+
+      .st10 {
+        fill: url(#linear-gradient2);
+      }
+
+      .st31 {
+        letter-spacing: 0em;
+      }
+
+      .st32 {
+        fill: #ff9794;
+      }
+
+      .st33 {
+        letter-spacing: .2em;
+      }
+
+      .st34 {
+        letter-spacing: .1em;
+      }
+
+      .st35 {
+        fill: #88e0ff;
+      }
+
+      .st36 {
+        fill: #a52bed;
+      }
+
+      .st11 {
+        fill: url(#White_Black3);
+      }
+
+      .st37 {
         fill: #7dff92;
       }
+
+      .st38 {
+        letter-spacing: .2em;
+      }
+
+      .st39 {
+        letter-spacing: .1em;
+      }
+
+      .st12 {
+        fill: url(#linear-gradient3);
+      }
+
+      .st40 {
+        fill: #808184;
+      }
+
+      .st41 {
+        letter-spacing: .2em;
+      }
+
+      .st42 {
+        letter-spacing: .1em;
+      }
     </style>
-    <linearGradient id="White_Black" data-name="White, Black" x1="143.9" y1="61.1" x2="109.7" y2="124.7" gradientUnits="userSpaceOnUse">
+    <linearGradient id="White_Black" data-name="White, Black" x1="148.9" y1="20.2" x2="114.7" y2="83.7" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#fff"/>
       <stop offset="1" stop-color="#231f20"/>
     </linearGradient>
-    <linearGradient id="White_Black1" data-name="White, Black" x1="62.2" y1="62.4" x2="46.7" y2="125" xlink:href="#White_Black"/>
-    <linearGradient id="White_Black2" data-name="White, Black" x1="82.6" y1="67.7" x2="90.6" y2="123.7" xlink:href="#White_Black"/>
-    <linearGradient id="White_Black3" data-name="White, Black" x1="41.3" y1="125.3" x2="11.3" y2="179.2" xlink:href="#White_Black"/>
-    <linearGradient id="linear-gradient" x1="177" y1="77" x2="147.7" y2="177.4" gradientUnits="userSpaceOnUse">
+    <linearGradient id="White_Black1" data-name="White, Black" x1="62.2" y1="21.4" x2="46.7" y2="84.1" xlink:href="#White_Black"/>
+    <linearGradient id="White_Black2" data-name="White, Black" x1="87.6" y1="26.7" x2="95.6" y2="82.7" xlink:href="#White_Black"/>
+    <linearGradient id="White_Black3" data-name="White, Black" x1="41.3" y1="84.3" x2="11.3" y2="138.3" xlink:href="#White_Black"/>
+    <linearGradient id="linear-gradient" x1="182" y1="36" x2="152.7" y2="136.5" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#fff"/>
       <stop offset=".4" stop-color="#fdfdfd"/>
       <stop offset=".5" stop-color="#f6f6f6"/>
@@ -135,64 +202,66 @@
       <stop offset="1" stop-color="#3c3939"/>
       <stop offset="1" stop-color="#231f20"/>
     </linearGradient>
-    <linearGradient id="linear-gradient1" x1="106.8" y1="64.7" x2="123.2" y2="175.8" xlink:href="#linear-gradient"/>
-    <linearGradient id="White_Black4" data-name="White, Black" x1="40.8" y1="108.5" x2="69.7" y2="180.1" xlink:href="#White_Black"/>
-    <linearGradient id="linear-gradient2" x1="214.5" y1="126.7" x2="180.2" y2="237.8" xlink:href="#linear-gradient"/>
-    <linearGradient id="White_Black5" data-name="White, Black" x1="15.2" y1="176.8" x2="21.4" y2="230.2" xlink:href="#White_Black"/>
-    <linearGradient id="linear-gradient3" x1="139.4" y1="117.8" x2="155.9" y2="228.9" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient1" x1="111.8" y1="23.7" x2="128.2" y2="134.8" xlink:href="#linear-gradient"/>
+    <linearGradient id="White_Black4" data-name="White, Black" x1="40.8" y1="67.6" x2="69.7" y2="139.1" xlink:href="#White_Black"/>
+    <linearGradient id="linear-gradient2" x1="219.5" y1="85.7" x2="185.2" y2="196.8" xlink:href="#linear-gradient"/>
+    <linearGradient id="White_Black5" data-name="White, Black" x1="15.2" y1="135.9" x2="21.4" y2="189.2" xlink:href="#White_Black"/>
+    <linearGradient id="linear-gradient3" x1="144.4" y1="76.8" x2="160.9" y2="187.9" xlink:href="#linear-gradient"/>
   </defs>
-  <g class="st9">
+  <g class="st27">
     <g id="Layer_1">
       <g>
+        <polygon class="st2" points="138.3 22.3 171.6 80.4 138.3 61 138.3 22.3"/>
+        <polygon class="st25" points="138.3 61 171.6 80.4 105 80.4 138.3 61"/>
+        <polygon class="st13" points="105 80.4 138.3 22.3 138.3 61 105 80.4"/>
+        <polygon class="st37" points="66.6 22.3 100 80.4 66.6 61 66.6 22.3"/>
+        <polygon class="st32" points="66.6 61 100 80.4 33.3 80.4 66.6 61"/>
+        <polygon class="st25" points="33.3 80.4 66.6 22.3 66.6 61 33.3 80.4"/>
+        <polygon class="st16" points="105 80.4 71.6 22.3 105 41.7 105 80.4"/>
+        <polygon class="st23" points="105 41.7 71.6 22.3 138.3 22.3 105 41.7"/>
+        <polygon class="st36" points="138.3 22.3 105 80.4 105 41.7 138.3 22.3"/>
+        <polygon class="st23" points="33.3 80.4 66.6 138.5 33.3 119.1 33.3 80.4"/>
+        <polygon class="st28" points="33.3 119.1 66.6 138.5 0 138.5 33.3 119.1"/>
+        <polygon class="st0" points="0 138.5 33.3 80.4 33.3 119.1 0 138.5"/>
+        <polygon class="st15" points="171.6 80.4 204.9 138.5 171.6 119.1 171.6 80.4"/>
+        <polygon class="st36" points="171.6 119.1 204.9 138.5 138.3 138.5 171.6 119.1"/>
+        <polygon class="st35" points="138.3 138.5 171.6 80.4 171.6 119.1 138.3 138.5"/>
+        <polygon class="st32" points="138.3 138.5 104.9 80.4 138.3 99.8 138.3 138.5"/>
+        <polygon class="st37" points="138.3 99.8 104.9 80.4 171.6 80.4 138.3 99.8"/>
+        <polygon class="st28" points="171.6 80.4 138.3 138.5 138.3 99.8 171.6 80.4"/>
+        <polygon class="st36" points="66.6 138.5 33.3 80.4 66.6 99.8 66.6 138.5"/>
+        <polygon class="st35" points="66.6 99.8 33.3 80.4 99.9 80.4 66.6 99.8"/>
+        <polygon class="st2" points="99.9 80.4 66.6 138.5 66.6 99.8 99.9 80.4"/>
+        <polygon class="st37" points="0 138.5 33.3 196.5 0 177.2 0 138.5"/>
+        <polygon class="st23" points="0 177.2 33.3 196.5 -33.4 196.5 0 177.2"/>
+        <polygon class="st29" points="205 138.5 238.3 196.5 205 177.2 205 138.5"/>
+        <polygon class="st28" points="205 177.2 238.3 196.5 171.6 196.5 205 177.2"/>
+        <polygon class="st25" points="171.6 196.5 205 138.5 205 177.2 171.6 196.5"/>
+        <polygon class="st35" points="33.3 196.5 0 138.5 33.3 157.8 33.3 196.5"/>
+        <polygon class="st29" points="33.3 157.8 0 138.5 66.6 138.5 33.3 157.8"/>
+        <polygon class="st25" points="66.6 138.5 33.3 196.5 33.3 157.8 66.6 138.5"/>
+        <polygon class="st16" points="171.6 196.5 138.3 138.5 171.6 157.8 171.6 196.5"/>
+        <polygon class="st37" points="171.6 157.8 138.3 138.5 205 138.5 171.6 157.8"/>
+        <polygon class="st23" points="205 138.5 171.6 196.5 171.6 157.8 205 138.5"/>
+        <polygon class="st9" points="105 80.4 138.3 22.3 138.3 61 105 80.4"/>
+        <polygon class="st7" points="33.3 80.4 66.6 22.3 66.6 61 33.3 80.4"/>
+        <polygon class="st3" points="105 80.4 71.6 22.3 105 41.7 105 80.4"/>
+        <polygon class="st11" points="0 138.5 33.3 80.4 33.3 119.1 0 138.5"/>
+        <polygon class="st4" points="138.3 138.5 171.6 80.4 171.6 119.1 138.3 138.5"/>
+        <polygon class="st5" points="138.3 138.5 104.9 80.4 138.3 99.8 138.3 138.5"/>
+        <polygon class="st8" points="66.6 138.5 33.3 80.4 66.6 99.8 66.6 138.5"/>
+        <polyline class="st2" points="99.9 80.4 66.6 138.5 66.6 99.8"/>
+        <polygon class="st10" points="171.6 196.5 205 138.5 205 177.2 171.6 196.5"/>
+        <polygon class="st6" points="33.3 196.5 0 138.5 33.3 157.8 33.3 196.5"/>
+        <polygon class="st12" points="171.6 196.5 138.3 138.5 171.6 157.8 171.6 196.5"/>
         <g>
-          <polygon class="st19" points="133.3 63.3 166.6 121.4 133.3 102 133.3 63.3"/>
-          <polygon class="st24" points="133.3 102 166.6 121.4 100 121.4 133.3 102"/>
-          <polygon class="st25" points="100 121.4 133.3 63.3 133.3 102 100 121.4"/>
-          <polygon class="st26" points="66.6 63.3 100 121.4 66.6 102 66.6 63.3"/>
-          <polygon class="st0" points="66.6 102 100 121.4 33.3 121.4 66.6 102"/>
-          <polygon class="st24" points="33.3 121.4 66.6 63.3 66.6 102 33.3 121.4"/>
-          <polygon class="st20" points="100 121.4 66.6 63.3 100 82.7 100 121.4"/>
-          <polygon class="st5" points="100 82.7 66.6 63.3 133.3 63.3 100 82.7"/>
-          <polygon class="st16" points="133.3 63.3 100 121.4 100 82.7 133.3 63.3"/>
-          <polygon class="st5" points="33.3 121.4 66.6 179.4 33.3 160.1 33.3 121.4"/>
-          <polygon class="st10" points="33.3 160.1 66.6 179.4 0 179.4 33.3 160.1"/>
-          <polygon class="st22" points="0 179.4 33.3 121.4 33.3 160.1 0 179.4"/>
-          <polygon class="st21" points="166.6 121.4 199.9 179.4 166.6 160.1 166.6 121.4"/>
-          <polygon class="st16" points="166.6 160.1 199.9 179.4 133.3 179.4 166.6 160.1"/>
-          <polygon class="st17" points="133.3 179.4 166.6 121.4 166.6 160.1 133.3 179.4"/>
-          <polygon class="st0" points="133.3 179.4 99.9 121.4 133.3 140.7 133.3 179.4"/>
-          <polygon class="st26" points="133.3 140.7 99.9 121.4 166.6 121.4 133.3 140.7"/>
-          <polygon class="st10" points="166.6 121.4 133.3 179.4 133.3 140.7 166.6 121.4"/>
-          <polygon class="st16" points="66.6 179.4 33.3 121.4 66.6 140.7 66.6 179.4"/>
-          <polygon class="st17" points="66.6 140.7 33.3 121.4 99.9 121.4 66.6 140.7"/>
-          <polygon class="st19" points="99.9 121.4 66.6 179.4 66.6 140.7 99.9 121.4"/>
-          <polygon class="st26" points="0 179.4 33.3 237.5 0 218.1 0 179.4"/>
-          <polygon class="st5" points="0 218.1 33.3 237.5 -33.4 237.5 0 218.1"/>
-          <polygon class="st18" points="200 179.4 233.3 237.5 200 218.1 200 179.4"/>
-          <polygon class="st10" points="200 218.1 233.3 237.5 166.6 237.5 200 218.1"/>
-          <polygon class="st24" points="166.6 237.5 200 179.4 200 218.1 166.6 237.5"/>
-          <polygon class="st17" points="33.3 237.5 0 179.4 33.3 198.8 33.3 237.5"/>
-          <polygon class="st18" points="33.3 198.8 0 179.4 66.6 179.4 33.3 198.8"/>
-          <polygon class="st24" points="66.6 179.4 33.3 237.5 33.3 198.8 66.6 179.4"/>
-          <polygon class="st20" points="166.6 237.5 133.3 179.4 166.6 198.8 166.6 237.5"/>
-          <polygon class="st26" points="166.6 198.8 133.3 179.4 200 179.4 166.6 198.8"/>
-          <polygon class="st5" points="200 179.4 166.6 237.5 166.6 198.8 200 179.4"/>
+          <text class="st19" transform="translate(31.3 246.5)"><tspan class="st42" x="0" y="0">D</tspan><tspan class="st31" x="7.3" y="0">A</tspan><tspan class="st22" x="13.6" y="0">T</tspan><tspan class="st30" x="18.8" y="0">A</tspan><tspan class="st17" x="25.7" y="0" xml:space="preserve"> D</tspan><tspan class="st30" x="36.5" y="0">E</tspan><tspan class="st17" x="42.4" y="0">SI</tspan><tspan class="st30" x="51.8" y="0">G</tspan><tspan class="st24" x="59.1" y="0">N</tspan></text>
+          <text class="st19" transform="translate(31.3 261.5)"><tspan class="st17" x="0" y="0">PH</tspan><tspan class="st18" x="13.5" y="0">O</tspan><tspan class="st34" x="20.9" y="0">T</tspan><tspan class="st17" x="26.6" y="0">O</tspan><tspan class="st26" x="34.3" y="0">G</tspan><tspan class="st14" x="41.5" y="0">R</tspan><tspan class="st30" x="47.8" y="0">A</tspan><tspan class="st17" x="54.8" y="0">P</tspan><tspan class="st41" x="61" y="0">H</tspan><tspan class="st21" x="68.2" y="0">Y</tspan></text>
+          <text class="st19" transform="translate(31.3 276.6)"><tspan class="st17" x="0" y="0">VI</tspan><tspan class="st38" x="10.1" y="0">D</tspan><tspan class="st17" x="17.5" y="0">E</tspan><tspan class="st26" x="23.3" y="0">OG</tspan><tspan class="st14" x="38.2" y="0">R</tspan><tspan class="st30" x="44.5" y="0">A</tspan><tspan class="st17" x="51.5" y="0">P</tspan><tspan class="st33" x="57.7" y="0">H</tspan><tspan class="st21" x="65" y="0">Y</tspan></text>
+          <text class="st19" transform="translate(31.3 291.7)"><tspan class="st17" x="0" y="0">M</tspan><tspan class="st39" x="8.7" y="0">O</tspan><tspan class="st20" x="16.1" y="0">TI</tspan><tspan class="st26" x="25.6" y="0">ON</tspan><tspan class="st17" x="40.6" y="0"> </tspan><tspan class="st30" x="43.9" y="0">D</tspan><tspan class="st1" x="51.3" y="0">E</tspan><tspan class="st26" x="57.2" y="0">S</tspan><tspan class="st1" x="63.1" y="0">I</tspan><tspan class="st26" x="66.7" y="0">G</tspan><tspan class="st21" x="73.9" y="0">N</tspan></text>
+          <text class="st19" transform="translate(31.3 306.8)"><tspan class="st17" x="0" y="0">VI</tspan><tspan class="st38" x="10.1" y="0">D</tspan><tspan class="st17" x="17.5" y="0">E</tspan><tspan class="st26" x="23.3" y="0">O</tspan><tspan class="st1" x="31" y="0"> </tspan><tspan class="st30" x="34.3" y="0">E</tspan><tspan class="st17" x="40.2" y="0">DITI</tspan><tspan class="st30" x="60.7" y="0">N</tspan><tspan class="st24" x="68.1" y="0">G</tspan></text>
         </g>
-        <g class="st6">
-          <polygon class="st4" points="100 121.4 133.3 63.3 133.3 102 100 121.4"/>
-          <polygon class="st15" points="33.3 121.4 66.6 63.3 66.6 102 33.3 121.4"/>
-          <polygon class="st14" points="100 121.4 66.6 63.3 100 82.7 100 121.4"/>
-          <polygon class="st12" points="0 179.4 33.3 121.4 33.3 160.1 0 179.4"/>
-          <polygon class="st7" points="133.3 179.4 166.6 121.4 166.6 160.1 133.3 179.4"/>
-          <polygon class="st2" points="133.3 179.4 99.9 121.4 133.3 140.7 133.3 179.4"/>
-          <polygon class="st11" points="66.6 179.4 33.3 121.4 66.6 140.7 66.6 179.4"/>
-          <polyline class="st19" points="99.9 121.4 66.6 179.4 66.6 140.7"/>
-          <polygon class="st1" points="166.6 237.5 200 179.4 200 218.1 166.6 237.5"/>
-          <polygon class="st13" points="33.3 237.5 0 179.4 33.3 198.8 33.3 237.5"/>
-          <polygon class="st3" points="166.6 237.5 133.3 179.4 166.6 198.8 166.6 237.5"/>
-        </g>
-        <text class="st23" transform="translate(22.6 282.1)"><tspan x="0" y="0">DATA DESIGN</tspan><tspan x="0" y="13.9">PHOTOGRAPHY</tspan><tspan x="0" y="27.8">VIDEOGRAPHY</tspan><tspan x="0" y="41.6">MOTION DESIGN</tspan><tspan x="0" y="55.5">VIDEO EDITING</tspan></text>
-        <rect class="st8" x="16.3" y="272.8" width="2.6" height="66.9"/>
+        <rect class="st40" x="21.2" y="240.3" width="3.1" height="67.2"/>
       </g>
     </g>
   </g>

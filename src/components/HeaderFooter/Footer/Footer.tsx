@@ -224,6 +224,8 @@ const Footer = (): JSX.Element => {
               src={LogoButtom}
               alt="Mourad Portfolio Logo"
               className={styles.logoImage}
+              width={80}
+              height={27}
               priority
             />
           </a>

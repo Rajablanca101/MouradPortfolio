@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import styles from "./BannerApps.module.css";
-import SkillApp from "./BannerApps.webp";
-import BannerAppsPhone from "./BannerAppsPhone.webp";
+import SkillApp from "./BannerApps.svg";
+import BannerAppsPhone from "./BannerAppsPhone.svg";
 
 const BannerApps = React.memo(() => {
   const [isMobile, setIsMobile] = useState(false);

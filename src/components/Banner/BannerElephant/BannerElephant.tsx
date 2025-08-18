@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useDarkMode } from "../../Hooks/useDarkMode";
 import styles from "./BannerElephant.module.css";
-import imgElephant from "./Elephant.webp";
+import imgElephant from "./elephant.svg";
 
 declare const IntersectionObserver: any;
 

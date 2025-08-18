@@ -51,8 +51,13 @@ const BannerSplit = () => {
   const transformValue = getTransformValue();
 
 
-  // Image selection based on dark mode
+  // Image selection based on dark mode and screen size
   const getImage = (name: string) => {
+    // On phone sizes, use the appropriate phone image based on theme
+    if (effectiveWidth < 768) {
+      return isDarkMode ? "/images/BannerSplit/BanneSplitPhoneDark.svg" : "/images/BannerSplit/BanneSplitPhoneLight.svg";
+    }
+    
     if (name === "Left") {
       return isDarkMode ? "/images/BannerSplit/LeftDark.svg" : "/images/BannerSplit/Left.svg";
     } else if (name === "Right") {
@@ -77,49 +82,64 @@ const BannerSplit = () => {
         tabIndex={-1}
       >
         <div className={styles.imageContainer} tabIndex={-1}>
-          {/* Left half */}
-          <div
-            className={`${styles.imageHalf} ${styles.left}`}
-            style={{ transform: `translateX(${-transformValue}px)` }}
-            tabIndex={-1}
-          >
-            <img
-              src={getImage("Left")}
-              alt=""
-              role="presentation"
-              aria-hidden="true"
-              tabIndex={-1}
-              className={styles.image}
-              style={{
-                width: effectiveWidth < 768 ? "200%" : "100%",
-                objectFit: effectiveWidth < 768 ? "cover" : "contain",
-                objectPosition:
-                  effectiveWidth < 768 ? "right bottom" : "right center",
-              }}
-            />
-          </div>
+          {effectiveWidth < 768 ? (
+            // Single image for phone sizes
+            <div className={styles.singleImageContainer} tabIndex={-1}>
+              <img
+                src={getImage("Phone")}
+                alt=""
+                role="presentation"
+                aria-hidden="true"
+                tabIndex={-1}
+                className={styles.singleImage}
+              />
+            </div>
+          ) : (
+            // Split images for larger screens
+            <>
+              {/* Left half */}
+              <div
+                className={`${styles.imageHalf} ${styles.left}`}
+                style={{ transform: `translateX(${-transformValue}px)` }}
+                tabIndex={-1}
+              >
+                <img
+                  src={getImage("Left")}
+                  alt=""
+                  role="presentation"
+                  aria-hidden="true"
+                  tabIndex={-1}
+                  className={styles.image}
+                  style={{
+                    width: "100%",
+                    objectFit: "contain",
+                    objectPosition: "right center",
+                  }}
+                />
+              </div>
 
-          {/* Right half */}
-          <div
-            className={`${styles.imageHalf} ${styles.right}`}
-            style={{ transform: `translateX(${transformValue}px)` }}
-            tabIndex={-1}
-          >
-            <img
-              src={getImage("Right")}
-              alt=""
-              role="presentation"
-              aria-hidden="true"
-              tabIndex={-1}
-              className={styles.image}
-              style={{
-                width: effectiveWidth < 768 ? "200%" : "100%",
-                objectFit: effectiveWidth < 768 ? "cover" : "contain",
-                objectPosition:
-                  effectiveWidth < 768 ? "left bottom" : "left center",
-              }}
-            />
-          </div>
+              {/* Right half */}
+              <div
+                className={`${styles.imageHalf} ${styles.right}`}
+                style={{ transform: `translateX(${transformValue}px)` }}
+                tabIndex={-1}
+              >
+                <img
+                  src={getImage("Right")}
+                  alt=""
+                  role="presentation"
+                  aria-hidden="true"
+                  tabIndex={-1}
+                  className={styles.image}
+                  style={{
+                    width: "100%",
+                    objectFit: "contain",
+                    objectPosition: "left center",
+                  }}
+                />
+              </div>
+            </>
+          )}
         </div>
       </div>
     </div>

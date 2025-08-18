@@ -55,6 +55,7 @@ const MetricCard: React.FC<MetricCardProps> = ({
       // Added proper ARIA labeling for screen readers
       aria-label={getAriaLabel()}
       aria-describedby={ariaDescribedBy}
+      title={title}
       {...props}
     >
       <div className={styles.header}>
