@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import ContactForm from "./ContactForm";
 import Image from "next/image";
-import LogoButtom from "./LogoButtom.webp";
+import LogoButtom from "./LogoButtom.png";
 import styles from "./Footer.module.css";
 
 declare var document: Document;

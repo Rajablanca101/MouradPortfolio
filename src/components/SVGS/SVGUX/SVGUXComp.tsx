@@ -4,7 +4,7 @@ import { useAnimation } from "../../../contexts/AnimationContext";
 import styles from "./SVGUXComp.module.css";
 
 // Import the images
-import UXBothWebP from "./UXBoth.webp";
+import UXBothSVG from "./UXBoth.svg";
 import SVGUXImageSmall from "./SVGUXImageSmall.svg";
 import SVGUXImage from "./SVGUXImage.svg";
 
@@ -13,8 +13,11 @@ const SVGUX = () => {
   const [isMobile, setIsMobile] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [imageError, setImageError] = useState(false);
+  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
+    setIsClient(true);
+    
     const checkScreenSize = () => {
       setIsMobile(window.innerWidth < 768);
     };
@@ -42,52 +45,30 @@ const SVGUX = () => {
 
   // Determine which image to use
   const getImageSource = () => {
-    if (isPaused || prefersReducedMotion) {
-      return UXBothWebP;
+    if (isPaused) {
+      return UXBothSVG;
     }
     return isMobile ? SVGUXImageSmall : SVGUXImage;
   };
 
   const currentSource = getImageSource();
   const isStaticImage =
+    !isClient ||
     typeof currentSource === "object" ||
     currentSource.endsWith(".webp") ||
-    currentSource.endsWith(".png");
+    currentSource.endsWith(".png") ||
+    currentSource === UXBothSVG;
 
-  // Debug logging
-  useEffect(() => {
-    console.log("SVG Component Debug:", {
-      currentSource,
-      isStaticImage,
-      isMobile,
-      isPaused,
-      prefersReducedMotion,
-      imageError,
-    });
-  }, [
-    currentSource,
-    isStaticImage,
-    isMobile,
-    isPaused,
-    prefersReducedMotion,
-    imageError,
-  ]);
 
   const handleImageError = (
     e: React.SyntheticEvent<HTMLImageElement | HTMLObjectElement>
   ) => {
-    const target = e.currentTarget;
-    const source = "src" in target ? target.src : (target as HTMLObjectElement).data;
-    console.error("Image failed to load:", source);
     setImageError(true);
   };
 
   const handleImageLoad = (
     e: React.SyntheticEvent<HTMLImageElement | HTMLObjectElement>
   ) => {
-    const target = e.currentTarget;
-    const source = "src" in target ? target.src : (target as HTMLObjectElement).data;
-    console.log("Image loaded successfully:", source);
     setImageError(false);
   };
 

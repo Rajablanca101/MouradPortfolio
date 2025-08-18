@@ -83,8 +83,8 @@
    =========================== */
 .BannerVideo {
   max-width: 800px;
-  margin: 0 auto;
-  padding: 60px 20px;
+  margin: 0 auto 0 auto;
+  padding: 60px 20px 0 20px;
   font-family: "Georgia", "Times New Roman", serif;
   color: #333333;
   line-height: 1.6;
@@ -554,7 +554,7 @@
    =========================== */
 @media (max-width: 768px) {
   .BannerVideo {
-    padding: 40px 20px;
+    padding: 40px 20px 0 20px;
   }
 
   .transcriptChapter h3 {
