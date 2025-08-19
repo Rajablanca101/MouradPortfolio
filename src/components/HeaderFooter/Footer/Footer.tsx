@@ -439,7 +439,7 @@ const Footer = (): JSX.Element => {
           <span className={styles.designedBy}>
             Content and Design by Mourad - {currentYear}
           </span>
-          <span className={styles.designedBy}>Vibe Coded with Next JS</span>
+          <span className={styles.designedBy}>Next JS & Vibe Coded</span>
         </div>
       </div>
 
