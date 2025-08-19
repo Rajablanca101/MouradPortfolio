@@ -554,7 +554,8 @@
    =========================== */
 @media (max-width: 768px) {
   .BannerVideo {
-    padding: 40px 20px 0 20px;
+    padding: 0 20px 0 20px; /* Removed 40px top padding to move content 100px higher */
+    margin-top: -60px; /* Additional 60px to total 100px higher */
   }
 
   .transcriptChapter h3 {

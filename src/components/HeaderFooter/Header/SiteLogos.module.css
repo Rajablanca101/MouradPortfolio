@@ -280,7 +280,7 @@
 
 @media (max-width: 800px) {
   .logoAnimationContainer .logoSvg {
-    height: 3.1rem !important;
+    height: 4.03rem !important; /* 30% larger than 3.1rem */
   }
 
   .logoText {

@@ -11,6 +11,7 @@
 }
 .GalleryHeading {
   font-size: 1rem;
+  color: #9ca3af !important; /* Light gray */
 }
 
 .heading {
@@ -39,6 +40,7 @@
   }
 
   .GalleryText .GalleryHeading {
-    font-size: 2rem;
+    font-size: 1.3rem !important; /* 30% bigger than 1rem */
+    color: #9ca3af !important; /* Ensure light gray on mobile */
   }
 }

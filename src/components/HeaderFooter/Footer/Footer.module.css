@@ -223,6 +223,13 @@ body.dark-mode .footer.maintainGlow,
   text-underline-offset: 4px;
   text-decoration-thickness: 1px;
   text-decoration-color: currentColor;
+  color: #bec2f3 !important; /* Updated color */
+}
+
+/* Dark mode active link - same as header */
+body.dark-mode .footerMenuTitle a.activeLink,
+.darkMode .footerMenuTitle a.activeLink {
+  color: #bec2f3 !important; /* Updated color */
 }
 
 /* Focus styles controlled by App.css */
@@ -477,6 +484,13 @@ body.dark-mode .footer.maintainGlow,
     text-underline-offset: 4px;
     text-decoration-thickness: 1px;
     text-decoration-color: currentColor;
+    color: #bec2f3 !important; /* Updated color */
+  }
+
+  /* Dark mode active link - mobile */
+  body.dark-mode .footerMenuTitle a.activeLink,
+  .darkMode .footerMenuTitle a.activeLink {
+    color: #bec2f3 !important; /* Updated color */
   }
 
   .logoImage {
