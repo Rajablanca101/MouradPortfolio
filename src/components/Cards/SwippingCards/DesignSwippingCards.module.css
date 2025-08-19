@@ -212,14 +212,14 @@
 .mainTitle {
   font-size: 2rem;
   font-weight: 400;
-  color: #97a7ff;
+  color: #6276cc;
   margin-bottom: 12px;
   letter-spacing: -0.02em;
 }
 
 .mainSubtitle {
   font-size: 20px;
-  color: #292929;
+  color: #2a2a2a;
   margin-bottom: 48px;
   font-weight: 300;
 }
@@ -250,7 +250,7 @@
   border-bottom: 2px solid transparent;
   outline: none;
   background-color: transparent;
-  color: #353535;
+  color: #2a2a2a;
   font-size: 16px;
   font-weight: 300;
   cursor: pointer;
@@ -405,7 +405,7 @@
 .designName {
   font-size: 18px;
   font-weight: 400;
-  color: #9ab5ff !important;
+  color: #2a2a2a;
   margin: 0 0 8px 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -416,7 +416,7 @@
 
 .designClient {
   font-size: 14px;
-  color: #999;
+  color: #666;
   margin: 0 0 16px 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -449,18 +449,18 @@
 }
 
 .favoritesIcon.favorited {
-  color: #67a6fe;
-  fill: #67a6fe;
+  color: #314ce2;
+  fill: #314ce2;
 }
 
 .favoritesIcon.unfavorited {
-  color: #929292;
+  color: #314ce2;
   fill: transparent;
 }
 
 .favoritesCount {
   font-size: 13px;
-  color: #999;
+  color: #314ce2;
   font-weight: 300;
 }
 
@@ -481,7 +481,7 @@
 .searchTitleCompact {
   font-size: 20px;
   font-weight: 450;
-  color: #4753c4;
+  color: #2a2a2a;
   margin-bottom: 16px;
   letter-spacing: -0.01em;
   text-align: center;
@@ -505,11 +505,11 @@
   box-sizing: border-box;
   background-color: transparent;
   font-weight: 300;
-  color: #333;
+  color: #2a2a2a;
 }
 
 .searchInputCompact::placeholder {
-  color: #bbb;
+  color: #666;
   font-weight: 300;
   opacity: 1;
 }
@@ -543,7 +543,7 @@
 
 .resultsCount {
   font-size: 14px;
-  color: #999;
+  color: #2a2a2a;
   margin: 0;
 }
 
@@ -558,7 +558,7 @@
   border: 1px solid #e8e8e8;
   border-radius: 0;
   font-size: 12px;
-  color: #999;
+  color: #2a2a2a;
   cursor: pointer;
   font-weight: 300;
   transition: all 0.3s ease;
@@ -577,7 +577,7 @@
   justify-content: center;
   text-align: center;
   padding: 60px 20px;
-  color: #666;
+  color: #2a2a2a;
   min-height: 200px;
   width: 100%;
 }
@@ -591,7 +591,7 @@
 .noResultsMessage p:first-child {
   font-size: 18px;
   font-weight: 400;
-  color: #555;
+  color: #2a2a2a;
 }
 
 /* ===========================
@@ -747,17 +747,17 @@
 }
 
 .darkMode .favoritesIcon.favorited {
-  color: #67a6fe;
-  fill: #67a6fe;
+  color: #becafc !important;
+  fill: #becafc !important;
 }
 
 .darkMode .favoritesIcon.unfavorited {
-  color: #67a6fe;
-  fill: transparent;
+  color: #becafc !important;
+  fill: transparent !important;
 }
 
 .darkMode .favoritesCount {
-  color: #cdced6;
+  color: #becafc !important;
   font-weight: 400;
 }
 

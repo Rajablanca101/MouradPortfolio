@@ -14,7 +14,7 @@
 .heading {
   /* WCAG FIXES: CRITICAL WCAG FIX - Updated color to ensure WCAG AA contrast compliance */
   /* Original: #f86868 - Updated to match design system */
-  color: #97a7ff; /* Blue color matching design system */
+  color: #6276cc; /* Blue color matching design system */
   text-transform: uppercase;
   /* WCAG FIXES: CRITICAL WCAG FIX - Added line-height for better readability */
   line-height: 1.4;

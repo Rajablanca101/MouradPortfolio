@@ -262,17 +262,17 @@
 }
 
 .darkMode .favoritesIcon.favorited {
-  color: #67a6fe;
-  fill: #67a6fe;
+  color: #becafc !important;
+  fill: #becafc !important;
 }
 
 .darkMode .favoritesIcon.unfavorited {
-  color: #67a6fe;
-  fill: transparent;
+  color: #becafc !important;
+  fill: transparent !important;
 }
 
 .darkMode .favoritesCount {
-  color: #cdced6;
+  color: #becafc !important;
   font-weight: 400;
 }
 

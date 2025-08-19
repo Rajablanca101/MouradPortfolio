@@ -11,8 +11,8 @@
   font-size: 1rem;
   margin-bottom: 2rem;
   text-align: center;
-  /* Changed to light gray with !important to override global h2 styles */
-  color: #9ca3af !important;
+  /* Changed to darker color for better readability in light mode */
+  color: #515050 !important;
 }
 
 /* Light gray for dark mode as well */
@@ -145,7 +145,7 @@
 @media (max-width: 640px) {
   .title {
     font-size: 1.5rem;
-    color: #9ca3af !important;
+    color: #515050 !important;
   }
 
   .legend {
@@ -178,7 +178,7 @@
 @media (max-width: 640px) {
   .title {
     font-size: 1.5rem;
-    color: #9ca3af !important;
+    color: #515050 !important;
   }
 
   .legend {

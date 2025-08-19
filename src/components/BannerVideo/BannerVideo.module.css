@@ -62,7 +62,7 @@
   margin: 0 auto 0 auto;
   padding: 60px 20px 0 20px;
   font-family: "Georgia", "Times New Roman", serif;
-  color: #333333;
+  color: #515050;
   line-height: 1.6;
   position: relative; /* Added for skip link positioning */
 }
@@ -309,21 +309,21 @@
 /* ===========================
    TRANSCRIPT METADATA
    =========================== */
-/* Metadata Container - Light: #525252, Dark: #ffffff */
+/* Metadata Container - Light: #515050, Dark: #ffffff */
 .transcriptMetadata {
   margin-bottom: 40px;
   font-size: 14px;
-  color: #525252;
+  color: #515050;
 }
 
 .darkMode .transcriptMetadata {
   color: #ffffff;
 }
 
-/* Metadata Paragraphs - Light: #525252, Dark: #c7c7c7 */
+/* Metadata Paragraphs - Light: #515050, Dark: #c7c7c7 */
 .transcriptMetadata p {
   margin: 5px 0;
-  color: #525252;
+  color: #515050;
 }
 
 .darkMode .transcriptMetadata p {

@@ -24,7 +24,7 @@ const styles = {
   ...searchStyles
 };
 
-// DARK MODE COLOR CONFIGURATION
+// COLOR CONFIGURATIONS
 const darkModeColors = {
   mainTitle: "#97a7ff",
   mainSubtitle: "#d0d0d0",
@@ -39,9 +39,28 @@ const darkModeColors = {
   noResultsMessage: "#999",
   noResultsMessageFirst: "#bbb",
   navArrowSvg: "#979af4",
-  favoritesIcon: "#67a6fe",
-  favoritesIconUnfavorited: "#929292",
-  favoritesCount: "#999",
+  favoritesIcon: "#becafc",
+  favoritesIconUnfavorited: "#becafc",
+  favoritesCount: "#becafc",
+};
+
+const lightModeColors = {
+  mainTitle: "#6276cc",
+  mainSubtitle: "#2a2a2a",
+  searchTitle: "#2a2a2a",
+  tabButton: "#2a2a2a",
+  tabButtonActive: "#314ce2",
+  designName: "#2a2a2a",
+  searchInput: "#2a2a2a",
+  searchPlaceholder: "#666",
+  resultsCount: "#2a2a2a",
+  noResults: "#666",
+  noResultsMessage: "#2a2a2a",
+  noResultsMessageFirst: "#2a2a2a",
+  navArrowSvg: "#9899f8",
+  favoritesIcon: "#314ce2",
+  favoritesIconUnfavorited: "#314ce2",
+  favoritesCount: "#314ce2",
 };
 
 const DesignCardSlider = () => {
@@ -481,27 +500,34 @@ const DesignCardSlider = () => {
     }
   }, [activeTab, searchQuery]); // Added searchQuery dependency
 
-  // Dynamic style helpers for dark mode
+  // Dynamic style helpers for both light and dark mode
   const getStyle = (element) => {
+    const colors = isDarkMode ? darkModeColors : lightModeColors;
     switch (element) {
       case "mainTitle":
-        return { color: "#97a7ff" };
+        return { color: colors.mainTitle };
       case "mainSubtitle":
-        return { color: darkModeColors.mainSubtitle };
+        return { color: colors.mainSubtitle };
       case "searchTitle":
-        return { color: darkModeColors.searchTitle };
+        return { color: colors.searchTitle };
       case "tabButton":
-        return { color: darkModeColors.tabButton };
+        return { color: colors.tabButton };
       case "tabButtonActive":
-        return { color: darkModeColors.tabButtonActive };
+        return { color: colors.tabButtonActive };
       case "searchInput":
-        return { color: darkModeColors.searchInput };
+        return { color: colors.searchInput };
       case "resultsCount":
-        return { color: darkModeColors.resultsCount };
+        return { color: colors.resultsCount };
       case "noResults":
-        return { color: darkModeColors.noResults };
+        return { color: colors.noResults };
       case "navArrow":
-        return { color: darkModeColors.navArrowSvg };
+        return { color: colors.navArrowSvg };
+      case "favoritesCount":
+        return { color: colors.favoritesCount };
+      case "favoritesIcon":
+        return { color: colors.favoritesIcon, fill: colors.favoritesIcon };
+      case "favoritesIconUnfavorited":
+        return { color: colors.favoritesIconUnfavorited, fill: 'transparent' };
       default:
         return {};
     }
@@ -717,6 +743,8 @@ const DesignCardSlider = () => {
                     isFavorited={favorites.has(designId)}
                     onImageClick={setEnlargedImage}
                     favoriteCount={totalCount}
+                    favoritesCountStyle={getStyle("favoritesCount")}
+                    favoritesIconStyle={favorites.has(designId) ? getStyle("favoritesIcon") : getStyle("favoritesIconUnfavorited")}
                   />
                 );
               })
@@ -724,16 +752,16 @@ const DesignCardSlider = () => {
               <div
                 className={styles.noResultsMessage}
                 role="status"
-                style={
-                  isDarkMode ? { color: darkModeColors.noResultsMessage } : {}
-                }
+                style={{
+                  color: isDarkMode ? darkModeColors.noResultsMessage : lightModeColors.noResultsMessage
+                }}
               >
                 <p
-                  style={
-                    isDarkMode
-                      ? { color: darkModeColors.noResultsMessageFirst }
-                      : {}
-                  }
+                  style={{
+                    color: isDarkMode
+                      ? darkModeColors.noResultsMessageFirst
+                      : lightModeColors.noResultsMessageFirst
+                  }}
                 >
                   No designs found matching your search criteria.
                 </p>

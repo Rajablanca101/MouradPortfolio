@@ -53,7 +53,7 @@
   margin: 0;
 }
 
-/* Logo Text Styles */
+/* Logo Text Styles - Light mode (default) */
 .logoText {
   font-size: 0.63rem;
   padding-top: 10px;
@@ -68,7 +68,7 @@
   position: relative;
   text-transform: uppercase;
   overflow: hidden;
-  background: linear-gradient(90deg, #c3c2c2, #ffffff, #c3c2c2);
+  background: linear-gradient(90deg, #4a4a4a, #666666, #4a4a4a);
   background-repeat: no-repeat;
   background-size: 80%;
   -webkit-background-clip: text;
@@ -82,7 +82,7 @@
 .logoText.logoVisible {
   opacity: 1;
   visibility: visible;
-  animation: fadeIn 0.6s ease-in forwards, shineText 3s linear 0.6s 1 forwards, fadeInAfterShine 2s ease-in-out 3.6s forwards;
+  animation: fadeIn 0.6s ease-in forwards, shineTextLight 3s linear 0.6s 1 forwards, fadeInAfterShineLight 2s ease-in-out 3.6s forwards;
   animation-fill-mode: both;
 }
 
@@ -101,21 +101,22 @@
 
 /* Dark Mode Styles */
 .logoText.darkMode {
-  background: linear-gradient(
-    90deg,
-    #c3c2c2,
-    #ffffff,
-    #c3c2c2
-  );
+  background: linear-gradient(90deg, #e0e0e0, #ffffff, #e0e0e0);
   background-repeat: no-repeat;
   background-size: 80%;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  background-position: -500%;
+  opacity: 0;
+  visibility: hidden;
 }
 
 .logoText.darkMode.logoVisible {
-  animation: fadeIn 0.6s ease-in forwards, shineText 3s linear 0.6s 1 forwards, fadeInAfterShine 2s ease-in-out 3.6s forwards;
+  opacity: 1;
+  visibility: visible;
+  animation: fadeIn 0.6s ease-in forwards, shineTextDark 3s linear 0.6s 1 forwards, fadeInAfterShineDark 2s ease-in-out 3.6s forwards;
+  animation-fill-mode: both;
 }
 
 /* Animations */
@@ -231,7 +232,8 @@
   }
 }
 
-@keyframes shineText {
+/* Light mode shine animation */
+@keyframes shineTextLight {
   0% {
     background-position: -500%;
   }
@@ -240,7 +242,18 @@
   }
 }
 
-@keyframes fadeInAfterShine {
+/* Dark mode shine animation */
+@keyframes shineTextDark {
+  0% {
+    background-position: -500%;
+  }
+  100% {
+    background-position: 500%;
+  }
+}
+
+/* Light mode fade in after shine */
+@keyframes fadeInAfterShineLight {
   0% {
     opacity: 1;
     -webkit-text-fill-color: transparent;
@@ -253,14 +266,40 @@
   }
   60% {
     opacity: 0;
-    -webkit-text-fill-color: #c3c2c2;
-    color: #c3c2c2;
+    -webkit-text-fill-color: #4a4a4a;
+    color: #4a4a4a;
     background: none;
   }
   100% {
     opacity: 1;
-    -webkit-text-fill-color: #c3c2c2;
-    color: #c3c2c2;
+    -webkit-text-fill-color: #4a4a4a;
+    color: #4a4a4a;
+    background: none;
+  }
+}
+
+/* Dark mode fade in after shine */
+@keyframes fadeInAfterShineDark {
+  0% {
+    opacity: 1;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  10% {
+    opacity: 0;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  60% {
+    opacity: 0;
+    -webkit-text-fill-color: #e0e0e0;
+    color: #e0e0e0;
+    background: none;
+  }
+  100% {
+    opacity: 1;
+    -webkit-text-fill-color: #e0e0e0;
+    color: #e0e0e0;
     background: none;
   }
 }
@@ -295,7 +334,7 @@
     position: relative;
     text-transform: uppercase;
     overflow: hidden;
-    background: linear-gradient(90deg, #c3c2c2, #ffffff, #c3c2c2);
+    background: linear-gradient(90deg, #4a4a4a, #666666, #4a4a4a);
     background-repeat: no-repeat;
     background-size: 80%;
     -webkit-background-clip: text;
@@ -306,8 +345,30 @@
     mask-image: linear-gradient(to right, black 0%, black 100%);
   }
 
+  .logoText.darkMode {
+    background: linear-gradient(90deg, #e0e0e0, #ffffff, #e0e0e0);
+    background-repeat: no-repeat;
+    background-size: 80%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    background-position: -500%;
+    opacity: 0;
+    visibility: hidden;
+  }
+
   .logoText.logoVisible {
-    animation: fadeIn 0.6s ease-in forwards, shineText 3s linear 0.6s 1 forwards, fadeInAfterShine 2s ease-in-out 3.6s forwards;
+    opacity: 1;
+    visibility: visible;
+    animation: fadeIn 0.6s ease-in forwards, shineTextLight 3s linear 0.6s 1 forwards, fadeInAfterShineLight 2s ease-in-out 3.6s forwards;
+    animation-fill-mode: both;
+  }
+
+  .logoText.darkMode.logoVisible {
+    opacity: 1;
+    visibility: visible;
+    animation: fadeIn 0.6s ease-in forwards, shineTextDark 3s linear 0.6s 1 forwards, fadeInAfterShineDark 2s ease-in-out 3.6s forwards;
+    animation-fill-mode: both;
   }
 
   .logoAnimationContainer {

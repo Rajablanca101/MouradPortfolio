@@ -240,7 +240,7 @@ body.dark-mode *:focus-visible::after,
   cursor: pointer;
   font-size: 16px;
   font-weight: 400;
-  color: #808080;
+  color: #515050;
   text-decoration: none;
   transition: color 0.3s;
 }

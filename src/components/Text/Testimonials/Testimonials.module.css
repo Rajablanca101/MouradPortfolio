@@ -183,7 +183,7 @@
 /* Text Styles */
 .testimonialQuote {
   /* Default (Light mode) color */
-  color: #3d3d3d;
+  color: #515050;
   font-size: 1.2rem;
   line-height: 1.8rem;
   margin-bottom: 1rem;
@@ -219,7 +219,7 @@
 .testimonialRole {
   font-size: 0.875rem;
   /* Default (Light mode) color */
-  color: #4b5563;
+  color: #515050;
   font-weight: 300;
   animation: fadeInUp 1s ease-out 0.6s both;
 }

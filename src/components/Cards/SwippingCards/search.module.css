@@ -17,7 +17,7 @@
 .searchTitleCompact {
   font-size: 20px;
   font-weight: 450;
-  color: #4753c4;
+  color: #2a2a2a;
   margin-bottom: 16px;
   letter-spacing: -0.01em;
   text-align: center;
@@ -41,11 +41,11 @@
   box-sizing: border-box;
   background-color: transparent;
   font-weight: 300;
-  color: #333;
+  color: #2a2a2a;
 }
 
 .searchInputCompact::placeholder {
-  color: #bbb;
+  color: #666;
   font-weight: 300;
   opacity: 1;
 }
@@ -79,7 +79,7 @@
 
 .resultsCount {
   font-size: 14px;
-  color: #999;
+  color: #2a2a2a;
   margin: 0;
 }
 
@@ -94,7 +94,7 @@
   border: 1px solid #e8e8e8;
   border-radius: 0;
   font-size: 12px;
-  color: #999;
+  color: #2a2a2a;
   cursor: pointer;
   font-weight: 300;
   transition: all 0.3s ease;

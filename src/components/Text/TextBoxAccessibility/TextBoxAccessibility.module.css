@@ -123,7 +123,7 @@
 /* WCAG FIXES: Enhanced color contrast for light mode */
 /* CRITICAL WCAG FIX: Ensured sufficient contrast for light mode background #f7f8fa */
 .paragraphLight {
-  color: #374151; /* Improved contrast from #4b5563 to #374151 */
+  color: #515050; /* Updated to match global paragraph color */
 }
 
 /* Mobile Responsive */

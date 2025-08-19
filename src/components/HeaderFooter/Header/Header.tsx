@@ -377,7 +377,7 @@ const Header = (): JSX.Element => {
               />
               <span
                 className={`${logoStyles.logoText} ${styles.logoText} ${
-                  isDarkMode ? styles.darkMode : ""
+                  isDarkMode ? logoStyles.darkMode : ""
                 } ${showText ? logoStyles.logoVisible : ""}`}
               >
                 MOURAD VISUALS

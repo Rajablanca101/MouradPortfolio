@@ -19,6 +19,8 @@ interface DesignCardProps {
   onImageClick: (image: string) => void;
   favoriteCount: number;
   isDarkMode?: boolean;
+  favoritesCountStyle?: React.CSSProperties;
+  favoritesIconStyle?: React.CSSProperties;
 }
 
 const DesignCard = ({
@@ -27,6 +29,8 @@ const DesignCard = ({
   isFavorited,
   onImageClick,
   favoriteCount,
+  favoritesCountStyle,
+  favoritesIconStyle,
 }: DesignCardProps) => {
   // Keyboard handler for image click
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
@@ -84,6 +88,7 @@ const DesignCard = ({
             className={`${styles.favoritesIcon} ${
               isFavorited ? styles.favorited : styles.unfavorited
             }`}
+            style={favoritesIconStyle}
             aria-hidden="true"
             onClick={(e) => {
               e.stopPropagation();
@@ -92,6 +97,7 @@ const DesignCard = ({
           />
           <span 
             className={styles.favoritesCount}
+            style={favoritesCountStyle}
             onClick={(e) => {
               e.stopPropagation();
               onFavorite(design.id);
