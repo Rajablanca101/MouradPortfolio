@@ -57,10 +57,63 @@
   }
 }
 
+/* Education Section Styling */
+.educationSection h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 2rem 0 1rem 0;
+  color: inherit;
+  letter-spacing: 0.05em;
+}
+
+.educationList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.educationList li {
+  position: relative;
+  padding: 0.15rem 0 0.15rem 1.2rem;
+  font-weight: 600;
+  color: inherit;
+  transition: all 0.2s ease;
+}
+
+.educationList li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  top: 0.4rem;
+  color: #666;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.educationList li:hover {
+  transform: translateX(4px);
+  opacity: 0.8;
+}
+
 /* WCAG FIXES: CRITICAL WCAG FIX - Skip link responsive behavior */
 @media (max-width: 768px) {
   .skipLink {
     left: 4px;
     font-size: 12px;
+  }
+  
+  .educationSection h2 {
+    font-size: 1rem;
+    margin: 1.5rem 0 0.8rem 0;
+  }
+  
+  .educationList {
+    font-size: 0.8rem;
+  }
+  
+  .educationList li {
+    padding: 0.1rem 0 0.1rem 1rem;
   }
 }

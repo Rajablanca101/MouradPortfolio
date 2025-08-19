@@ -639,11 +639,10 @@ const DesignCardSlider = () => {
       <main role="main" id="main" tabIndex={-1}>
         <header className={styles.headerSection}>
           <h1 className={styles.mainTitle} style={getStyle("mainTitle")}>
-            Collections
+            My Collection
           </h1>
           <p className={styles.mainSubtitle} style={getStyle("mainSubtitle")}>
-            Explore creative designs across web, print, and branding projects
-          </p>
+Explore my creative design collections across web, print, and branding projects that I’ve been working on (more to be added)          </p>
 
           {/* WCAG FIXES: CRITICAL WCAG FIX - Fixed tab IDs to match aria-labelledby references */}
           <nav role="navigation" aria-label="Design category navigation">

@@ -21,7 +21,8 @@
 .card.light {
   background: #e0e5ec;
   border: none;
-  box-shadow: inset 4px 4px 8px #a3b1c6, inset -4px -4px 8px #ffffff;
+  box-shadow: inset 4px 4px 8px #a3b1c6, inset -4px -4px 8px #ffffff,
+    0 4px 12px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.08);
 }
 
 /* Dark mode neumorphism */
@@ -189,6 +190,16 @@
   .card.dark {
     box-shadow: 6px 6px 12px #0d1021, -6px -6px 12px #272f59;
   }
+
+  /* Add light subtle box shadow to chart cards on mobile */
+  .deviceUsageCard.light,
+  .engagementCard.light,
+  .conversionCard.light,
+  .accessibilityCard.light,
+  .attentionCard.light,
+  .taskCompletionCard.light {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+  }
 }
 
 @media (max-width: 480px) {
@@ -272,7 +283,7 @@
 .attentionCard.light,
 .taskCompletionCard.light {
   background: transparent !important;
-  box-shadow: none !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06) !important;
   border: 1px solid rgba(147, 147, 147, 0.4) !important;
   margin-bottom: 2rem !important;
 }

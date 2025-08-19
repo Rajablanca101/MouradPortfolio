@@ -20,16 +20,26 @@ const TextBox = () => {
         {/* <h1 className="heading">Welcome to my world</h1> */}
         <h1>Welcome to my world</h1>
         <p className="paragraph">
-          I&apos;m Mourad Saleh — a passionate visual designer with a degree in
-          Visual Communication from the School of Fine Arts, Casablanca, and a
-          Bachelor&apos;s in Digital Media from Harvard Extension School (HES). I also hold a graduate certificate in Front-End Web Development and a graduate certificate in Learning, Design &amp; Technology from the same HES.
-          <br />
-          <br />
-          My knowledge of the web development ecosystem helps me approach design
-          from multiple perspectives—not just aesthetics. Usability shapes the
-          way I perceive ideas and bring them to life. Additionally, I&apos;m a
-          certified Accessibility Document Specialist (ADS) through the
-          International Association of Accessibility Professionals (IAAP).
+                   I&apos;m Mourad Saleh — a passionate visual designer. My knowledge of the web development ecosystem allows me to approach design from multiple perspectives—not just aesthetics. Usability shapes how I perceive ideas and bring them to life. I’m deeply inspired by the German Bauhaus concept of form follows function (FFF), where usability guides aesthetics to shine. 
+
+          
+        </p>
+        
+        <div className={styles.educationSection}>
+          <h2>Education & Certifications</h2>
+          <ul className={styles.educationList}>
+            <li>BA: Digital Media from Harvard Extension School (HES)</li>
+            <li>Graduate certificate: Front-End Web Development (HES)</li>
+            <li>Graduate certificate: Learning, Design &amp; Technology (HES)</li>
+            <li>User Experience certificate: Google</li>
+            <li>Accessibility and Inclusive Design: University of Illinois</li>
+            <li>BA: Visual Communication : School of Fine Arts</li>
+            <li>Accessibility Professional Certificate (ADS): IAAP</li>
+          </ul>
+        </div>
+        
+        <p> 
+ 
        
         </p>
       </main>
