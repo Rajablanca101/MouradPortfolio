@@ -273,7 +273,8 @@
 .taskCompletionCard.light {
   background: transparent !important;
   box-shadow: none !important;
-  border: 1px solid rgba(209, 213, 219, 0.5) !important;
+  border: 1px solid rgba(147, 147, 147, 0.4) !important;
+  margin-bottom: 2rem !important;
 }
 
 .deviceUsageCard.dark,
@@ -285,6 +286,7 @@
   background: transparent !important;
   box-shadow: none !important;
   border: 1px solid rgba(107, 114, 128, 0.5) !important;
+  margin-bottom: 2rem !important;
 }
 
 .deviceUsageCard[role="button"].light:hover,
@@ -294,7 +296,7 @@
 .attentionCard[role="button"].light:hover,
 .taskCompletionCard[role="button"].light:hover {
   box-shadow: none !important;
-  border: 1px solid rgba(156, 163, 175, 0.5) !important;
+  border: 1px solid rgba(147, 147, 147, 0.4) !important;
 }
 
 .deviceUsageCard[role="button"].dark:hover,
@@ -314,7 +316,7 @@
 .attentionCard[role="button"].light:active,
 .taskCompletionCard[role="button"].light:active {
   box-shadow: none !important;
-  border: 1px solid rgba(209, 213, 219, 0.5) !important;
+  border: 1px solid rgba(147, 147, 147, 0.4) !important;
 }
 
 .deviceUsageCard[role="button"].dark:active,
