@@ -59,7 +59,7 @@ const testimonials = [
     role: "Director of Admissions and Recruitment",
     company: "Harvard Medical School",
     quote:
-      "Mourad is a pleasure to work with; enthusiastic, kind, and eager to learn. He quickly grasps new concepts and brings a positive, can-do attitude that will make him an asset to any team",
+      "Mourad is a pleasure to work with; enthusiastic, kind, and eager to learn. He quickly grasps new concepts and brings a positive, can-do attitude that will make him an asset to any team.",
   },
   {
     id: 3,
