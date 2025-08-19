@@ -488,12 +488,14 @@
 
   .testimonialContainer {
     padding: 1.5rem 3rem;
+    padding-bottom: 4rem;
+    overflow: visible;
   }
 
   .testimonialInner {
     flex-direction: column;
-    align-items: center;
-    text-align: center;
+    align-items: flex-start;
+    text-align: left;
     gap: 1rem;
   }
 
@@ -502,19 +504,24 @@
     line-height: 1.8rem;
     padding-left: 0;
     padding-right: 0;
-    margin-left: auto;
-    margin-right: auto;
+    margin-left: 0;
+    margin-right: 0;
     width: 100%;
-    max-width: 90%;
     text-align: left;
   }
 
   .testimonialAuthor {
     padding-left: 0;
+    margin-left: 0;
   }
 
   .testimonialRole {
     padding-left: 0;
+    margin-left: 0;
+  }
+
+  .testimonialCompany {
+    margin-left: 0;
   }
 
   .testimonialNav {
@@ -533,6 +540,12 @@
   .testimonialQuote {
     font-size: 1rem !important;
     line-height: 1.8rem !important;
+  }
+
+  .testimonialNav {
+    top: auto;
+    bottom: 10px;
+    transform: none;
   }
 }
 
