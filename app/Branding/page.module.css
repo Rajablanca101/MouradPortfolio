@@ -1,0 +1,12 @@
+/* Branding page styles */
+
+.videoSection {
+  margin-bottom: 400px;
+}
+
+/* Phone size responsive */
+@media (max-width: 480px) {
+  .videoSection {
+    margin-bottom: 200px;
+  }
+}

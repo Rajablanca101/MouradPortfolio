@@ -65,7 +65,7 @@
   .slideHeading {
     margin-left: 13%;
     margin-top: 3rem;
-    font-size: 1.3rem; /* Mobile responsive size matching global */
+    font-size: 2.6rem; /* Mobile responsive size - increased by 30 units */
     /* Even smaller translation for very small screens */
     transform: translateX(-50px) scale(0.7);
     transition: opacity 1.2s ease, transform 1s ease;

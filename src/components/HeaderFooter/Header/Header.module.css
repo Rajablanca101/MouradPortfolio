@@ -470,7 +470,7 @@ body.dark-mode *:focus-visible::after,
 
   .hamburger {
     display: block;
-    font-size: 30px;
+    font-size: 36px;
     padding: 0.4rem;
     margin: 0;
     z-index: 10;

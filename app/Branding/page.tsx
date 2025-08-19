@@ -2,6 +2,7 @@
 
 import React from "react";
 import useScrollToHash from "../../src/components/HeaderFooter/Footer/Hooks/useScrollToHash/useScrollToHash";
+import styles from "./page.module.css";
 
 // Banner Components
 import BannerVideo from "../../src/components/Banner/BannerVideo/BannerVideo";
@@ -56,7 +57,7 @@ const Branding = React.memo(function Branding() {
       <div id="text-lower-third">
         <TextLowerThird />
       </div>
-      <div id="video-section" style={{ marginBottom: '400px' }}>
+      <div id="video-section" className={styles.videoSection}>
         <BannerVideo />
       </div>
       {/* <div id="fun-facts-branding" tabIndex={-1}>
