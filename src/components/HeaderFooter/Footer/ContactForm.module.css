@@ -260,6 +260,12 @@ body.dark-mode .footerContactForm.maintainGlow,
 
 /* Mobile Responsive */
 @media (max-width: 480px) {
+  .footerContactForm {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 20px;
+    margin: 10px;
+  }
+
   .formTitle {
     font-size: 1rem;
   }

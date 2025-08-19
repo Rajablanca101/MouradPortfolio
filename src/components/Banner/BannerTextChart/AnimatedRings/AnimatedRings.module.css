@@ -11,13 +11,13 @@
   font-size: 1rem;
   margin-bottom: 2rem;
   text-align: center;
-  /* CRITICAL WCAG FIX: Changed color to meet 4.5:1 contrast ratio for light mode */
-  color: #2d2d2d;
+  /* Changed to light gray with !important to override global h2 styles */
+  color: #9ca3af !important;
 }
 
-/* CRITICAL WCAG FIX: Improved dark mode contrast to meet 4.5:1 ratio */
+/* Light gray for dark mode as well */
 .titleDark {
-  color: #aba3ff;
+  color: #9ca3af !important;
 }
 
 .ringsWrapper {
@@ -145,6 +145,7 @@
 @media (max-width: 640px) {
   .title {
     font-size: 1.5rem;
+    color: #9ca3af !important;
   }
 
   .legend {
@@ -177,6 +178,7 @@
 @media (max-width: 640px) {
   .title {
     font-size: 1.5rem;
+    color: #9ca3af !important;
   }
 
   .legend {
