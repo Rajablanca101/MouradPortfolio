@@ -18,8 +18,17 @@ export default function GradientAnimatedText() {
           talking about hats
         </h1>
         <p className={`paragraph ${isDarkMode ? styles.paragraphDark : ""}`}>
-       It’s reflected in the many hats I wear—wherever I go, stakeholders can rely on me to bridge their vision to reality with ease. My goal is to keep everything organized and connected, so whatever you need, I can deliver it effectively.<br/><br/>
-       Whether it’s front-end web design using tools like React, WordPress, HTML, and CSS; UX design with Figma and Framer; or print design with Illustrator, Photoshop, and InDesign, I bring ideas to life across mediums. I also work in video and post-production, using Premiere Pro, After Effects, and Audition to enhance visual storytelling.
+          I wear many hats, all serving one purpose: turning vision into reality
+          with clarity and ease. Organized and adaptable, I connect the dots so
+          ideas move seamlessly from concept to completion using the diverse
+          tools at my disposal.
+          <br />
+          <br />
+          From front-end design in React, WordPress, HTML, and CSS, to UX in
+          Figma and Framer, to print with Illustrator, Photoshop, and InDesign—I
+          shape experiences across mediums. I also craft stories through video
+          and post-production, using Premiere Pro, After Effects, and Audition
+          to bring motion and sound to life.
         </p>
       </section>
     </main>
