@@ -15,10 +15,9 @@ export default function GradientAnimatedTextBranding() {
         {/* <h1 className="heading">All in One Place</h1> */}
          <h1 >All in One Place</h1>
         <p className="paragraph">
- Colors are more than just visual appeal—they carry meaning and communicate without words.
-Certain color tones have become symbols of specific industries, often adopted by leading brands. As a result, newer businesses tend to follow suit, using these colors to signal familiarity and trust.<br/><br/> The same applies to typefaces—some are deeply tied to an industry’s identity, while others simply can’t replace them.
-My role is to guide these choices, ensuring your brand sends the right signals, so your audience immediately understands and connects.
-Colors, typefaces, and shapes are not just design elements—they’re the vision, the flavor, and the emotional tone your brand shares with the world.
+With over 60% of web traffic coming from mobile devices, having a responsive website is no longer optional—it’s essential. A site that adapts to any screen ensures users enjoy a smooth, consistent experience, whether they’re browsing on a phone, tablet, or desktop.<br/><br/>
+Since 53% of visitors leave if a site is hard to use or too slow, prioritizing responsiveness not only improves engagement and retention but also strengthens search rankings and brand credibility. One design, everywhere your audience is.
+ So, choosing design elements such as typeface, color, and overall aesthetics is not independent of their responsiveness.
 
         </p>
       </section>

@@ -21,7 +21,8 @@ import SwippingCards from "../../src/components/Cards/SwippingCards/DesignSwippi
 
 // SVG Components
 import SVGBranding from "../../src/components/SVGS/SVGBranding/SVGBranding";
-import SVGTypo from "../../src/components/SVGS/SVGTypo/SVGTypo";
+import BannerResponsive from "../../src/components/Banner/BannerResponsive/BannerResponsive";
+import SVGTypo from "@/components/SVGS/SVGTypo/SVGTypo";
 
 
 const Branding = React.memo(function Branding() {
@@ -45,6 +46,10 @@ const Branding = React.memo(function Branding() {
         aria-label="Content after design gallery"
       ></div>
      
+     <div>
+
+      <BannerResponsive/>
+     </div>
       <div id="gradient-animated-text">
         <GradientAnimatedTextBranding />
       </div>
