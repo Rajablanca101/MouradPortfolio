@@ -132,7 +132,7 @@ const WideColorfulScrollbar = () => {
     const availableSpace = windowHeight - scrollbarHeight;
     const topPosition = scrollPosition * availableSpace;
 
-    const background = '#6b7280';
+    const background = '#d6d6d6ff';
 
     return {
       background,
