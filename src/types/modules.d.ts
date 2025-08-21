@@ -39,22 +39,3 @@ declare module "*.svg?react" {
   export default content;
 }
 
-declare module "react-router-dom" {
-  export const BrowserRouter: any;
-  export const Route: any;
-  export const Routes: any;
-}
-
-declare module "vite" {
-  export const defineConfig: any;
-}
-
-declare module "@vitejs/plugin-react" {
-  const plugin: any;
-  export default plugin;
-}
-
-declare module "vite-plugin-svgr" {
-  const plugin: any;
-  export default plugin;
-}
