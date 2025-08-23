@@ -23,9 +23,7 @@ const UX = React.memo(function UX() {
       <div id="svg-ux-comp">
         <SVGUXComp />
       </div>
-      <div id="pdf-download">
-        <PDFDownload />
-      </div>
+
       {/* <div id="slider-ux-framework">
         <SliderUXFrameworkNew />
       </div> */}
@@ -37,6 +35,9 @@ const UX = React.memo(function UX() {
       </div> */}
       <div id="timeline">
         <Timeline />
+      </div>
+      <div id="pdf-download">
+        <PDFDownload />
       </div>
       <div id="the-heading-ux">
         <TheHeadingUX />

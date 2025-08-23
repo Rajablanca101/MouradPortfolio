@@ -53,13 +53,19 @@ const DataSourcesSection = () => {
 
     (document as any).addEventListener("keydown", handleKeyDown);
     (document as any).addEventListener("click", handleClick);
-    (document as any).addEventListener("visibilitychange", handleVisibilityChange);
+    (document as any).addEventListener(
+      "visibilitychange",
+      handleVisibilityChange
+    );
     (window as any).addEventListener("focus", handleWindowFocus);
 
     return () => {
       (document as any).removeEventListener("keydown", handleKeyDown);
       (document as any).removeEventListener("click", handleClick);
-      (document as any).removeEventListener("visibilitychange", handleVisibilityChange);
+      (document as any).removeEventListener(
+        "visibilitychange",
+        handleVisibilityChange
+      );
       window.removeEventListener("focus", handleWindowFocus);
     };
   }, []);
@@ -79,7 +85,9 @@ const DataSourcesSection = () => {
 
         // Focus the skip link after a short delay
         setTimeout(() => {
-          const skipLink = (document as any).getElementById("data-sources-skip-link");
+          const skipLink = (document as any).getElementById(
+            "data-sources-skip-link"
+          );
           if (skipLink && showSkipLink) {
             console.log("Focusing skip to footer link");
             (skipLink as any).focus();
@@ -96,7 +104,9 @@ const DataSourcesSection = () => {
     };
 
     // Listen for focus on the toggle button
-    const toggleButton = (document as any).querySelector(`.${styles.dataSourcesToggle}`);
+    const toggleButton = (document as any).querySelector(
+      `.${styles.dataSourcesToggle}`
+    );
     if (toggleButton) {
       toggleButton.addEventListener("focus", handleToggleFocus);
 
@@ -228,8 +238,8 @@ const DataSourcesSection = () => {
               >
                 User Attention Span Distribution (Bar Chart):{" "}
               </strong>
-              Microsoft: While the study exists, it&apos;s been widely debunked and
-              criticized for misleading claims.
+              Microsoft: While the study exists, it&apos;s been widely debunked
+              and criticized for misleading claims.
             </p>
 
             <p
@@ -324,9 +334,9 @@ const DataSourcesSection = () => {
               >
                 Daily Engagement Pattern (Area Chart):{" "}
               </strong>
-              Sprout Social&apos;s &quot;Best Times to Post&quot; Report (2024)-Hootsuite
-              Digital 2024 Global Overview-Sensor Tower Mobile App
-              Analytics-Meta Business Audience Insights (This is synthesized
+              Sprout Social&apos;s &quot;Best Times to Post&quot; Report
+              (2024)-Hootsuite Digital 2024 Global Overview-Sensor Tower Mobile
+              App Analytics-Meta Business Audience Insights (This is synthesized
               representative data. Replace with your actual platform analytics
               for production use.)
             </p>
@@ -358,7 +368,8 @@ const DataSourcesSection = () => {
               >
                 *1:{" "}
               </strong>{" "}
-              Original Box. &quot;Average Time Spent on Websites.&quot; August 29, 2024.
+              Original Box. &quot;Average Time Spent on Websites.&quot; August
+              29, 2024.
             </p>
 
             <p
@@ -377,8 +388,26 @@ const DataSourcesSection = () => {
               >
                 *2:{" "}
               </strong>{" "}
-              Nielsen Norman Group. &quot;F-Shaped Pattern For Reading Web Content
-              (original eyetracking research).&quot; NN/g, September 3, 2024.
+              Mobiloud. &quot;What Percentage of Internet Traffic Is Mobile?&quot; Mobiloud Blog, 2024.
+            </p>
+
+            <p
+              className={`${styles.dataSourcesParagraph} ${
+                isDarkMode
+                  ? styles.dataSourcesParagraphDark
+                  : styles.dataSourcesParagraphLight
+              }`}
+            >
+              <strong
+                className={`${styles.footenotebold} ${
+                  isDarkMode
+                    ? styles.footenoteboldDark
+                    : styles.footenoteboldLight
+                }`}
+              >
+                *3:{" "}
+              </strong>{" "}
+              Mightybytes. &quot;How Many Users with Disabilities Visit Your Website?&quot; Mightybytes Blog, 2024.
             </p>
 
             <p
@@ -397,8 +426,8 @@ const DataSourcesSection = () => {
               >
                 *5:{" "}
               </strong>{" "}
-              UXCam. &quot;50+ UX Statistics To Convince Stakeholders 2025.&quot; UXCam
-              Blog, March 31, 2025.
+              UXCam. &quot;50+ UX Statistics To Convince Stakeholders
+              2025.&quot; UXCam Blog, March 31, 2025.
             </p>
 
             <p
@@ -419,8 +448,8 @@ const DataSourcesSection = () => {
               </strong>{" "}
               WebSiteOptimization.com. &quot;First Impressions Count in Website
               Design - visual appeal, beauty and aesthetics, halo effect,
-              cognitive perception, webpage judgments of credibility.&quot; August
-              21, 2022.
+              cognitive perception, webpage judgments of credibility.&quot;
+              August 21, 2022.
             </p>
 
             <p
@@ -439,8 +468,8 @@ const DataSourcesSection = () => {
               >
                 *7:{" "}
               </strong>{" "}
-              InSource Solutions. &quot;3 Click Rule vs. Usability.&quot; November 16,
-              2023.
+              InSource Solutions. &quot;3 Click Rule vs. Usability.&quot;
+              November 16, 2023.
             </p>
 
             <p
@@ -459,8 +488,8 @@ const DataSourcesSection = () => {
               >
                 (Debunked):{" "}
               </strong>{" "}
-              Nielsen Norman Group. &quot;Stop Counting Clicks: The 3 Click Rule is
-              Nonsense (Video).&quot; NN/g
+              Nielsen Norman Group. &quot;Stop Counting Clicks: The 3 Click Rule
+              is Nonsense (Video).&quot; NN/g
             </p>
 
             <p
@@ -479,8 +508,8 @@ const DataSourcesSection = () => {
               >
                 *8:{" "}
               </strong>{" "}
-              Hello Clicks. &quot;Improve Website Speed To Increase Your Conversion
-              Rate.&quot; November 18, 2024.
+              Hello Clicks. &quot;Improve Website Speed To Increase Your
+              Conversion Rate.&quot; November 18, 2024.
             </p>
 
             <p
@@ -499,8 +528,8 @@ const DataSourcesSection = () => {
               >
                 *9:{" "}
               </strong>{" "}
-              W3C Web Accessibility Initiative. &quot;Understanding Success Criterion
-              2.5.5: Target Size.&quot; WAI | W3C.
+              W3C Web Accessibility Initiative. &quot;Understanding Success
+              Criterion 2.5.5: Target Size.&quot; WAI | W3C.
             </p>
 
             <p
@@ -519,8 +548,8 @@ const DataSourcesSection = () => {
               >
                 *10:{" "}
               </strong>{" "}
-              O&apos;Reilly Media. &quot;Chapter 4. Miller&apos;s Law - Laws of UX [Book].&quot;
-              O&apos;Reilly.
+              O&apos;Reilly Media. &quot;Chapter 4. Miller&apos;s Law - Laws of
+              UX [Book].&quot; O&apos;Reilly.
             </p>
           </div>
         </div>
