@@ -11,7 +11,7 @@ import SliderPhoneRight from "../../src/components/Sliders/SliderPhoneRight/Slid
 // import DynamicBoxUX from "../../src/components/Text/DynamicBoxUX/DynamicBoxUX";
 import TextSkewedux from "../../src/components/Text/TextSkewedux/TextSkewedux";
 import Gallery from "../../src/components/Cards/Gallery/Gallery";
-import Timeline from "../../src/components/Text/Timeline/Timeline";
+import TimeLineBranding from "../../src/components/Text/TimeLineBranding/TimeLineBranding";
 import TheHeadingUX from "../../src/components/Text/TheHeadingUX/TheHeadingUX";
 import PDFDownload from "../../src/components/PDFDownload/PDFDownload";
 
@@ -34,7 +34,7 @@ const UX = React.memo(function UX() {
         <DynamicBoxUX />
       </div> */}
       <div id="timeline">
-        <Timeline />
+        <TimeLineBranding />
       </div>
       <div id="pdf-download">
         <PDFDownload />

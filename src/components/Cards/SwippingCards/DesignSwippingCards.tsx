@@ -65,6 +65,7 @@ const lightModeColors = {
 
 const DesignCardSlider = () => {
   const isDarkMode = useDarkMode();
+  const [mounted, setMounted] = useState(false);
   const [activeTab, setActiveTab] = useState("Print");
   const [favorites, setFavorites] = useState(new Set());
   const [favoriteCounts, setFavoriteCounts] = useState({});
@@ -82,6 +83,11 @@ const DesignCardSlider = () => {
   const appContainerRef = useRef<HTMLDivElement>(null);
   const skipLinkRef = useRef<HTMLAnchorElement>(null);
   
+  // Handle client-side mounting
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   // Load favorites from API on component mount
   useEffect(() => {
     const loadFavorites = async () => {
@@ -555,6 +561,11 @@ const DesignCardSlider = () => {
     (skipTarget as any).style.position = "absolute";
     (skipTarget as any).style.left = "-9999px";
   };
+
+  // Prevent hydration errors by not rendering until mounted
+  if (!mounted) {
+    return <div className={styles.appContainer}>Loading...</div>;
+  }
 
   return (
     <div

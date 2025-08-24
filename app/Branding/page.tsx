@@ -23,7 +23,7 @@ import SwippingCards from "../../src/components/Cards/SwippingCards/DesignSwippi
 import SVGBranding from "../../src/components/SVGS/SVGBranding/SVGBranding";
 import BannerResponsive from "../../src/components/Banner/BannerResponsive/BannerResponsive";
 import SVGTypo from "@/components/SVGS/SVGTypo/SVGTypo";
-import BannerLine from "../../src/components/Banner/BannerLine/BannerLine";
+import TimeLineBranding from "../../src/components/Text/TimeLineBranding/TimeLineBranding";
 
 
 const Branding = React.memo(function Branding() {
@@ -37,8 +37,8 @@ const Branding = React.memo(function Branding() {
        <div id="text-skewed-branding">
         <TextSkewedBranding />
       </div>
-      <div id="banner-line">
-        <BannerLine />
+      <div id="timeline-ux">
+        <TimeLineBranding />
       </div>
       <div id="swipping-cards">
         <SwippingCards />
