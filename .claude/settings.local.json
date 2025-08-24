@@ -20,7 +20,8 @@
       "Bash(rm:*)",
       "Bash(git checkout:*)",
       "Bash(git restore:*)",
-      "Bash(mv:*)"
+      "Bash(mv:*)",
+      "Bash(find:*)"
     ],
     "deny": []
   }

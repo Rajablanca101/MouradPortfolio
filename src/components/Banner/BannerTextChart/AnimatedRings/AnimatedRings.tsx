@@ -9,20 +9,23 @@ const AnimatedRings = React.memo(() => {
   const containerRef = useRef<HTMLDivElement>(null);
   const isDarkMode = useDarkMode();
 
-  const skills = useMemo(() => [
-    { name: "Adobe CS", percentage: 90, color: "#7897ffff" },
-    { name: "Figma", percentage: 85, color: "#c558ffff" },
-    { name: "HTML", percentage: 85, color: "#ff6fd1ff" },
-    { name: "CSS", percentage: 85, color: "#ffd165ff" },
-    { name: "Accessibility", percentage: 75, color: "#77e6b4ff" },
-    { name: "React", percentage: 60, color: "#a0eaffff" },
-  ], []);
+  const skills = useMemo(
+    () => [
+      { name: "Adobe CS", percentage: 90, color: "#7897ffff" },
+      { name: "Figma", percentage: 85, color: "#c558ffff" },
+      { name: "HTML", percentage: 85, color: "#ff6fd1ff" },
+      { name: "CSS", percentage: 85, color: "#ffd165ff" },
+      { name: "Accessibility", percentage: 75, color: "#77e6b4ff" },
+      { name: "React", percentage: 40, color: "#a0eaffff" },
+    ],
+    []
+  );
 
   useEffect(() => {
     if (!IntersectionObserver) return;
-    
+
     const currentElement = containerRef.current; // Store ref value in variable
-    
+
     const observer = new IntersectionObserver(
       ([entry]: any[]) => {
         if (entry.isIntersecting && !isVisible) {
@@ -44,13 +47,16 @@ const AnimatedRings = React.memo(() => {
   }, [isVisible]);
 
   // SVG dimensions - memoized to prevent recalculation
-  const { size, center, maxRadius, ringThickness, ringGap } = useMemo(() => ({
-    size: 300,
-    center: 300 / 2,
-    maxRadius: 140,
-    ringThickness: 10,
-    ringGap: 10,
-  }), []);
+  const { size, center, maxRadius, ringThickness, ringGap } = useMemo(
+    () => ({
+      size: 300,
+      center: 300 / 2,
+      maxRadius: 140,
+      ringThickness: 10,
+      ringGap: 10,
+    }),
+    []
+  );
 
   return (
     // CRITICAL WCAG FIX: Added semantic section with proper landmark
@@ -82,7 +88,7 @@ const AnimatedRings = React.memo(() => {
           <title id="chart-title">Skills proficiency chart</title>
           <desc id="chart-description">
             A circular chart showing skill proficiency levels: Adobe CS 90%,
-            Figma 85%, HTML 85%, CSS 85%, Accessibility 75%, React 60%
+            Figma 85%, HTML 85%, CSS 85%, Accessibility 75%, React 40%
           </desc>
 
           {skills.map((skill, index) => {
@@ -166,6 +172,6 @@ const AnimatedRings = React.memo(() => {
   );
 });
 
-AnimatedRings.displayName = 'AnimatedRings';
+AnimatedRings.displayName = "AnimatedRings";
 
 export default AnimatedRings;
