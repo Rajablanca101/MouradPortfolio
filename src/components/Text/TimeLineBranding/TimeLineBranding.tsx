@@ -17,6 +17,7 @@ export default function TimeLineBranding() {
   const [progressHeight, setProgressHeight] = useState(0);
   const [visibleMilestones, setVisibleMilestones] = useState(new Set());
   const [currentStep, setCurrentStep] = useState(0);
+  const [isExpanded, setIsExpanded] = useState(false);
   const isDarkMode = useDarkMode();
 
   const targetHeight = useRef(0);
@@ -214,69 +215,103 @@ export default function TimeLineBranding() {
   const headingLevel = 2;
 
   return (
-    <div className={`${styles.container} ${isDarkMode ? styles.darkMode : ""}`}>
-      <div className={styles.srOnly} aria-live="polite" aria-atomic="true">
-        {currentStep > 0 &&
-          `Timeline progress: Step ${currentStep} of ${timelineData.length} completed`}
-      </div>
+    <div
+      className={`${styles.collapsibleWrapper} ${
+        isDarkMode ? styles.darkMode : ""
+      }`}
+    >
+      <button
+        className={styles.toggleButton}
+        onClick={() => setIsExpanded(!isExpanded)}
+        aria-expanded={isExpanded}
+        aria-controls="timeline-content"
+      >
+        <h2 className={styles.toggleTitle}>Browse The Branding process</h2>
+        <span
+          className={`${styles.toggleIcon} ${
+            isExpanded ? styles.expanded : ""
+          }`}
+        >
+          ›
+        </span>
+      </button>
 
       <div
-        className={styles.track}
-        ref={timelineRef}
-        role="region"
-        aria-label="Design Process Timeline"
+        id="timeline-content"
+        className={`${styles.collapsibleContent} ${
+          isExpanded ? styles.expanded : styles.collapsed
+        }`}
+        aria-hidden={!isExpanded}
       >
         <div
-          className={styles.progressBar}
-          ref={progressLineRef}
-          style={{ height: `${progressHeight}px` }}
-          role="progressbar"
-          aria-label="Timeline progress indicator"
-          aria-valuenow={currentStep}
-          aria-valuemin={0}
-          aria-valuemax={timelineData.length}
-          aria-valuetext={`${currentStep} of ${timelineData.length} steps completed`}
-        />
+          className={`${styles.container} ${isDarkMode ? styles.darkMode : ""}`}
+        >
+          <div className={styles.srOnly} aria-live="polite" aria-atomic="true">
+            {currentStep > 0 &&
+              `Timeline progress: Step ${currentStep} of ${timelineData.length} completed`}
+          </div>
 
-        <ol className={styles.stepsList} role="list">
-          {timelineData.map((item, index) => (
-            <li
-              key={item.id}
-              className={`${styles.stepItem} ${
-                visibleMilestones.has(item.id) ? styles.visible : styles.hidden
-              }`}
-              ref={setMilestoneRef(item.id)}
-              role="listitem"
-              tabIndex={0}
-              aria-label={`Timeline step ${item.step}: ${item.title}`}
-              aria-describedby={`milestone-${item.id}-description`}
-              aria-current={currentStep === item.step ? "step" : undefined}
-              onKeyDown={(e) => handleKeyDown(e, item.id)}
-            >
-              <div
-                className={styles.stepDot}
-                role="img"
-                aria-label={
-                  visibleMilestones.has(item.id)
-                    ? `Step ${item.step} completed`
-                    : `Step ${item.step} pending`
-                }
-              />
+          <div
+            className={styles.track}
+            ref={timelineRef}
+            role="region"
+            aria-label="Design Process Timeline"
+          >
+            <div
+              className={styles.progressBar}
+              ref={progressLineRef}
+              style={{ height: `${progressHeight}px` }}
+              role="progressbar"
+              aria-label="Timeline progress indicator"
+              aria-valuenow={currentStep}
+              aria-valuemin={0}
+              aria-valuemax={timelineData.length}
+              aria-valuetext={`${currentStep} of ${timelineData.length} steps completed`}
+            />
 
-              <div className={styles.stepContent}>
-                <TimeLineBrandingItem
-                  date={item.date}
-                  title={item.title}
-                  company={item.company}
-                  description={item.description}
-                  isVisible={visibleMilestones.has(item.id)}
-                  stepId={item.id}
-                  headingLevel={headingLevel}
-                />
-              </div>
-            </li>
-          ))}
-        </ol>
+            <ol className={styles.stepsList} role="list">
+              {timelineData.map((item) => (
+                <li
+                  key={item.id}
+                  className={`${styles.stepItem} ${
+                    visibleMilestones.has(item.id)
+                      ? styles.visible
+                      : styles.hidden
+                  }`}
+                  ref={setMilestoneRef(item.id)}
+                  role="listitem"
+                  tabIndex={0}
+                  aria-label={`Timeline step ${item.step}: ${item.title}`}
+                  aria-describedby={`milestone-${item.id}-description`}
+                  aria-current={currentStep === item.step ? "step" : undefined}
+                  onKeyDown={(e) => handleKeyDown(e, item.id)}
+                >
+                  <div
+                    className={styles.stepDot}
+                    role="img"
+                    aria-label={
+                      visibleMilestones.has(item.id)
+                        ? `Step ${item.step} completed`
+                        : `Step ${item.step} pending`
+                    }
+                  />
+
+                  <div className={styles.stepContent}>
+                    <TimeLineBrandingItem
+                      date={item.date}
+                      title={item.title}
+                      company={item.company}
+                      description={item.description}
+                      isVisible={visibleMilestones.has(item.id)}
+                      stepId={item.id}
+                      headingLevel={headingLevel}
+                    />
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
       </div>
     </div>
   );

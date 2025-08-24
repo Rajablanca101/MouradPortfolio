@@ -380,6 +380,114 @@
 }
 
 /* ===================================
+   COLLAPSIBLE FUNCTIONALITY
+   =================================== */
+
+/* Collapsible Wrapper */
+.collapsibleWrapper {
+  max-width: 700px;
+  margin: 0 auto 12rem auto;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", sans-serif;
+}
+
+/* Toggle Button */
+.toggleButton {
+  width: 60%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.25rem;
+  background: transparent;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin: 0 auto;
+  font-size: 0.9rem;
+}
+
+.toggleButton:hover {
+  border-color: #94a3b8;
+  background: rgba(148, 163, 184, 0.03);
+}
+
+.toggleButton:focus {
+  outline: none;
+  border-color: #5383c7;
+  box-shadow: 0 0 0 2px rgba(83, 131, 199, 0.15);
+}
+
+.darkMode .toggleButton {
+  border-color: #475569;
+  color: #e2e8f0;
+}
+
+.darkMode .toggleButton:hover {
+  border-color: #64748b;
+  background: rgba(100, 116, 139, 0.05);
+}
+
+.darkMode .toggleButton:focus {
+  border-color: #97a7ff;
+  box-shadow: 0 0 0 2px rgba(151, 167, 255, 0.15);
+}
+
+/* Toggle Title */
+.toggleTitle {
+  color: #475569;
+  font-size: 1rem;
+  font-weight: 500;
+  font-family: inherit;
+  line-height: 1.4;
+  margin: 0;
+  text-align: center;
+}
+
+.darkMode .toggleTitle {
+  color: #e2e8f0;
+}
+
+/* Toggle Icon */
+.toggleIcon {
+  font-size: 1.2rem;
+  color: #94a3b8;
+  transition: transform 0.2s ease;
+  user-select: none;
+  opacity: 0.8;
+}
+
+.toggleIcon.expanded {
+  transform: rotate(90deg);
+}
+
+.darkMode .toggleIcon {
+  color: #94a3b8;
+  opacity: 0.9;
+}
+
+/* Collapsible Content */
+.collapsibleContent {
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.collapsibleContent.collapsed {
+  max-height: 0;
+  opacity: 0;
+}
+
+.collapsibleContent.expanded {
+  max-height: 5000px;
+  opacity: 1;
+}
+
+/* Override container margin when inside collapsible */
+.collapsibleContent .container {
+  margin: 0;
+  padding-top: 1.5rem;
+}
+
+/* ===================================
    PREFERENCE-BASED MEDIA QUERIES
    =================================== */
 
@@ -393,5 +501,33 @@
 
   .progressBar {
     transition: none;
+  }
+
+  .toggleButton,
+  .toggleIcon,
+  .collapsibleContent {
+    transition: none;
+  }
+}
+
+/* Mobile responsive for collapsible */
+@media (max-width: 768px) {
+  .toggleButton {
+    padding: 0.65rem 1rem;
+  }
+
+  .toggleTitle {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .toggleButton {
+    padding: 0.6rem 0.875rem;
+    width: 90%;
+  }
+
+  .toggleTitle {
+    font-size: 0.8rem;
   }
 }
