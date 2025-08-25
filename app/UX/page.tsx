@@ -13,6 +13,7 @@ import TextSkewedux from "../../src/components/Text/TextSkewedux/TextSkewedux";
 import Gallery from "../../src/components/Cards/Gallery/Gallery";
 import TheHeadingUX from "../../src/components/Text/TheHeadingUX/TheHeadingUX";
 import PDFDownload from "../../src/components/PDFDownload/PDFDownload";
+import Timeline from "../../src/components/Text/Timeline/Timeline";
 
 const UX = React.memo(function UX() {
   useScrollToHash();
@@ -21,6 +22,10 @@ const UX = React.memo(function UX() {
     <div className="ux-page">
       <div id="svg-ux-comp">
         <SVGUXComp />
+      </div>
+
+      <div id="timeline">
+        <Timeline />
       </div>
 
       {/* <div id="slider-ux-framework">
