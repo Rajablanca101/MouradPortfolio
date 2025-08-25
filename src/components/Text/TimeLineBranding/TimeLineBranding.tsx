@@ -226,7 +226,7 @@ export default function TimeLineBranding() {
         aria-expanded={isExpanded}
         aria-controls="timeline-content"
       >
-        <h2 className={styles.toggleTitle}>Browse The Branding process</h2>
+        <h2 className={styles.toggleTitle}>Discover The Branding process</h2>
         <span
           className={`${styles.toggleIcon} ${
             isExpanded ? styles.expanded : ""
