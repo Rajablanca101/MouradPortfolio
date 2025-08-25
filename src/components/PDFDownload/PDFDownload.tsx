@@ -1,11 +1,11 @@
-import React from 'react';
-import styles from './PDFDownload.module.css';
+import React from "react";
+import styles from "./PDFDownload.module.css";
 
 const PDFDownload: React.FC = () => {
   const handleDownload = () => {
-    const link = document.createElement('a');
-    link.href = '/UXFramework.pdf';
-    link.download = 'UXFramework.pdf';
+    const link = document.createElement("a");
+    link.href = "/UXFramework.pdf";
+    link.download = "UXFramework.pdf";
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -13,12 +13,27 @@ const PDFDownload: React.FC = () => {
 
   return (
     <div className={styles.container}>
-      <button 
+      <button
         className={styles.downloadButton}
         onClick={handleDownload}
         type="button"
       >
-        Download my UX Framework 101
+        <svg
+          className={styles.downloadIcon}
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7,10 12,15 17,10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        <span className={styles.lightText}>Download my</span> UX-Framework-101
       </button>
     </div>
   );

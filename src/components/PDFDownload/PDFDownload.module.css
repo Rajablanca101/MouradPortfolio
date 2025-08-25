@@ -1,7 +1,7 @@
 .container {
   width: 80%;
   max-width: 1200px;
-  margin: 3rem auto;
+  margin: 3rem auto 11rem auto;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -31,6 +31,15 @@
   letter-spacing: 0.02rem;
   text-transform: uppercase;
   min-width: 180px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.downloadIcon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
 }
 
 .downloadButton:hover {
@@ -74,6 +83,10 @@ body.dark-mode .downloadButton:focus-visible::after,
     font-size: 0.85rem;
     min-width: 160px;
   }
+}
+
+.lightText {
+  color: lightgray;
 }
 
 /* Phone styles */
