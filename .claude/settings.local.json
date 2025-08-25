@@ -22,7 +22,8 @@
       "Bash(git restore:*)",
       "Bash(mv:*)",
       "Bash(find:*)",
-      "Bash(mkdir:*)"
+      "Bash(mkdir:*)",
+      "Bash(move \"src/components/PDFDownload/UXFramework.pdf\" \"public/UXFramework.pdf\")"
     ],
     "deny": []
   }
