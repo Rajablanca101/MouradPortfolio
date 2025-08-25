@@ -30,7 +30,7 @@ export default function TimeLineBranding() {
         step: 1,
         date: "PHASE 1",
         title: "Define Brand Strategy",
-        company: "Focus: Visual | Verbal | Experiential",
+        company: "Focus: Purpose | Values | Audience",
         description:
           "Clarify why the brand exists, what it stands for, and whom it serves.",
       },
