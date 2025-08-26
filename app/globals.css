@@ -286,10 +286,46 @@ body.dark-mode .paragraph {
   outline: none;
 }
 
-/* Universal bottom-border focus style ONLY for keyboard navigation (focus-visible) */
+/* Universal glowing focus style ONLY for keyboard navigation (focus-visible) */
 *:focus-visible {
   outline: none;
+  border: 2px solid #2563eb !important;
+  border-radius: 4px;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1), 
+              0 0 20px rgba(37, 99, 235, 0.4), 
+              0 0 40px rgba(37, 99, 235, 0.2), 
+              inset 0 0 15px rgba(37, 99, 235, 0.1);
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+/* Remove pseudo-element focus styles since we're using glowing borders */
+*:focus-visible::after {
+  display: none;
+}
+
+/* Skip buttons keep the old bottom border style */
+.skip-link:focus-visible,
+.skipContent:focus-visible,
+[class*="skip"]:focus-visible {
+  border: none !important; /* Remove the full border */
   position: relative;
+}
+
+/* Create bottom border using pseudo-element for skip buttons only */
+.skip-link:focus-visible::after,
+.skipContent:focus-visible::after,
+[class*="skip"]:focus-visible::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #1d45c7;
+  animation: focusSlideIn 0.3s ease-out;
+  pointer-events: none;
+  z-index: 9999;
+  display: block !important; /* Override the global display: none */
 }
 
 /* Remove focus styles from arrow navigation buttons */
@@ -303,30 +339,6 @@ button[class*="right"]:focus-visible::after {
   display: none;
 }
 
-/* Special elements that need adjusted positioning */
-object:focus-visible::after,
-embed:focus-visible::after,
-iframe:focus-visible::after,
-img:focus-visible::after {
-  bottom: -4px; /* 4px gap for media elements */
-  height: 3px; /* Slightly thicker for better visibility */
-}
-
-/* ============================================================================ */
-/* Create bottom border using pseudo-element - ONLY for keyboard focus */
-*:focus-visible::after {
-  content: "";
-  position: absolute;
-  bottom: -6px;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: #1d45c7;
-  animation: focusSlideIn 0.3s ease-out;
-  pointer-events: none;
-  z-index: 9999;
-}
-
 /* CRITICAL: Remove focus effects for mouse clicks - only show for keyboard navigation */
 *:focus:not(:focus-visible) {
   outline: none;
@@ -336,21 +348,29 @@ img:focus-visible::after {
   display: none;
 }
 
-/* Dark mode focus states */
-body.dark-mode *:focus-visible::after,
-.darkMode *:focus-visible::after,
-[class*="darkMode"] *:focus-visible::after {
-  background: #6172f8;
+/* Dark mode focus states for glowing borders */
+body.dark-mode *:focus-visible,
+.darkMode *:focus-visible,
+[class*="darkMode"] *:focus-visible {
+  border: 2px solid #03eeff !important;
+  box-shadow: 0 0 0 4px rgba(3, 238, 255, 0.1), 
+              0 0 20px rgba(3, 238, 255, 0.4), 
+              0 0 40px rgba(3, 238, 255, 0.2), 
+              inset 0 0 15px rgba(3, 238, 255, 0.1);
+  animation: glowPulseDark 2s ease-in-out infinite;
 }
 
-/* Buttons and interactive elements - adjust positioning */
-button:focus-visible::after,
-a:focus-visible::after,
-[role="button"]:focus-visible::after,
-[role="switch"]:focus-visible::after,
-label:focus-visible::after,
-[tabindex]:focus-visible::after {
-  bottom: -4px; /* Slightly less gap for buttons/links for visual balance */
+/* Dark mode focus states for skip buttons (pseudo-element) */
+body.dark-mode .skip-link:focus-visible::after,
+body.dark-mode .skipContent:focus-visible::after,
+body.dark-mode [class*="skip"]:focus-visible::after,
+.darkMode .skip-link:focus-visible::after,
+.darkMode .skipContent:focus-visible::after,
+.darkMode [class*="skip"]:focus-visible::after,
+[class*="darkMode"] .skip-link:focus-visible::after,
+[class*="darkMode"] .skipContent:focus-visible::after,
+[class*="darkMode"] [class*="skip"]:focus-visible::after {
+  background: #6172f8;
 }
 
 /* Special handling for toggle button - full border instead of bottom border */
@@ -367,16 +387,34 @@ label:focus-visible::after,
   display: none !important;
 }
 
-/* Input and textarea focus - use gradient */
+/* Input and textarea focus - use glowing style consistent with other elements */
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: none;
-  border-bottom: 2px solid transparent !important;
-  background-image: linear-gradient(90deg, #9796fb 0%, #3c64e7 100%);
-  background-repeat: no-repeat;
-  background-size: 100% 2px;
-  background-position: 0 100%;
+  outline: none !important;
+  border: 2px solid #2563eb !important;
+  border-radius: 4px !important;
+  background-image: none !important;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1), 
+              0 0 20px rgba(37, 99, 235, 0.4), 
+              0 0 40px rgba(37, 99, 235, 0.2), 
+              inset 0 0 15px rgba(37, 99, 235, 0.1);
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+/* Dark mode for inputs */
+body.dark-mode input:focus-visible,
+body.dark-mode textarea:focus-visible,
+body.dark-mode select:focus-visible,
+.darkMode input:focus-visible,
+.darkMode textarea:focus-visible,
+.darkMode select:focus-visible {
+  border: 2px solid #03eeff !important;
+  box-shadow: 0 0 0 4px rgba(3, 238, 255, 0.1), 
+              0 0 20px rgba(3, 238, 255, 0.4), 
+              0 0 40px rgba(3, 238, 255, 0.2), 
+              inset 0 0 15px rgba(3, 238, 255, 0.1);
+  animation: glowPulseDark 2s ease-in-out infinite;
 }
 
 input:focus-visible::after,
@@ -398,6 +436,35 @@ select:focus-visible::after {
     opacity: 1;
     left: 0;
     transform: translateX(0);
+  }
+}
+
+/* Glow animations for focus states */
+@keyframes glowPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1),
+      0 0 20px rgba(37, 99, 235, 0.4), 0 0 40px rgba(37, 99, 235, 0.2),
+      inset 0 0 15px rgba(37, 99, 235, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.15),
+      0 0 30px rgba(37, 99, 235, 0.6), 0 0 50px rgba(37, 99, 235, 0.3),
+      inset 0 0 20px rgba(37, 99, 235, 0.15);
+  }
+}
+
+@keyframes glowPulseDark {
+  0%,
+  100% {
+    box-shadow: 0 0 0 4px rgba(3, 238, 255, 0.1),
+      0 0 20px rgba(3, 238, 255, 0.4), 0 0 40px rgba(3, 238, 255, 0.2),
+      inset 0 0 15px rgba(3, 238, 255, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(3, 238, 255, 0.15),
+      0 0 30px rgba(3, 238, 255, 0.6), 0 0 50px rgba(3, 238, 255, 0.3),
+      inset 0 0 20px rgba(3, 238, 255, 0.15);
   }
 }
 

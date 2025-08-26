@@ -5,6 +5,7 @@ import {
 } from "../../../contexts/AnimationContext";
 import { useDarkMode } from "../../Hooks/useDarkMode";
 import styles from "./Testimonials.module.css";
+import SkipButton from "../../UI/SkipButton/SkipButton";
 
 // Custom SVG icons
 const ChevronLeft = () => (
@@ -99,7 +100,6 @@ const TestimonialSlider = React.memo(function TestimonialSlider(): JSX.Element {
   // WCAG FIXES: CRITICAL WCAG FIX - Added refs for focus management
   const containerRef = useRef<HTMLDivElement>(null);
   const liveRegionRef = useRef<HTMLDivElement>(null);
-  const skipToDataSourcesRef = useRef<HTMLAnchorElement>(null);
 
   useAnimation();
 
@@ -120,20 +120,14 @@ const TestimonialSlider = React.memo(function TestimonialSlider(): JSX.Element {
           // Add a class to maintain the glow effect
           containerRef.current.classList.add(styles.maintainGlow);
         }
-        // Then focus the skip link after a longer delay
+        // Remove the glow class after a delay
         setTimeout(() => {
-          if (skipToDataSourcesRef.current) {
-            skipToDataSourcesRef.current.focus();
+          if (containerRef.current) {
+            containerRef.current.classList.remove(
+              styles.maintainGlow
+            );
           }
-          // Remove the glow class after an even longer delay
-          setTimeout(() => {
-            if (containerRef.current) {
-              containerRef.current.classList.remove(
-                styles.maintainGlow
-              );
-            }
-          }, 2000); // Keep glow for 2 more seconds after skip link is focused
-        }, 1500); // Wait 1.5 seconds before moving focus to skip link
+        }, 3500); // Keep glow for 3.5 seconds total
       }, 100);
     };
 
@@ -226,8 +220,8 @@ const TestimonialSlider = React.memo(function TestimonialSlider(): JSX.Element {
     }
   }, [currentIndex]);
 
-  // Handle skip to data sources - updated to match Header style
-  const handleSkipToDataSources = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  // Handle skip to footer - updated to match Header style
+  const handleSkipToFooter = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
 
     // Hide the skip link by blurring it
@@ -235,31 +229,15 @@ const TestimonialSlider = React.memo(function TestimonialSlider(): JSX.Element {
       e.target.blur();
     }
 
-    const dataSourcesSection = document.getElementById(
-      "data-sources-section"
-    );
-    if (dataSourcesSection) {
-      dataSourcesSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    const footerSection = document.querySelector('footer');
+    if (footerSection) {
+      footerSection.scrollIntoView({ behavior: "smooth", block: "start" });
 
-      // After scrolling, focus on the data sources toggle button to trigger glow
+      // After scrolling, focus on the footer
       setTimeout(() => {
-        // Focus the toggle button first to show glow
-        const dataSourcesToggle = document.getElementById(
-          "sources-heading"
-        );
-        if (dataSourcesToggle instanceof HTMLElement) {
-          dataSourcesToggle.focus();
+        if (footerSection instanceof HTMLElement) {
+          footerSection.focus();
         }
-
-        // Then focus the skip link after a delay
-        setTimeout(() => {
-          const dataSourcesSkipLink = document.getElementById(
-            "data-sources-skip-link"
-          );
-          if (dataSourcesSkipLink instanceof HTMLElement) {
-            dataSourcesSkipLink.focus();
-          }
-        }, 1500); // Delay to show glow effect
       }, 500); // Delay to allow smooth scroll to complete
     }
   };
@@ -271,16 +249,14 @@ const TestimonialSlider = React.memo(function TestimonialSlider(): JSX.Element {
       aria-labelledby="testimonials-heading"
       data-theme={isDarkMode ? "dark" : "light"}
     >
-      {/* WCAG FIXES: Skip to data sources link - only visible on focus */}
-      <a
-        ref={skipToDataSourcesRef}
-        href="#data-sources-section"
-        className={styles.skipContent}
-        onClick={handleSkipToDataSources}
+      {/* WCAG FIXES: Skip to footer link - only visible on focus */}
+      <SkipButton
+        href="footer"
+        onClick={handleSkipToFooter}
         id="testimonials-skip-link"
       >
-        Skip to data sources
-      </a>
+        Skip to Footer
+      </SkipButton>
 
       {/* WCAG FIXES: CRITICAL WCAG FIX - Added heading for semantic structure */}
       <h2

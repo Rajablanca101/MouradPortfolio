@@ -11,68 +11,9 @@
   border: 0;
 }
 
-/* Skip link styling - Matching Header style */
-.skipContent {
-  position: fixed !important; /* Changed to fixed like Header */
-  left: -9999px !important; /* This hides it off-screen */
-  top: 20px !important; /* Position from top of viewport */
-  z-index: 99999 !important; /* Maximum z-index to ensure it's always on top */
-  padding: 12px 20px !important; /* Increased padding like Header */
-  background-color: #000000 !important; /* Black background for contrast */
-  color: #ffffff !important; /* White text color */
-  text-decoration: none !important;
-  border-radius: 4px !important;
-  font-size: 12px !important; /* Larger for better visibility */
-  font-weight: 600 !important; /* Bolder weight */
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
-    Ubuntu, Cantarell, sans-serif !important; /* System font stack */
-  white-space: nowrap !important; /* Prevents text wrapping */
-  transition: none !important; /* Prevents animation when appearing */
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important; /* Added shadow */
-  display: block !important; /* Ensure it's displayed as block */
-  width: auto !important; /* Auto width based on content */
-  height: auto !important; /* Auto height based on content */
-  margin: 0 !important; /* Reset any margins */
-}
+/* Skip button styles now handled by centralized SkipButton component */
 
-/* Show skip link when focused (tab key pressed) */
-.skipContent:focus {
-  left: 5px !important; /* Position close to left edge with small margin */
-  outline-offset: 2px !important;
-}
-
-/* ===========================
-   FOCUS STATES - Matching Header Style
-   =========================== */
-/* *:focus-visible::after {
-  content: "";
-  position: absolute;
-  bottom: -6px;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: #1d45c7;
-  animation: focusSlideIn 0.3s ease-out;
-  pointer-events: none;
-  z-index: 9999;
-} */
-
-/* Dark mode focus states */
-/* body.dark-mode *:focus-visible::after,
-.darkMode *:focus-visible::after,
-[class*="darkMode"] *:focus-visible::after {
-  background: #ff00bb;
-} */
-
-/* Buttons and interactive elements - adjust positioning */
-.testimonials button:focus-visible::after,
-.testimonials a:focus-visible::after,
-.testimonials [role="button"]:focus-visible::after,
-.testimonials [role="switch"]:focus-visible::after,
-.testimonials label:focus-visible::after,
-.testimonials [tabindex]:focus-visible::after {
-  bottom: -4px; /* Slightly less gap for buttons/links for visual balance */
-}
+/* Focus styles moved to globals.css */
 
 .footerContent {
   display: flex;
@@ -111,24 +52,7 @@
   border: none;
 }
 
-/* WCAG FIXES: CRITICAL WCAG FIX - Enhanced focus styles with border */
-.testimonialContainer:focus-visible {
-  outline: none !important;
-  border-left: 6px solid #2563eb !important;
-  border-top: 2px solid #2563eb !important;
-  border-right: 2px solid #2563eb !important;
-  border-bottom: 2px solid #2563eb !important;
-  border-radius: 0.5rem !important;
-}
-
-.testimonialSlider[data-theme="dark"] .testimonialContainer:focus-visible {
-  outline: none !important;
-  border-left: 6px solid #2563eb !important;
-  border-top: 2px solid #2563eb !important;
-  border-right: 2px solid #2563eb !important;
-  border-bottom: 2px solid #2563eb !important;
-  border-radius: 0.5rem !important;
-}
+/* Focus styles moved to globals.css */
 
 /* Hover effects */
 .testimonialContainer:hover {
@@ -285,16 +209,7 @@
   cursor: not-allowed;
 }
 
-/* WCAG FIXES: CRITICAL WCAG FIX - Enhanced focus styles for navigation buttons */
-.testimonialNav button:focus-visible {
-  outline: 2px solid #2563eb;
-  outline-offset: 2px;
-}
-
-.testimonialSlider[data-theme="dark"] .testimonialNav button:focus-visible {
-  outline: 2px solid #03eeff;
-  outline-offset: 2px;
-}
+/* Focus styles moved to globals.css */
 
 .testimonialNav button:hover:not(:disabled) {
   transform: scale(1.05);
@@ -346,25 +261,16 @@
   cursor: not-allowed;
 }
 
-/* WCAG FIXES: CRITICAL WCAG FIX - Enhanced focus styles for dots */
-.testimonialDot:focus-visible {
-  outline: 2px solid #2563eb;
-  outline-offset: 2px;
-}
-
-.testimonialSlider[data-theme="dark"] .testimonialDot:focus-visible {
-  outline: 2px solid #03eeff;
-  outline-offset: 2px;
-}
+/* Focus styles moved to globals.css */
 
 .testimonialDot.active {
-  background-color: #2563eb;
-  box-shadow: 0 0 8px rgba(37, 99, 235, 0.5);
+  background-color: #1d45c7;
+  box-shadow: 0 0 8px rgba(29, 69, 199, 0.5);
 }
 
 .testimonialSlider[data-theme="dark"] .testimonialDot.active {
-  background-color: #60a5fa;
-  box-shadow: 0 0 8px rgba(96, 165, 250, 0.5);
+  background-color: #ff00bb;
+  box-shadow: 0 0 8px rgba(255, 0, 187, 0.5);
   opacity: 1; /* Full opacity for active dot */
 }
 
@@ -402,72 +308,9 @@
   }
 }
 
-@keyframes focusSlideIn {
-  from {
-    width: 0;
-    opacity: 0;
-  }
-  to {
-    width: 100%;
-    opacity: 1;
-  }
-}
+/* Focus styles moved to globals.css */
 
-@keyframes glowPulse {
-  0%,
-  100% {
-    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1),
-      0 0 20px rgba(37, 99, 235, 0.4), 0 0 40px rgba(37, 99, 235, 0.2),
-      inset 0 0 15px rgba(37, 99, 235, 0.1);
-  }
-  50% {
-    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2),
-      0 0 30px rgba(37, 99, 235, 0.6), 0 0 50px rgba(37, 99, 235, 0.3),
-      inset 0 0 20px rgba(37, 99, 235, 0.15);
-  }
-}
-
-@keyframes glowPulseDark {
-  0%,
-  100% {
-    box-shadow: 0 0 0 4px rgba(3, 238, 255, 0.1),
-      0 0 20px rgba(3, 238, 255, 0.4), 0 0 40px rgba(3, 238, 255, 0.2),
-      inset 0 0 15px rgba(3, 238, 255, 0.1);
-  }
-  50% {
-    box-shadow: 0 0 0 4px rgba(3, 238, 255, 0.2),
-      0 0 30px rgba(3, 238, 255, 0.6), 0 0 50px rgba(3, 238, 255, 0.3),
-      inset 0 0 20px rgba(3, 238, 255, 0.15);
-  }
-}
-
-@keyframes glowPulse {
-  0%,
-  100% {
-    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1),
-      0 0 20px rgba(37, 99, 235, 0.4), 0 0 40px rgba(37, 99, 235, 0.2),
-      inset 0 0 15px rgba(37, 99, 235, 0.1);
-  }
-  50% {
-    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2),
-      0 0 30px rgba(37, 99, 235, 0.6), 0 0 50px rgba(37, 99, 235, 0.3),
-      inset 0 0 20px rgba(37, 99, 235, 0.15);
-  }
-}
-
-@keyframes glowPulseDark {
-  0%,
-  100% {
-    box-shadow: 0 0 0 4px rgba(3, 238, 255, 0.1),
-      0 0 20px rgba(3, 238, 255, 0.4), 0 0 40px rgba(3, 238, 255, 0.2),
-      inset 0 0 15px rgba(3, 238, 255, 0.1);
-  }
-  50% {
-    box-shadow: 0 0 0 4px rgba(3, 238, 255, 0.2),
-      0 0 30px rgba(3, 238, 255, 0.6), 0 0 50px rgba(3, 238, 255, 0.3),
-      inset 0 0 20px rgba(3, 238, 255, 0.15);
-  }
-}
+/* Glow animations removed - using global ones from app/globals.css */
 
 /* Accessibility - High Contrast Mode */
 @media (prefers-contrast: high) {
@@ -564,58 +407,4 @@
   }
 }
 
-/* ===================================
-   FOCUS STATES - TESTIMONIAL COMPONENTS
-   =================================== */
-
-/* Testimonial navigation arrows - circular focus like toggle button */
-.testimonials .testimonialNav button:focus-visible,
-.testimonials [class*="testimonialNav"] button:focus-visible {
-  outline: 2px solid #667eea !important;
-  outline-offset: 3px !important;
-  border-radius: 50% !important;
-}
-
-/* Remove the bottom border for nav arrows since they get circular focus */
-.testimonials .testimonialNav button:focus-visible::after,
-.testimonials [class*="testimonialNav"] button:focus-visible::after {
-  display: none !important;
-}
-
-/* Dark mode for testimonial nav button focus */
-.testimonials body.dark-mode .testimonialNav button:focus-visible,
-.testimonials body.dark-mode [class*="testimonialNav"] button:focus-visible,
-.testimonials .darkMode .testimonialNav button:focus-visible,
-.testimonials .darkMode [class*="testimonialNav"] button:focus-visible,
-.testimonials [class*="darkMode"] .testimonialNav button:focus-visible,
-.testimonials
-  [class*="darkMode"]
-  [class*="testimonialNav"]
-  button:focus-visible {
-  outline-color: #9f7aea !important;
-}
-
-/* Testimonial dots - keep bottom border */
-.testimonialSlider .testimonialDot:focus-visible,
-.testimonialSlider [class*="testimonialDot"]:focus-visible {
-  outline: none !important;
-  box-shadow: none !important;
-}
-
-.testimonialSlider .testimonialDot:focus-visible::after,
-.testimonialSlider [class*="testimonialDot"]:focus-visible::after {
-  bottom: -4px;
-  display: block !important;
-}
-
-/* Testimonial container - border glow for keyboard navigation */
-.testimonialSlider .testimonialContainer:focus-visible,
-.testimonialSlider [class*="testimonialContainer"]:focus-visible {
-  outline: none !important;
-  box-shadow: none !important;
-}
-
-.testimonialSlider .testimonialContainer:focus-visible::after,
-.testimonialSlider [class*="testimonialContainer"]:focus-visible::after {
-  display: none !important;
-}
+/* Focus styles moved to globals.css */

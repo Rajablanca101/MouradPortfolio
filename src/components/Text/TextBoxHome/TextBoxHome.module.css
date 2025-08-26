@@ -1,27 +1,4 @@
-/* WCAG FIXES: CRITICAL WCAG FIX - Skip link for keyboard navigation (WCAG 2.4.1) */
-.skipContent {
-  position: absolute;
-  left: -9999px; /* This hides it off-screen */
-  top: -100px !important; /* This positions it 100px above the footer */
-  z-index: 999;
-  padding: 8px 16px;
-  background-color: #0b0e36;
-  color: rgb(136, 136, 136); /* Light gray color */
-  text-decoration: none;
-
-  border-radius: 4px;
-  font-size: 14px;
-  font-weight: 500;
-  white-space: nowrap; /* Prevents text wrapping */
-  transition: none; /* Prevents animation when appearing */
-}
-
-/* Show skip link when focused (tab key pressed) */
-.skipContent:focus {
-  left: 10px; /* This brings it back on-screen when focused */
-
-  outline-offset: 2px;
-}
+/* Skip button styles now handled by centralized SkipButton component */
 
 /* Container */
 .boxAnimated {
@@ -38,11 +15,7 @@
   isolation: isolate;
 }
 
-/* WCAG FIXES: CRITICAL WCAG FIX - Added focus styles for main content when programmatically focused (WCAG 2.4.3) */
-.boxAnimated:focus {
-  outline: 2px solid #005fcc;
-  outline-offset: 2px;
-}
+/* Focus styles moved to globals.css */
 
 /* Disable animation for users who prefer reduced motion - WCAG 2.3.3 */
 

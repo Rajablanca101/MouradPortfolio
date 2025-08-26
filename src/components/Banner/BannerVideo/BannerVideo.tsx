@@ -308,7 +308,6 @@ const BannerVideo = () => {
 
   // Added refs for focus management - matching Testimonials pattern
   const containerRef = useRef(null);
-  const skipToDataSourcesRef = useRef(null);
   const isInitialLoad = useRef(true);
 
   // Extract video ID from transcript data
@@ -333,20 +332,14 @@ const BannerVideo = () => {
           // Add a class to maintain the glow effect
           (containerRef.current as any).classList.add(styles.maintainGlow);
         }
-        // Then focus the skip link after a longer delay
+        // Remove the glow class after a delay
         setTimeout(() => {
-          if (skipToDataSourcesRef.current) {
-            (skipToDataSourcesRef.current as HTMLElement).focus();
+          if (containerRef.current) {
+            (containerRef.current as any).classList.remove(
+              styles.maintainGlow
+            );
           }
-          // Remove the glow class after an even longer delay
-          setTimeout(() => {
-            if (containerRef.current) {
-              (containerRef.current as any).classList.remove(
-                styles.maintainGlow
-              );
-            }
-          }, 2000); // Keep glow for 2 more seconds after skip link is focused
-        }, 1500); // Wait 1.5 seconds before moving focus to skip link
+        }, 2000); // Keep glow for 2 seconds
       }, 100);
     };
 
@@ -404,13 +397,7 @@ const BannerVideo = () => {
         break;
       case "Enter":
       case " ":
-        // If focused on container, move to skip link
-        if (document.activeElement === containerRef.current) {
-          event.preventDefault();
-          if (skipToDataSourcesRef.current) {
-            (skipToDataSourcesRef.current as HTMLElement).focus();
-          }
-        }
+        // Allow default behavior for space and enter
         break;
     }
   };
@@ -443,40 +430,6 @@ const BannerVideo = () => {
     ));
   };
 
-  // Handle skip to data sources - matching Testimonials style
-  const handleSkipToDataSources = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-
-    // Hide the skip link by blurring it
-    (e.target as any)?.blur();
-
-    const dataSourcesSection = document.getElementById("data-sources-section");
-    if (dataSourcesSection) {
-      // Add a marker to indicate we're navigating internally
-      dataSourcesSection.setAttribute("data-navigated-to", "true");
-
-      dataSourcesSection.scrollIntoView({ behavior: "smooth", block: "start" });
-
-      // After scrolling, focus on the data sources section to trigger glow
-      setTimeout(() => {
-        // Focus the section heading first to show glow
-        const dataSourcesHeading = document.getElementById("sources-heading");
-        if (dataSourcesHeading) {
-          dataSourcesHeading.focus();
-        }
-
-        // Then focus the skip link after a delay
-        setTimeout(() => {
-          const dataSourcesSkipLink = document.getElementById(
-            "data-sources-skip-link"
-          );
-          if (dataSourcesSkipLink) {
-            dataSourcesSkipLink.focus();
-          }
-        }, 1500); // Delay to show glow effect
-      }, 500); // Delay to allow smooth scroll to complete
-    }
-  };
 
   return (
     <section
@@ -484,42 +437,6 @@ const BannerVideo = () => {
       aria-labelledby="video-heading"
       data-theme={isDarkMode ? "dark" : "light"}
     >
-      {/* Skip to data sources link - only visible on focus */}
-      <a
-        ref={skipToDataSourcesRef}
-        href="#data-sources-section"
-        className={styles.skipContent}
-        onClick={handleSkipToDataSources}
-        id="video-skip-link"
-        onFocus={(e) => {
-          // Check if focus came from keyboard navigation (not initial load)
-          if (
-            e.target &&
-            (e.target as unknown as HTMLElement).matches &&
-            (e.target as unknown as HTMLElement).matches(":focus-visible")
-          ) {
-            // Trigger the glow effect on the container when skip link receives focus
-            if (
-              containerRef.current &&
-              !(containerRef.current as any).classList.contains(
-                styles.maintainGlow
-              )
-            ) {
-              (containerRef.current as any).classList.add(styles.maintainGlow);
-              // Remove glow after a delay
-              setTimeout(() => {
-                if (containerRef.current) {
-                  (containerRef.current as any).classList.remove(
-                    styles.maintainGlow
-                  );
-                }
-              }, 3500);
-            }
-          }
-        }}
-      >
-        Skip to data sources
-      </a>
 
       {/* Hidden heading for semantic structure and focus management */}
       <h2 id="video-heading" className={styles.visuallyHidden} tabIndex={-1}>

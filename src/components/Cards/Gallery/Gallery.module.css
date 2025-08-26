@@ -13,50 +13,9 @@
   border: 0;
 }
 
-/* Skip link styling - Matching Header style */
-.skipLink {
-  position: fixed !important; /* Changed to fixed like Header */
-  left: -9999px !important; /* This hides it off-screen */
-  top: 20px !important; /* Position from top of viewport */
-  z-index: 99999 !important; /* Maximum z-index to ensure it's always on top */
-  padding: 12px 20px !important; /* Increased padding like Header */
-  background-color: #000000 !important; /* Black background for contrast */
-  color: #ffffff !important; /* White text color */
-  text-decoration: none !important;
-  border-radius: 4px !important;
-  font-size: 12px !important; /* Larger for better visibility */
-  font-weight: 600 !important; /* Bolder weight */
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
-    Ubuntu, Cantarell, sans-serif !important; /* System font stack */
-  white-space: nowrap !important; /* Prevents text wrapping */
-  transition: none !important; /* Prevents animation when appearing */
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important; /* Added shadow */
-  display: block !important; /* Ensure it's displayed as block */
-  width: auto !important; /* Auto width based on content */
-  height: auto !important; /* Auto height based on content */
-  margin: 0 !important; /* Reset any margins */
-}
+/* Skip content styles moved to globals.css */
 
-/* Show skip link when focused */
-.skipLink:focus {
-  left: 5px !important; /* Position close to left edge with small margin */
-  outline-offset: 2px !important;
-}
-
-/* Remove focus effects for mouse clicks - scoped to gallery */
-.Gallery :focus:not(:focus-visible)::after {
-  display: none !important;
-}
-
-/* Buttons and interactive elements - adjust positioning - scoped to gallery */
-.Gallery button:focus-visible::after,
-.Gallery a:focus-visible::after,
-.Gallery [role="button"]:focus-visible::after,
-.Gallery [role="switch"]:focus-visible::after,
-.Gallery label:focus-visible::after,
-.Gallery [tabindex]:focus-visible::after {
-  bottom: -4px; /* Slightly less gap for buttons/links for visual balance */
-}
+/* Focus styles moved to globals.css */
 
 .modalTitle {
   position: absolute;
@@ -89,25 +48,7 @@
   outline: none;
 }
 
-/* Remove focus effects for mouse clicks on gallery */
-.galleryFocusable:focus:not(:focus-visible),
-.Gallery:focus:not(:focus-visible) {
-  outline: none !important;
-  border: none !important;
-  box-shadow: none !important;
-  animation: none !important;
-}
-
-/* When gallery section receives focus programmatically - ONLY for keyboard navigation */
-.galleryFocusable:focus-visible,
-.Gallery:focus-visible {
-  outline: none;
-  border: 2px solid #2563eb !important;
-  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1), 0 0 20px rgba(37, 99, 235, 0.4),
-    0 0 40px rgba(37, 99, 235, 0.2), inset 0 0 15px rgba(37, 99, 235, 0.1) !important;
-  animation: glowPulse 2s ease-in-out infinite !important;
-  border-radius: 0.5rem;
-}
+/* Focus styles moved to globals.css */
 
 /* ===========================
    PORTFOLIO TABS
@@ -137,12 +78,7 @@
   color: #e0e0e0;
 }
 
-/* Remove focus effects for mouse clicks on portfolio tabs */
-.portfolioTabs button:focus:not(:focus-visible) {
-  outline: none !important;
-  border-color: transparent !important;
-  box-shadow: none !important;
-}
+/* Focus styles moved to globals.css */
 
 .portfolioTabs button:hover {
   color: #333;
@@ -212,12 +148,7 @@
   min-height: 160px;
 }
 
-/* Remove focus effects for mouse clicks on gallery items */
-.galleryItem:focus:not(:focus-visible) {
-  outline: none !important;
-  border-color: transparent !important;
-  box-shadow: 4px 4px 10px rgba(107, 104, 104, 0.35) !important; /* Keep original shadow */
-}
+/* Focus styles moved to globals.css */
 
 .galleryItem:hover {
   border-color: #ccc;
@@ -471,12 +402,7 @@
   z-index: 10;
 }
 
-/* Remove focus effects for mouse clicks on close button */
-.closeButton:focus:not(:focus-visible) {
-  outline: none !important;
-  background: rgba(0, 0, 0, 0.5) !important; /* Keep original background */
-  transform: none !important;
-}
+/* Focus styles moved to globals.css */
 
 .closeButton:hover {
   background: rgba(0, 0, 0, 0.7);
@@ -497,34 +423,7 @@
 /* ===========================
    ANIMATIONS
    =========================== */
-@keyframes focusSlideIn {
-  from {
-    width: 0;
-    opacity: 0;
-  }
-  to {
-    width: 100%;
-    opacity: 1;
-  }
-}
-
-@keyframes glowPulse {
-  0% {
-    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1),
-      0 0 20px rgba(37, 99, 235, 0.4), 0 0 40px rgba(37, 99, 235, 0.2),
-      inset 0 0 15px rgba(37, 99, 235, 0.1);
-  }
-  50% {
-    box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.15),
-      0 0 30px rgba(37, 99, 235, 0.6), 0 0 60px rgba(37, 99, 235, 0.3),
-      inset 0 0 20px rgba(37, 99, 235, 0.15);
-  }
-  100% {
-    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1),
-      0 0 20px rgba(37, 99, 235, 0.4), 0 0 40px rgba(37, 99, 235, 0.2),
-      inset 0 0 15px rgba(37, 99, 235, 0.1);
-  }
-}
+/* Focus styles moved to globals.css */
 
 /* ===========================
    RESPONSIVE DESIGN
@@ -594,55 +493,4 @@
   }
 }
 
-/* ===================================
-   FOCUS STATES - GALLERY COMPONENTS
-   =================================== */
-
-/* Gallery items - bottom border style */
-.galleryItem:focus {
-  outline: none !important;
-}
-
-.galleryItem:focus-visible {
-  outline: none !important;
-}
-
-.galleryItem:focus-visible::after {
-  bottom: -6px !important;
-  display: block !important;
-}
-
-/* Modal close button - circular focus like other round buttons */
-.closeButton:focus {
-  outline: none !important;
-}
-
-.closeButton:focus-visible {
-  outline: 2px solid #667eea !important;
-  outline-offset: 3px !important;
-  border-radius: 50% !important;
-}
-
-/* Remove bottom border for close button since it's circular */
-.closeButton:focus-visible::after {
-  display: none !important;
-}
-
-/* Dark mode for close button focus */
-.Gallery.darkMode .closeButton:focus-visible {
-  outline-color: #9f7aea !important;
-}
-
-/* Portfolio tabs - bottom border style */
-.portfolioTabs button:focus {
-  outline: none !important;
-}
-
-.portfolioTabs button:focus-visible {
-  outline: none !important;
-}
-
-.portfolioTabs button:focus-visible::after {
-  bottom: -4px !important;
-  display: block !important;
-}
+/* Focus styles moved to globals.css */

@@ -558,77 +558,7 @@
   color: #2563eb;
 }
 
-/* =====================================================
-   FOCUS STATES - UNIFIED ACROSS ALL COMPONENTS
-   ===================================================== */
-
-/* Primary focus style for interactive elements */
-.container .focusable:focus {
-  outline: 3px solid #3b82f6;
-  outline-offset: 2px;
-}
-
-.container .focusable.lightMode:focus {
-  outline: 3px solid #2563eb;
-  outline-offset: 2px;
-}
-
-/* Focus style for chart cards */
-.container .chartCard:focus {
-  outline: 3px solid #3b82f6;
-  outline-offset: 2px;
-}
-
-.container .chartCard.lightMode:focus {
-  outline: 3px solid #2563eb;
-  outline-offset: 2px;
-}
-
-/* Focus style for stat cards */
-.container .statCard:focus {
-  outline: 3px solid #3b82f6;
-  outline-offset: 2px;
-}
-
-.container .statCard.lightMode:focus {
-  outline: 3px solid #2563eb;
-  outline-offset: 2px;
-}
-
-/* Focus style for buttons and toggles */
-.container .dataSourcesToggle:focus {
-  outline: 3px solid #3b82f6;
-  outline-offset: 2px;
-}
-
-.container .dataSourcesToggle.lightMode:focus {
-  outline: 3px solid #2563eb;
-  outline-offset: 2px;
-}
-
-/* Focus-within for containers */
-.container .focusWithin:focus-within {
-  outline: 3px solid #3b82f6;
-  outline-offset: 2px;
-}
-
-.container .focusWithin.lightMode:focus-within {
-  outline: 3px solid #2563eb;
-  outline-offset: 2px;
-}
-
-/* Round focus for circular elements */
-.container .focusRound:focus-within {
-  outline: 2px solid #3b82f6;
-  outline-offset: 2px;
-  border-radius: 50%;
-}
-
-.container .focusRound.lightMode:focus-within {
-  outline: 2px solid #2563eb;
-  outline-offset: 2px;
-  border-radius: 50%;
-}
+/* Focus styles moved to globals.css */
 
 /* =====================================================
    TOOLTIPS - UNIFIED ACROSS ALL COMPONENTS

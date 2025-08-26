@@ -50,14 +50,7 @@
   background: linear-gradient(135deg, #4e5fb8 0%, #3d4a9e 100%);
 }
 
-.downloadButton:focus-visible {
-  outline: none;
-}
-
-.downloadButton:focus-visible::after {
-  bottom: -6px;
-  background: #1d45c7;
-}
+/* Focus styles moved to globals.css */
 
 /* Dark mode styles */
 body.dark-mode .downloadButton,
@@ -71,10 +64,7 @@ body.dark-mode .downloadButton:hover,
   background: linear-gradient(135deg, #7c89ff 0%, #6276cc 100%);
 }
 
-body.dark-mode .downloadButton:focus-visible::after,
-.darkMode .downloadButton:focus-visible::after {
-  background: #6172f8;
-}
+/* Focus styles moved to globals.css */
 
 /* Tablet styles */
 @media (max-width: 768px) {

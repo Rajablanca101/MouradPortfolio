@@ -19,6 +19,7 @@ const Home = React.memo(function Home() {
 
   return (
     <div id="main" className="home-page">
+
       {/* Critical above-the-fold content */}
       <div id="banner-split-wheel">
         <BannerSplit />
@@ -38,9 +39,7 @@ const Home = React.memo(function Home() {
       </Suspense>
 
       <Suspense fallback={<LoadingSpinner height="400px" message="Loading charts..." />}>
-        <div id="two-comp">
-          <BannerTextChart />
-        </div>
+        <BannerTextChart />
       </Suspense>
 
       <Suspense fallback={<LoadingSpinner height="300px" message="Loading testimonials..." />}>

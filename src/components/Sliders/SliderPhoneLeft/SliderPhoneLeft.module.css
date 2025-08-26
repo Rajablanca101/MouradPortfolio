@@ -17,15 +17,7 @@
   outline: none;
 }
 
-/* Slider glow effect when focused via skip link - applied to parent layout */
-.layout.focusVisible {
-  outline: none;
-  border: 2px solid #2563eb !important;
-  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1), 0 0 20px rgba(37, 99, 235, 0.4),
-    0 0 40px rgba(37, 99, 235, 0.2), inset 0 0 15px rgba(37, 99, 235, 0.1) !important;
-  animation: glowPulse 2s ease-in-out infinite !important;
-  border-radius: 0.5rem;
-}
+/* Focus styles moved to globals.css */
 
 /* Dark mode slider focus glow */
 /* .layout[data-theme="dark"].focusVisible {
@@ -55,35 +47,7 @@
   }
 } */
 
-/* Skip Content Link - matching Header styles */
-.skipContent {
-  position: fixed !important; /* Changed to fixed like Header */
-  left: -9999px !important; /* This hides it off-screen */
-  top: 20px !important; /* Position from top of viewport */
-  z-index: 99999 !important; /* Maximum z-index to ensure it's always on top */
-  padding: 12px 20px !important; /* Increased padding like Header */
-  background-color: #000000 !important; /* Black background for contrast */
-  color: #ffffff !important; /* White text color */
-  text-decoration: none !important;
-  border-radius: 4px !important;
-  font-size: 12px !important; /* Larger for better visibility */
-  font-weight: 600 !important; /* Bolder weight */
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
-    Ubuntu, Cantarell, sans-serif !important; /* System font stack */
-  white-space: nowrap !important; /* Prevents text wrapping */
-  transition: none !important; /* Prevents animation when appearing */
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important; /* Added shadow */
-  display: block !important; /* Ensure it's displayed as block */
-  width: auto !important; /* Auto width based on content */
-  height: auto !important; /* Auto height based on content */
-  margin: 0 !important; /* Reset any margins */
-}
-
-/* Show skip link when focused */
-.skipContent:focus {
-  left: 5px !important; /* Position close to left edge with small margin */
-  outline-offset: 2px !important;
-}
+/* Skip content styles moved to globals.css */
 
 /* ===========================
    FOCUS STATES - Matching Header Style
@@ -108,15 +72,7 @@
   background: #ff00bb;
 } */
 
-/* Buttons and interactive elements - adjust positioning */
-.layout button:focus-visible::after,
-.layout a:focus-visible::after,
-.layout [role="button"]:focus-visible::after,
-.layout [role="switch"]:focus-visible::after,
-.layout label:focus-visible::after,
-.layout [tabindex]:focus-visible::after {
-  bottom: -4px; /* Slightly less gap for buttons/links for visual balance */
-}
+/* Focus styles moved to globals.css */
 
 .sliderSection {
   flex: 0 0 auto;
@@ -422,16 +378,7 @@
 /* ===========================
    ANIMATIONS
    =========================== */
-@keyframes focusSlideIn {
-  from {
-    width: 0;
-    opacity: 0;
-  }
-  to {
-    width: 100%;
-    opacity: 1;
-  }
-}
+/* Focus styles moved to globals.css */
 
 /* Tablet Responsive */
 @media (max-width: 1024px) {
@@ -635,48 +582,4 @@
   }
 }
 
-/* ===================================
-   FOCUS STATES - SLIDER PHONE LEFT COMPONENTS
-   =================================== */
-
-/* SliderPhoneLeft navigation buttons - circular focus like other arrow buttons */
-.layout .navButton:focus,
-.layout [class*="navButton"]:focus {
-  outline: none !important;
-}
-
-.layout .navButton:focus-visible,
-.layout [class*="navButton"]:focus-visible {
-  outline: 2px solid #667eea !important;
-  outline-offset: 3px !important;
-  border-radius: 50% !important;
-}
-
-/* Remove bottom border for nav buttons since they get circular focus */
-.layout .navButton:focus-visible::after,
-.layout [class*="navButton"]:focus-visible::after {
-  display: none !important;
-}
-
-/* Dark mode for SliderPhoneLeft nav button focus */
-.layout[data-theme="dark"] .navButton:focus-visible,
-.layout[data-theme="dark"] [class*="navButton"]:focus-visible {
-  outline-color: #9f7aea !important;
-}
-
-/* SliderPhoneLeft dots - bottom border style */
-.layout .dot:focus,
-.layout [class*="dot"]:focus {
-  outline: none !important;
-}
-
-.layout .dot:focus-visible,
-.layout [class*="dot"]:focus-visible {
-  outline: none !important;
-}
-
-.layout .dot:focus-visible::after,
-.layout [class*="dot"]:focus-visible::after {
-  bottom: -4px !important;
-  display: block !important;
-}
+/* Focus styles moved to globals.css */

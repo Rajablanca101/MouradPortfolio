@@ -10,33 +10,7 @@
   border: 0;
 }
 
-.skipContent {
-  position: fixed !important;
-  left: -9999px !important;
-  top: 20px !important;
-  z-index: 99999 !important;
-  padding: 12px 20px !important;
-  background-color: #000000 !important;
-  color: #ffffff !important;
-  text-decoration: none !important;
-  border-radius: 4px !important;
-  font-size: 12px !important;
-  font-weight: 600 !important;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
-    Ubuntu, Cantarell, sans-serif !important;
-  white-space: nowrap !important;
-  transition: none !important;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important;
-  display: block !important;
-  width: auto !important;
-  height: auto !important;
-  margin: 0 !important;
-}
-
-.skipContent:focus {
-  left: 5px !important;
-  outline-offset: 2px !important;
-}
+/* Skip content styles moved to globals.css */
 
 .componentWrapper {
   display: block;
@@ -47,14 +21,7 @@
   outline: none;
 }
 
-.componentWrapper:focus-visible {
-  outline: none;
-  border: 2px solid #2563eb !important;
-  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1), 0 0 20px rgba(37, 99, 235, 0.4),
-    0 0 40px rgba(37, 99, 235, 0.2), inset 0 0 15px rgba(37, 99, 235, 0.1) !important;
-  animation: glowPulse 2s ease-in-out infinite !important;
-  border-radius: 0.5rem;
-}
+/* Focus styles moved to globals.css */
 
 .imageSlider {
   margin: 0 auto;
@@ -183,10 +150,7 @@
   transform: scale(1.05);
 }
 
-.customArrow:focus-visible {
-  outline: 2px solid #667eea !important;
-  outline-offset: 3px !important;
-}
+/* Focus styles moved to globals.css */
 
 .prevArrow {
   position: absolute;
@@ -260,10 +224,7 @@
   transform: translate(-50%, -50%) scale(1);
 }
 
-.dot:focus-visible {
-  outline: 2px solid rgba(99, 102, 241, 0.5);
-  outline-offset: 4px;
-}
+/* Focus styles moved to globals.css */
 
 .activeDot {
   background-color: rgb(99, 102, 241);
@@ -345,28 +306,9 @@
   box-shadow: 0 0 16px rgba(139, 92, 246, 0.6);
 }
 
-.componentWrapper[data-theme="dark"] .dot:focus-visible {
-  outline-color: rgba(139, 92, 246, 0.6);
-}
+/* Focus styles moved to globals.css */
 
-/* Animations */
-@keyframes glowPulse {
-  0% {
-    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1),
-      0 0 20px rgba(37, 99, 235, 0.4), 0 0 40px rgba(37, 99, 235, 0.2),
-      inset 0 0 15px rgba(37, 99, 235, 0.1);
-  }
-  50% {
-    box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.15),
-      0 0 30px rgba(37, 99, 235, 0.6), 0 0 60px rgba(37, 99, 235, 0.3),
-      inset 0 0 20px rgba(37, 99, 235, 0.15);
-  }
-  100% {
-    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1),
-      0 0 20px rgba(37, 99, 235, 0.4), 0 0 40px rgba(37, 99, 235, 0.2),
-      inset 0 0 15px rgba(37, 99, 235, 0.1);
-  }
-}
+/* Focus styles moved to globals.css */
 
 /* Mobile Styles */
 @media (max-width: 768px) {

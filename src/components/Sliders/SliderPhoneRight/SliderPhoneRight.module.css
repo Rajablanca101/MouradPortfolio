@@ -18,90 +18,11 @@
   outline: none;
 }
 
-/* Remove focus effects for mouse clicks on slider */
-.sliderFocusable:focus:not(:focus-visible),
-.layout:focus:not(:focus-visible) {
-  outline: none !important;
-  border: none !important;
-  box-shadow: none !important;
-  animation: none !important;
-}
+/* Focus styles moved to globals.css */
 
-/* Remove focus effects for mouse clicks on content wrapper */
-.contentWrapper:focus:not(:focus-visible) {
-  outline: none !important;
-  border: none !important;
-  box-shadow: none !important;
-  animation: none !important;
-}
+/* Skip content styles moved to globals.css */
 
-/* Slider glow effect when focused via skip link - ONLY for keyboard navigation */
-.layout.focusVisible,
-.layout:focus-visible,
-.contentWrapper.focusVisible {
-  outline: none;
-  border: 2px solid #2563eb !important;
-  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1), 0 0 20px rgba(37, 99, 235, 0.4),
-    0 0 40px rgba(37, 99, 235, 0.2), inset 0 0 15px rgba(37, 99, 235, 0.1) !important;
-  animation: glowPulse 2s ease-in-out infinite !important;
-  border-radius: 0.5rem;
-}
-
-/* Auto-glow effect - visual only, no focus behavior */
-.layout.autoGlow,
-.contentWrapper.autoGlow {
-  outline: none;
-  border: 2px solid rgba(37, 99, 235, 0.3) !important;
-  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.05), 0 0 15px rgba(37, 99, 235, 0.2),
-    0 0 30px rgba(37, 99, 235, 0.1), inset 0 0 10px rgba(37, 99, 235, 0.05) !important;
-  animation: autoGlowPulse 1.5s ease-in-out 1 !important;
-  border-radius: 0.5rem;
-}
-
-/* Skip Content Link - matching Header styles */
-.skipContent {
-  position: fixed !important; /* Changed to fixed like Header */
-  left: -9999px !important; /* This hides it off-screen */
-  top: 20px !important; /* Position from top of viewport */
-  z-index: 99999 !important; /* Maximum z-index to ensure it's always on top */
-  padding: 12px 20px !important; /* Increased padding like Header */
-  background-color: #000000 !important; /* Black background for contrast */
-  color: #ffffff !important; /* White text color */
-  text-decoration: none !important;
-  border-radius: 4px !important;
-  font-size: 12px !important; /* Larger for better visibility */
-  font-weight: 600 !important; /* Bolder weight */
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
-    Ubuntu, Cantarell, sans-serif !important; /* System font stack */
-  white-space: nowrap !important; /* Prevents text wrapping */
-  transition: none !important; /* Prevents animation when appearing */
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important; /* Added shadow */
-  display: block !important; /* Ensure it's displayed as block */
-  width: auto !important; /* Auto width based on content */
-  height: auto !important; /* Auto height based on content */
-  margin: 0 !important; /* Reset any margins */
-}
-
-/* Show skip link when focused */
-.skipContent:focus {
-  left: 5px !important; /* Position close to left edge with small margin */
-  outline-offset: 2px !important;
-}
-
-/* Remove focus effects for mouse clicks */
-.layout *:focus:not(:focus-visible)::after {
-  display: none !important;
-}
-
-/* Buttons and interactive elements - adjust positioning */
-.layout button:focus-visible::after,
-.layout a:focus-visible::after,
-.layout [role="button"]:focus-visible::after,
-.layout [role="switch"]:focus-visible::after,
-.layout label:focus-visible::after,
-.layout [tabindex]:focus-visible::after {
-  bottom: -4px; /* Slightly less gap for buttons/links for visual balance */
-}
+/* Focus styles moved to globals.css */
 
 /* Content wrapper to ensure proper layout */
 .contentWrapper {
@@ -204,19 +125,7 @@
   transform: translateY(-50%) !important;
 }
 
-/* Remove focus effects for mouse clicks on nav buttons */
-.navButton:focus:not(:focus-visible) {
-  outline: none !important;
-  background: rgba(
-    255,
-    255,
-    255,
-    0.95
-  ) !important; /* Keep original background */
-  border-color: rgba(74, 80, 243, 0.3) !important; /* Keep original border */
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important; /* Keep original shadow */
-  transform: translateY(-50%) !important; /* Keep original position */
-}
+/* Focus styles moved to globals.css */
 
 .navButtonLeft {
   left: -60px !important;
@@ -353,12 +262,7 @@
   position: relative;
 }
 
-/* Remove focus effects for mouse clicks on dots */
-.dot:focus:not(:focus-visible) {
-  outline: none !important;
-  background: rgba(74, 80, 243, 0.2) !important; /* Keep original background */
-  transform: none !important;
-}
+/* Focus styles moved to globals.css */
 
 .dotActive {
   background: #4a50f3;
@@ -387,12 +291,7 @@
   color: #e5e7eb;
 }
 
-/* Remove focus effects for mouse clicks on dark mode nav buttons */
-.layout[data-theme="dark"] .navButton:focus:not(:focus-visible) {
-  background: rgba(23, 31, 50, 0.95) !important; /* Keep original background */
-  border-color: rgba(159, 150, 255, 0.4) !important; /* Keep original border */
-  transform: translateY(-50%) !important; /* Keep original position */
-}
+/* Focus styles moved to globals.css */
 
 .layout[data-theme="dark"] .navButton:hover:not(:disabled) {
   background: rgba(23, 31, 50, 1);
@@ -419,16 +318,7 @@
   background: rgba(159, 150, 255, 0.2);
 }
 
-/* Remove focus effects for mouse clicks on dark mode dots */
-.layout[data-theme="dark"] .dot:focus:not(:focus-visible) {
-  background: rgba(
-    159,
-    150,
-    255,
-    0.2
-  ) !important; /* Keep original background */
-  transform: none !important;
-}
+/* Focus styles moved to globals.css */
 
 .layout[data-theme="dark"] .dot:hover:not(.dotActive) {
   background: rgba(159, 150, 255, 0.4);
@@ -441,52 +331,7 @@
 /* ===========================
    ANIMATIONS
    =========================== */
-@keyframes focusSlideIn {
-  from {
-    width: 0;
-    opacity: 0;
-  }
-  to {
-    width: 100%;
-    opacity: 1;
-  }
-}
-
-@keyframes glowPulse {
-  0% {
-    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1),
-      0 0 20px rgba(37, 99, 235, 0.4), 0 0 40px rgba(37, 99, 235, 0.2),
-      inset 0 0 15px rgba(37, 99, 235, 0.1);
-  }
-  50% {
-    box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.15),
-      0 0 30px rgba(37, 99, 235, 0.6), 0 0 60px rgba(37, 99, 235, 0.3),
-      inset 0 0 20px rgba(37, 99, 235, 0.15);
-  }
-  100% {
-    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1),
-      0 0 20px rgba(37, 99, 235, 0.4), 0 0 40px rgba(37, 99, 235, 0.2),
-      inset 0 0 15px rgba(37, 99, 235, 0.1);
-  }
-}
-
-@keyframes autoGlowPulse {
-  0% {
-    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.05),
-      0 0 15px rgba(37, 99, 235, 0.2), 0 0 30px rgba(37, 99, 235, 0.1),
-      inset 0 0 10px rgba(37, 99, 235, 0.05);
-  }
-  50% {
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1),
-      0 0 20px rgba(37, 99, 235, 0.3), 0 0 40px rgba(37, 99, 235, 0.15),
-      inset 0 0 15px rgba(37, 99, 235, 0.1);
-  }
-  100% {
-    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.05),
-      0 0 15px rgba(37, 99, 235, 0.2), 0 0 30px rgba(37, 99, 235, 0.1),
-      inset 0 0 10px rgba(37, 99, 235, 0.05);
-  }
-}
+/* Focus styles moved to globals.css */
 
 /* Tablet Responsive */
 @media (max-width: 1024px) {
@@ -702,48 +547,4 @@
   }
 }
 
-/* ===================================
-   FOCUS STATES - SLIDER PHONE RIGHT COMPONENTS
-   =================================== */
-
-/* SliderPhoneRight navigation buttons - circular focus like other arrow buttons */
-.layout .navButton:focus,
-.layout [class*="navButton"]:focus {
-  outline: none !important;
-}
-
-.layout .navButton:focus-visible,
-.layout [class*="navButton"]:focus-visible {
-  outline: 2px solid #667eea !important;
-  outline-offset: 3px !important;
-  border-radius: 50% !important;
-}
-
-/* Remove bottom border for nav buttons since they get circular focus */
-.layout .navButton:focus-visible::after,
-.layout [class*="navButton"]:focus-visible::after {
-  display: none !important;
-}
-
-/* Dark mode for SliderPhoneRight nav button focus */
-.layout[data-theme="dark"] .navButton:focus-visible,
-.layout[data-theme="dark"] [class*="navButton"]:focus-visible {
-  outline-color: #9f7aea !important;
-}
-
-/* SliderPhoneRight dots - bottom border style */
-.layout .dot:focus,
-.layout [class*="dot"]:focus {
-  outline: none !important;
-}
-
-.layout .dot:focus-visible,
-.layout [class*="dot"]:focus-visible {
-  outline: none !important;
-}
-
-.layout .dot:focus-visible::after,
-.layout [class*="dot"]:focus-visible::after {
-  bottom: -4px !important;
-  display: block !important;
-}
+/* Focus styles moved to globals.css */

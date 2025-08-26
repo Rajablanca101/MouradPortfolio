@@ -411,11 +411,7 @@
   background: rgba(148, 163, 184, 0.03);
 }
 
-.toggleButton:focus {
-  outline: none;
-  border-color: #5383c7;
-  box-shadow: 0 0 0 2px rgba(83, 131, 199, 0.15);
-}
+/* Focus styles moved to globals.css */
 
 .darkMode .toggleButton {
   border-color: #475569;
@@ -427,10 +423,7 @@
   background: rgba(100, 116, 139, 0.05);
 }
 
-.darkMode .toggleButton:focus {
-  border-color: #97a7ff;
-  box-shadow: 0 0 0 2px rgba(151, 167, 255, 0.15);
-}
+/* Focus styles moved to globals.css */
 
 /* Toggle Title */
 .toggleTitle {

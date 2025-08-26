@@ -172,12 +172,12 @@ const SliderPhoneLeft: React.FC = () => {
     >
       {/* Skip link - hidden until focused */}
       <a
-        href="#data-sources-section"
+        href="#banner-text-chart"
         className={styles.skipContent}
         id="slider-left-skip-link"
         onClick={handleSliderSkip}
       >
-        Skip to data sources
+        Skip to Skills
       </a>
 
       <div className={styles.sliderSection}>

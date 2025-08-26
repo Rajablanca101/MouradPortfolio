@@ -271,21 +271,17 @@ const Header = (): JSX.Element => {
         dataSourcesElement.focus();
       }
     } else if (pathname === "/") {
-      // For home page, skip to testimonials section
-      const testimonialsElement = document.getElementById(
-        "testimonials-heading"
-      );
-      if (testimonialsElement) {
-        // Get the parent section element for better focus
-        const testimonialsSection = testimonialsElement.closest("section");
-        if (testimonialsSection) {
-          testimonialsSection.scrollIntoView({
-            behavior: "smooth",
-            block: "start",
-          });
-          // Focus on the testimonials heading for screen readers
-          testimonialsElement.focus();
-        }
+      // For home page, skip to textbox-home-container
+      const textBoxHomeElement = document.getElementById("textbox-home-container");
+      if (textBoxHomeElement) {
+        textBoxHomeElement.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+        // Focus on the text box home for screen readers
+        setTimeout(() => {
+          textBoxHomeElement.focus();
+        }, 100);
       }
     } else if (isUXPage) {
       // For UX page, skip to SliderUXFramework instead of gallery
@@ -319,10 +315,10 @@ const Header = (): JSX.Element => {
       return "Skip to footer";
     }
     if (isAccessibilityPage) {
-      return "Skip to data sources";
+      return "Skip to Skills";
     }
     if (pathname === "/") {
-      return "Skip to testimonials";
+      return "Skip to main content";
     }
     if (isUXPage) {
       return "Skip to UX framework";
@@ -339,7 +335,7 @@ const Header = (): JSX.Element => {
       return "#sources-heading";
     }
     if (pathname === "/") {
-      return "#testimonials-heading";
+      return "#textbox-home-container";
     }
     if (isUXPage) {
       return "#slider-ux-framework";
