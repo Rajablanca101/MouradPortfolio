@@ -241,6 +241,8 @@ const SliderPhoneLeft: React.FC = () => {
                 strokeLinejoin="round"
                 aria-hidden="true"
               >
+                <title>Previous slide arrow</title>
+                <desc>Left-pointing arrow icon for navigating to the previous slide</desc>
                 <polyline points="15 18 9 12 15 6"></polyline>
               </svg>
             </button>
@@ -292,6 +294,8 @@ const SliderPhoneLeft: React.FC = () => {
                 strokeLinejoin="round"
                 aria-hidden="true"
               >
+                <title>Next slide arrow</title>
+                <desc>Right-pointing arrow icon for navigating to the next slide</desc>
                 <polyline points="9 18 15 12 9 6"></polyline>
               </svg>
             </button>
@@ -338,6 +342,8 @@ const SliderPhoneLeft: React.FC = () => {
                 strokeLinejoin="round"
                 aria-hidden="true"
               >
+                <title>Previous slide arrow</title>
+                <desc>Left-pointing arrow icon for navigating to the previous slide</desc>
                 <polyline points="15 18 9 12 15 6"></polyline>
               </svg>
             </button>
@@ -361,6 +367,8 @@ const SliderPhoneLeft: React.FC = () => {
                 strokeLinejoin="round"
                 aria-hidden="true"
               >
+                <title>Next slide arrow</title>
+                <desc>Right-pointing arrow icon for navigating to the next slide</desc>
                 <polyline points="9 18 15 12 9 6"></polyline>
               </svg>
             </button>

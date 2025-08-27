@@ -50,7 +50,11 @@ const TextSkewedBranding = () => {
 
   return (
     <div className={styles.skewedContainer}>
-      <h1 className={`${styles.row} ${styles.skewTitle}`}>
+      <h1 
+        className={`${styles.row} ${styles.skewTitle}`}
+        aria-hidden="true"
+        role="presentation"
+      >
         <span className={styles.wordWrapper}>
           {renderSpan("C", 0, "colors")}
           {renderSpan("O", 1, "colors")}

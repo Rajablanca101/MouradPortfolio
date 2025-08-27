@@ -39,7 +39,12 @@ function SlideInHeading({ children, className }: SlideInHeadingProps): JSX.Eleme
         height="24"
         viewBox="0 0 24 24"
         fill="currentColor"
+        role="img"
+        aria-labelledby="quote-icon-title"
+        aria-describedby="quote-icon-desc"
       >
+        <title id="quote-icon-title">Quote icon</title>
+        <desc id="quote-icon-desc">Decorative quotation marks indicating testimonial section</desc>
         <path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z" />
       </svg>
       {children || "IN THEIR OWN WORDS"}

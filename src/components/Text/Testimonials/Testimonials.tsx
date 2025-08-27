@@ -335,6 +335,7 @@ const TestimonialSlider = React.memo(function TestimonialSlider(): JSX.Element {
             aria-label={`Previous testimonial. Currently showing testimonial ${
               currentIndex + 1
             } of ${testimonials.length}`}
+            title="Previous testimonial"
             disabled={isAnimating}
           >
             <ChevronLeft />
@@ -345,6 +346,7 @@ const TestimonialSlider = React.memo(function TestimonialSlider(): JSX.Element {
             aria-label={`Next testimonial. Currently showing testimonial ${
               currentIndex + 1
             } of ${testimonials.length}`}
+            title="Next testimonial"
             disabled={isAnimating}
           >
             <ChevronRight />
