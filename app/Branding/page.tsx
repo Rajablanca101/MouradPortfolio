@@ -41,7 +41,7 @@ const Branding = React.memo(function Branding() {
       
       <div id="timeline-ux" tabIndex={-1} role="region" aria-label="Timeline Section">
         <SkipButton href="#swipping-cards">
-          Skip Timeline - Go to Design Gallery
+          Skip to Design Gallery
         </SkipButton>
         <TimeLineBranding />
       </div>

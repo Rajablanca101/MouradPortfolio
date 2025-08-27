@@ -1,11 +1,12 @@
 "use client";
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import ContactForm from "./ContactForm";
 import Image from "next/image";
 import LogoButtom from "./LogoButtom.png";
 import styles from "./Footer.module.css";
+import SkipButton from "../../UI/SkipButton/SkipButton";
 
 declare var document: Document;
 declare var window: Window;
@@ -15,6 +16,7 @@ const Footer = (): JSX.Element => {
   const router = useRouter();
   const pathname = usePathname();
   const isMouseClickRef = useRef(false);
+  const [showSkipLink, setShowSkipLink] = useState(false);
 
   // Match header logic for active states
   const isHomePage = pathname === "/";
@@ -198,25 +200,80 @@ const Footer = (): JSX.Element => {
     }
   };
 
+  // Skip link visibility management
+  const handleFooterFocus = (): void => {
+    setShowSkipLink(true);
+  };
+
+  const handleFooterBlur = (): void => {
+    setTimeout(() => {
+      // Hide skip link if focus moved away from the footer
+      const footerElement = document.getElementById("footer-section");
+      if (!footerElement?.contains(document.activeElement)) {
+        setShowSkipLink(false);
+      }
+    }, 100);
+  };
+
+  const handleFooterClick = (): void => {
+    setShowSkipLink(false);
+  };
+
+  // Skip navigation handler to ContactForm
+  const handleSkipToContactFormNew = (e: React.MouseEvent<HTMLAnchorElement>): void => {
+    e.preventDefault();
+    e.stopPropagation();
+    
+    const contactFormSection = document.getElementById("contact-form-section");
+    
+    if (contactFormSection) {
+      // Ensure the element is focusable
+      contactFormSection.setAttribute("tabindex", "-1");
+      
+      // Scroll to the element first
+      contactFormSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      
+      // Focus after a short delay to ensure scroll completes
+      setTimeout(() => {
+        contactFormSection.focus();
+        
+        // Apply glow effect if available
+        contactFormSection.classList.add("accessibilityFocusVisible");
+        
+        // Remove glow after animation
+        setTimeout(() => {
+          contactFormSection.classList.remove("accessibilityFocusVisible");
+        }, 1300);
+      }, 500);
+    }
+    
+    // Hide the skip link after use
+    setShowSkipLink(false);
+  };
+
   return (
     // WCAG FIXES: CRITICAL WCAG FIX - Added proper landmark role and aria-label for screen readers
     // ADDED id="footer-section" and tabIndex={-1} for skip link navigation
     <footer
       id="footer-section"
-      tabIndex={-1}
+      tabIndex={0}
       className={styles.footer}
       role="contentinfo"
       aria-label="Site footer"
+      onFocus={handleFooterFocus}
+      onBlur={handleFooterBlur}
+      onClick={handleFooterClick}
     >
-      {/* WCAG FIXES: Skip footer content link - only visible on focus */}
-      <a
-        href="#contact-form-section"
-        className="skipContent"
-        onClick={handleSkipToContactForm}
-        id="footer-skip-link"
-      >
-        Skip to Contact form
-      </a>
+      {/* Skip link - appears when Footer is focused */}
+      {showSkipLink && (
+        <SkipButton
+          href="#contact-form-section"
+          id="footer-skip-link"
+          onClick={handleSkipToContactFormNew}
+        >
+          Skip to contact form
+        </SkipButton>
+      )}
 
       <div className={styles.footerContent}>
         <div className={styles.logo}>

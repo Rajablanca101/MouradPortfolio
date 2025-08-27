@@ -244,7 +244,7 @@ const SliderPhoneRight: React.FC = () => {
           id="slider-right-skip-link"
           onClick={handleSliderSkip}
         >
-          Skip to whale tracking section
+          Skip to prototype two
         </SkipButton>
       )}
 

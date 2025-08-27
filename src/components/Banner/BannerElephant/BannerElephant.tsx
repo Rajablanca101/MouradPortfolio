@@ -87,14 +87,17 @@ export default function BannerElephant({ imageAlt = "Elephant illustration" }) {
 
   // Skip link visibility management
   useEffect(() => {
+    const parentContainer = document.getElementById("banner-elephant");
+    if (!parentContainer) return;
+
     const handleFocus = (): void => {
       setShowSkipLink(true);
     };
 
     const handleBlur = (): void => {
       setTimeout(() => {
-        // Hide skip link if focus moved away from the section
-        if (!sectionRef.current?.contains(document.activeElement)) {
+        // Hide skip link if focus moved away from the parent container
+        if (!parentContainer.contains(document.activeElement)) {
           setShowSkipLink(false);
         }
       }, 100);
@@ -104,24 +107,19 @@ export default function BannerElephant({ imageAlt = "Elephant illustration" }) {
       setShowSkipLink(false);
     };
 
-    if (sectionRef.current) {
-      sectionRef.current.addEventListener("focus", handleFocus);
-      sectionRef.current.addEventListener("blur", handleBlur);
-    }
-    
-    document.addEventListener("click", handleClick);
+    parentContainer.addEventListener("focus", handleFocus);
+    parentContainer.addEventListener("blur", handleBlur);
+    parentContainer.addEventListener("click", handleClick);
 
     return () => {
-      if (sectionRef.current) {
-        sectionRef.current.removeEventListener("focus", handleFocus);
-        sectionRef.current.removeEventListener("blur", handleBlur);
-      }
-      document.removeEventListener("click", handleClick);
+      parentContainer.removeEventListener("focus", handleFocus);
+      parentContainer.removeEventListener("blur", handleBlur);
+      parentContainer.removeEventListener("click", handleClick);
     };
   }, []);
 
-  // Skip navigation handler to BannerSeal
-  const handleSkipToSeal = (e: React.MouseEvent<HTMLAnchorElement>): void => {
+  // Skip navigation handler to BannerSeal (Certificate section)
+  const handleSkipToCertificate = (e: React.MouseEvent<HTMLAnchorElement>): void => {
     e.preventDefault();
     e.stopPropagation();
     
@@ -138,19 +136,13 @@ export default function BannerElephant({ imageAlt = "Elephant illustration" }) {
       setTimeout(() => {
         bannerSealSection.focus();
         
-        // Apply glow effect
-        bannerSealSection.classList.add("accessibilityFocusVisible");
-        
-        // Remove glow after animation
-        setTimeout(() => {
-          bannerSealSection.classList.remove("accessibilityFocusVisible");
-        }, 1300);
       }, 500);
     }
     
     // Hide the skip link after use
     setShowSkipLink(false);
   };
+
 
   return (
     <main
@@ -159,16 +151,15 @@ export default function BannerElephant({ imageAlt = "Elephant illustration" }) {
       role="main"
       aria-label="Accessibility compliance information"
       data-theme={isDarkMode ? "dark" : "light"}
-      tabIndex={-1}
     >
       {/* Skip link - appears when BannerElephant is focused */}
       {showSkipLink && (
         <SkipButton
           href="#three-boxes"
           id="elephant-skip-link"
-          onClick={handleSkipToSeal}
+          onClick={handleSkipToCertificate}
         >
-          Skip to next section
+          SKIP TO CERTIFICATE
         </SkipButton>
       )}
       <div className={styles.content}>

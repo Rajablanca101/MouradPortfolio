@@ -338,6 +338,11 @@ const Header = (): JSX.Element => {
 
   // Determine skip link text based on page
   const getSkipLinkText = () => {
+    // Use client-side only to prevent hydration mismatch
+    if (!isClient) {
+      return "Skip to main content";
+    }
+    
     if (isArtPage) {
       return "Skip to footer";
     }
@@ -348,16 +353,21 @@ const Header = (): JSX.Element => {
       return "Skip to main content";
     }
     if (isBrandingPage) {
-      return "Skip to timeline";
+      return "Skip to main content";
     }
     if (isUXPage) {
-      return "Skip to timeline";
+      return "Skip to main content";
     }
     return "Skip to main content";
   };
 
   // Determine skip link href based on page
   const getSkipLinkHref = () => {
+    // Use client-side only to prevent hydration mismatch
+    if (!isClient) {
+      return "#main";
+    }
+    
     if (isArtPage) {
       return "#footer-section";
     }

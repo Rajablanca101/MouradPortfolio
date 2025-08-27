@@ -601,7 +601,7 @@ const DesignCardSlider = () => {
           (blurTarget as any).style.left = "-9999px";
         }}
       >
-        Skip to Gradient Text
+        Skip responsive design
       </a>
       {/* WCAG FIXES: CRITICAL WCAG FIX - Added proper modal with focus management and ARIA attributes */}
       {enlargedImage && (

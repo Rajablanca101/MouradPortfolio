@@ -1,10 +1,12 @@
 import React from "react";
 import styles from "./AccessibilityStandards.module.css";
+import SkipButton from "../../UI/SkipButton/SkipButton";
 
 declare const IntersectionObserver: any;
 
 export default function AccessibilityStandards() {
   const [isInView, setIsInView] = React.useState(false);
+  const [showSkipLink, setShowSkipLink] = React.useState(false);
   const containerRef = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
@@ -38,14 +40,80 @@ export default function AccessibilityStandards() {
     };
   }, []);
 
+  // Skip link visibility management
+  const handleFocus = (): void => {
+    setShowSkipLink(true);
+  };
+
+  const handleBlur = (): void => {
+    setTimeout(() => {
+      // Hide skip link if focus moved away from the section
+      if (!containerRef.current?.contains(document.activeElement)) {
+        setShowSkipLink(false);
+      }
+    }, 100);
+  };
+
+  const handleClick = (): void => {
+    setShowSkipLink(false);
+  };
+
+  // Skip navigation handler to Footer
+  const handleSkipToFooter = (e: React.MouseEvent<HTMLAnchorElement>): void => {
+    e.preventDefault();
+    e.stopPropagation();
+    
+    const footerSection = document.getElementById("footer-section");
+    
+    if (footerSection) {
+      // Ensure the element is focusable
+      footerSection.setAttribute("tabindex", "-1");
+      
+      // Scroll to the element first
+      footerSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      
+      // Focus after a short delay to ensure scroll completes
+      setTimeout(() => {
+        footerSection.focus();
+        
+        // Apply glow effect if available
+        footerSection.classList.add("accessibilityFocusVisible");
+        
+        // Remove glow after animation
+        setTimeout(() => {
+          footerSection.classList.remove("accessibilityFocusVisible");
+        }, 1300);
+      }, 500);
+    }
+    
+    // Hide the skip link after use
+    setShowSkipLink(false);
+  };
+
   return (
     // WCAG FIXES: Added main landmark role and aria-label for screen reader navigation - CRITICAL WCAG FIX
     <main
+      id="accessibility-standards"
       className={styles.accessibilityStandards}
       ref={containerRef}
       role="main"
       aria-label="Accessibility Standards Overview"
+      tabIndex={0}
+      onFocus={handleFocus}
+      onBlur={handleBlur}
+      onClick={handleClick}
     >
+      {/* Skip link - appears when AccessibilityStandards is focused */}
+      {showSkipLink && (
+        <SkipButton
+          href="#footer-section"
+          id="standards-skip-link"
+          onClick={handleSkipToFooter}
+        >
+          Skip to footer
+        </SkipButton>
+      )}
+      
       <div className={styles.standardsWrapper}>
         {/* WCAG FIXES: Changed from h3 to h2 for proper heading hierarchy - CRITICAL WCAG FIX */}
         {/* <h2 className="heading">the Elephants in the room</h2> */}

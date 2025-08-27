@@ -9,39 +9,22 @@ const BannerSeal = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
 
   // Skip link visibility management
-  useEffect(() => {
-    const handleFocus = (): void => {
-      setShowSkipLink(true);
-    };
+  const handleFocus = (): void => {
+    setShowSkipLink(true);
+  };
 
-    const handleBlur = (): void => {
-      setTimeout(() => {
-        // Hide skip link if focus moved away from the section
-        if (!sectionRef.current?.contains(document.activeElement)) {
-          setShowSkipLink(false);
-        }
-      }, 100);
-    };
-
-    const handleClick = (): void => {
-      setShowSkipLink(false);
-    };
-
-    if (sectionRef.current) {
-      sectionRef.current.addEventListener("focus", handleFocus);
-      sectionRef.current.addEventListener("blur", handleBlur);
-    }
-    
-    document.addEventListener("click", handleClick);
-
-    return () => {
-      if (sectionRef.current) {
-        sectionRef.current.removeEventListener("focus", handleFocus);
-        sectionRef.current.removeEventListener("blur", handleBlur);
+  const handleBlur = (): void => {
+    setTimeout(() => {
+      // Hide skip link if focus moved away from the section
+      if (!sectionRef.current?.contains(document.activeElement)) {
+        setShowSkipLink(false);
       }
-      document.removeEventListener("click", handleClick);
-    };
-  }, []);
+    }, 100);
+  };
+
+  const handleClick = (): void => {
+    setShowSkipLink(false);
+  };
 
   // Skip navigation handler to AccessibilityStandards
   const handleSkipToStandards = (e: React.MouseEvent<HTMLAnchorElement>): void => {
@@ -79,9 +62,12 @@ const BannerSeal = () => {
     <div 
       ref={sectionRef}
       className={styles.bannerWrapper}
-      tabIndex={-1}
+      tabIndex={0}
       role="region"
       aria-label="Accessibility Certification Information"
+      onFocus={handleFocus}
+      onBlur={handleBlur}
+      onClick={handleClick}
     >
       {/* Skip link - appears when BannerSeal is focused */}
       {showSkipLink && (
@@ -90,7 +76,7 @@ const BannerSeal = () => {
           id="seal-skip-link"
           onClick={handleSkipToStandards}
         >
-          Skip to standards
+          Skip to Accessibility standards
         </SkipButton>
       )}
       

@@ -231,7 +231,7 @@ export default function Timeline() {
   return (
     <div className={`${styles.container} ${isDarkMode ? styles.darkMode : ""}`}>
       <SkipButton href="#slider-phone-right">
-        Skip Timeline - Go to Phone Slider
+        Skip Prototype one
       </SkipButton>
       
       {/* WCAG FIXES: CRITICAL WCAG FIX - Added screen reader only progress announcement */}

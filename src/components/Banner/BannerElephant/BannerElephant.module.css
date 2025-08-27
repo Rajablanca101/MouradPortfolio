@@ -18,6 +18,15 @@
   outline: none;
 }
 
+/* Remove focus styling from main container - focus should only be on content */
+.section:focus,
+.section:focus-visible {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+
 .content {
   width: 50%;
   padding: 20px;
