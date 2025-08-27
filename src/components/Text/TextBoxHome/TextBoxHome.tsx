@@ -62,7 +62,7 @@ const TextBox = () => {
         href="#banner-text-chart"
         onClick={handleSkipClick}
       >
-        Skip to Main Content
+        Skip to Skills
       </SkipButton>
 
       {/* WCAG FIXES: CRITICAL WCAG FIX - Added id for skip link target and tabindex for programmatic focus (WCAG 2.4.3) */}

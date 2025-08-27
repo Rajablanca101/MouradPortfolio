@@ -269,7 +269,7 @@
 }
 
 .testimonialSlider[data-theme="dark"] .testimonialDot.active {
-  background-color: #ff00bb;
+  background-color: #849ff8;
   box-shadow: 0 0 8px rgba(255, 0, 187, 0.5);
   opacity: 1; /* Full opacity for active dot */
 }

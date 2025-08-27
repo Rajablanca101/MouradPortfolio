@@ -446,7 +446,7 @@ const BannerVideo = () => {
 
       {/* Skip Video Button */}
       <SkipButton href="#footer-section" className={styles.skipVideoButton}>
-        Skip Video
+        Skip To Footer
       </SkipButton>
 
       <div
