@@ -122,42 +122,30 @@ export default function BannerElephant({ imageAlt = "Elephant illustration" }) {
 
   // Skip navigation handler to BannerSeal
   const handleSkipToSeal = (e: React.MouseEvent<HTMLAnchorElement>): void => {
-    console.log("BannerElephant skip button clicked");
     e.preventDefault();
     e.stopPropagation();
     
     const bannerSealSection = document.getElementById("three-boxes");
-    console.log("Found three-boxes element:", bannerSealSection);
     
     if (bannerSealSection) {
-      console.log("Current focused element before navigation:", document.activeElement);
-      
       // Ensure the element is focusable
       bannerSealSection.setAttribute("tabindex", "-1");
       
-      // Mark that we're navigating from BannerElephant to prevent Footer interference
-      (window as any).navigatingFromElephant = true;
-      console.log("Set navigatingFromElephant flag");
-      
-      // Focus first, then scroll
-      bannerSealSection.focus();
-      console.log("Focused three-boxes, active element:", document.activeElement);
-      
+      // Scroll to the element first
       bannerSealSection.scrollIntoView({ behavior: "smooth", block: "start" });
-      console.log("Scrolled to three-boxes");
       
-      // Apply glow effect
-      bannerSealSection.classList.add("accessibilityFocusVisible");
-      
+      // Focus after a short delay to ensure scroll completes
       setTimeout(() => {
-        console.log("Removing glow and clearing flag");
-        bannerSealSection.classList.remove("accessibilityFocusVisible");
-        // Clear the navigation flag
-        delete (window as any).navigatingFromElephant;
-        console.log("Final focused element:", document.activeElement);
-      }, 1300);
-    } else {
-      console.error("Could not find three-boxes element!");
+        bannerSealSection.focus();
+        
+        // Apply glow effect
+        bannerSealSection.classList.add("accessibilityFocusVisible");
+        
+        // Remove glow after animation
+        setTimeout(() => {
+          bannerSealSection.classList.remove("accessibilityFocusVisible");
+        }, 1300);
+      }, 500);
     }
     
     // Hide the skip link after use
@@ -180,7 +168,7 @@ export default function BannerElephant({ imageAlt = "Elephant illustration" }) {
           id="elephant-skip-link"
           onClick={handleSkipToSeal}
         >
-          Skip to Certificate
+          Skip to next section
         </SkipButton>
       )}
       <div className={styles.content}>
