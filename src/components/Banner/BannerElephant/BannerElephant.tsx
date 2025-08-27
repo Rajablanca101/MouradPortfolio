@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useDarkMode } from "../../Hooks/useDarkMode";
 import styles from "./BannerElephant.module.css";
 import imgElephant from "./Elephant.svg";
+import SkipButton from "../../UI/SkipButton/SkipButton";
 
 declare const IntersectionObserver: any;
 
@@ -57,6 +58,7 @@ const HighlightedText = ({ text, isDarkMode }: { text: string; isDarkMode: boole
 
 export default function BannerElephant({ imageAlt = "Elephant illustration" }) {
   const [isVisible, setIsVisible] = useState(false);
+  const [showSkipLink, setShowSkipLink] = useState(false);
   const isDarkMode = useDarkMode();
   const sectionRef = useRef<HTMLDivElement>(null);
 
@@ -83,6 +85,85 @@ export default function BannerElephant({ imageAlt = "Elephant illustration" }) {
     return () => observer.disconnect();
   }, []);
 
+  // Skip link visibility management
+  useEffect(() => {
+    const handleFocus = (): void => {
+      setShowSkipLink(true);
+    };
+
+    const handleBlur = (): void => {
+      setTimeout(() => {
+        // Hide skip link if focus moved away from the section
+        if (!sectionRef.current?.contains(document.activeElement)) {
+          setShowSkipLink(false);
+        }
+      }, 100);
+    };
+
+    const handleClick = (): void => {
+      setShowSkipLink(false);
+    };
+
+    if (sectionRef.current) {
+      sectionRef.current.addEventListener("focus", handleFocus);
+      sectionRef.current.addEventListener("blur", handleBlur);
+    }
+    
+    document.addEventListener("click", handleClick);
+
+    return () => {
+      if (sectionRef.current) {
+        sectionRef.current.removeEventListener("focus", handleFocus);
+        sectionRef.current.removeEventListener("blur", handleBlur);
+      }
+      document.removeEventListener("click", handleClick);
+    };
+  }, []);
+
+  // Skip navigation handler to BannerSeal
+  const handleSkipToSeal = (e: React.MouseEvent<HTMLAnchorElement>): void => {
+    console.log("BannerElephant skip button clicked");
+    e.preventDefault();
+    e.stopPropagation();
+    
+    const bannerSealSection = document.getElementById("three-boxes");
+    console.log("Found three-boxes element:", bannerSealSection);
+    
+    if (bannerSealSection) {
+      console.log("Current focused element before navigation:", document.activeElement);
+      
+      // Ensure the element is focusable
+      bannerSealSection.setAttribute("tabindex", "-1");
+      
+      // Mark that we're navigating from BannerElephant to prevent Footer interference
+      (window as any).navigatingFromElephant = true;
+      console.log("Set navigatingFromElephant flag");
+      
+      // Focus first, then scroll
+      bannerSealSection.focus();
+      console.log("Focused three-boxes, active element:", document.activeElement);
+      
+      bannerSealSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      console.log("Scrolled to three-boxes");
+      
+      // Apply glow effect
+      bannerSealSection.classList.add("accessibilityFocusVisible");
+      
+      setTimeout(() => {
+        console.log("Removing glow and clearing flag");
+        bannerSealSection.classList.remove("accessibilityFocusVisible");
+        // Clear the navigation flag
+        delete (window as any).navigatingFromElephant;
+        console.log("Final focused element:", document.activeElement);
+      }, 1300);
+    } else {
+      console.error("Could not find three-boxes element!");
+    }
+    
+    // Hide the skip link after use
+    setShowSkipLink(false);
+  };
+
   return (
     <main
       ref={sectionRef}
@@ -90,7 +171,18 @@ export default function BannerElephant({ imageAlt = "Elephant illustration" }) {
       role="main"
       aria-label="Accessibility compliance information"
       data-theme={isDarkMode ? "dark" : "light"}
+      tabIndex={-1}
     >
+      {/* Skip link - appears when BannerElephant is focused */}
+      {showSkipLink && (
+        <SkipButton
+          href="#three-boxes"
+          id="elephant-skip-link"
+          onClick={handleSkipToSeal}
+        >
+          Skip to Certificate
+        </SkipButton>
+      )}
       <div className={styles.content}>
         <h1 aria-level={2}>
           It&rsquo;s Time to Address the Elephant in the Room

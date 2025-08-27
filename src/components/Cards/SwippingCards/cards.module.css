@@ -80,6 +80,20 @@
   /* background-color: #f5f5f5; */
 }
 
+/* Focus styles for design cards */
+.imageContainer:focus-visible {
+  outline: none;
+  border: 3px solid #2563eb;
+  border-radius: 8px;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15), 
+              0 0 20px rgba(37, 99, 235, 0.4), 
+              0 0 40px rgba(37, 99, 235, 0.2), 
+              inset 0 0 15px rgba(37, 99, 235, 0.1);
+  animation: glowPulse 2s ease-in-out infinite;
+  position: relative;
+  z-index: 2;
+}
+
 .designCard:hover {
   transform: translateY(-8px);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
@@ -290,6 +304,49 @@
 
 .darkMode .swipeHand svg {
   color: #ffffff;
+}
+
+/* Dark mode focus styles for design cards */
+.darkMode .imageContainer:focus-visible {
+  outline: none;
+  border: 3px solid #03eeff;
+  border-radius: 8px;
+  box-shadow: 0 0 0 4px rgba(3, 238, 255, 0.15), 
+              0 0 20px rgba(3, 238, 255, 0.4), 
+              0 0 40px rgba(3, 238, 255, 0.2), 
+              inset 0 0 15px rgba(3, 238, 255, 0.1);
+  animation: glowPulseDark 2s ease-in-out infinite;
+  position: relative;
+  z-index: 2;
+}
+
+/* Glow animations for focus states */
+@keyframes glowPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15),
+      0 0 20px rgba(37, 99, 235, 0.4), 0 0 40px rgba(37, 99, 235, 0.2),
+      inset 0 0 15px rgba(37, 99, 235, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.25),
+      0 0 30px rgba(37, 99, 235, 0.6), 0 0 50px rgba(37, 99, 235, 0.3),
+      inset 0 0 20px rgba(37, 99, 235, 0.15);
+  }
+}
+
+@keyframes glowPulseDark {
+  0%,
+  100% {
+    box-shadow: 0 0 0 4px rgba(3, 238, 255, 0.15),
+      0 0 20px rgba(3, 238, 255, 0.4), 0 0 40px rgba(3, 238, 255, 0.2),
+      inset 0 0 15px rgba(3, 238, 255, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(3, 238, 255, 0.25),
+      0 0 30px rgba(3, 238, 255, 0.6), 0 0 50px rgba(3, 238, 255, 0.3),
+      inset 0 0 20px rgba(3, 238, 255, 0.15);
+  }
 }
 
 /* ===========================

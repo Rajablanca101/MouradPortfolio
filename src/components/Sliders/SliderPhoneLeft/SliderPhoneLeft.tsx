@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { useDarkMode } from "../../Hooks/useDarkMode";
+import SkipButton from "../../UI/SkipButton/SkipButton";
 import oceaniaData from "./OceaniaPrototypeScan.json";
 import styles from "./SliderPhoneLeft.module.css";
 
@@ -39,6 +40,50 @@ const SliderPhoneLeft: React.FC = () => {
 
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [imageError, setImageError] = useState<boolean>(false);
+  const [showSkipLink, setShowSkipLink] = useState<boolean>(false);
+
+  // Tab key skip link visibility management
+  useEffect(() => {
+    setShowSkipLink(false);
+
+    const handleKeyDown = (e: KeyboardEvent): void => {
+      if (e.key === "Tab") {
+        setShowSkipLink(true);
+      }
+    };
+
+    const handleClick = (): void => {
+      setShowSkipLink(false);
+    };
+
+    const handleVisibilityChange = (): void => {
+      if (document.visibilityState === "visible") {
+        setShowSkipLink(false);
+      }
+    };
+
+    const handleWindowFocus = (): void => {
+      setShowSkipLink(false);
+    };
+
+    (document as any).addEventListener("keydown", handleKeyDown);
+    (document as any).addEventListener("click", handleClick);
+    (document as any).addEventListener(
+      "visibilitychange",
+      handleVisibilityChange
+    );
+    (window as any).addEventListener("focus", handleWindowFocus);
+
+    return () => {
+      (document as any).removeEventListener("keydown", handleKeyDown);
+      (document as any).removeEventListener("click", handleClick);
+      (document as any).removeEventListener(
+        "visibilitychange",
+        handleVisibilityChange
+      );
+      (window as any).removeEventListener("focus", handleWindowFocus);
+    };
+  }, []);
 
   // Focus management for skip link chain (when arriving via skip link)
   useEffect(() => {
@@ -127,33 +172,19 @@ const SliderPhoneLeft: React.FC = () => {
 
   const currentImage = images[currentIndex];
 
-  // Enhanced skip link handler to data sources section
+  // Enhanced skip link handler to footer section
   const handleSliderSkip = (e: React.MouseEvent<HTMLAnchorElement>): void => {
     e.preventDefault();
 
     const target = e.currentTarget as HTMLAnchorElement;
     (target as any).blur();
 
-    const dataSourcesSection = (document as any).getElementById(
-      "data-sources-section"
-    );
-    if (dataSourcesSection) {
-      dataSourcesSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    const footerSection = (document as any).getElementById("footer-section");
+    if (footerSection) {
+      footerSection.scrollIntoView({ behavior: "smooth", block: "start" });
 
       setTimeout(() => {
-        console.log(
-          "Looking for data sources toggle button from SliderPhoneLeft"
-        );
-        const toggleButton = dataSourcesSection.querySelector(
-          "button[aria-expanded]"
-        ) as HTMLButtonElement | null;
-        if (toggleButton) {
-          console.log("Focusing data sources toggle button");
-          (toggleButton as any).focus();
-        } else {
-          console.log("Toggle button not found, focusing section instead");
-          (dataSourcesSection as any).focus();
-        }
+        (footerSection as any).focus();
       }, 500);
     }
   };
@@ -170,15 +201,16 @@ const SliderPhoneLeft: React.FC = () => {
       className={styles.layout}
       data-theme={isDarkMode ? "dark" : "light"}
     >
-      {/* Skip link - hidden until focused */}
-      <a
-        href="#banner-text-chart"
-        className={styles.skipContent}
-        id="slider-left-skip-link"
-        onClick={handleSliderSkip}
-      >
-        Skip to Skills
-      </a>
+      {/* Skip link - hidden until Tab is pressed */}
+      {showSkipLink && (
+        <SkipButton
+          href="#footer-section"
+          id="slider-left-skip-link"
+          onClick={handleSliderSkip}
+        >
+          Skip to Footer
+        </SkipButton>
+      )}
 
       <div className={styles.sliderSection}>
         <div className={styles.sliderContainer}>

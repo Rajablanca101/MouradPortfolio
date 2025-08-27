@@ -240,7 +240,7 @@ const ContactForm = () => {
       {/* Skip to top link - positioned at the beginning for tab order */}
       <a
         href="#top"
-        className={styles.skipContent}
+        className="skipContent"
         onClick={handleSkipToTop}
         id="skip-to-top-link"
       >

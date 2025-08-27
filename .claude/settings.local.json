@@ -23,7 +23,8 @@
       "Bash(mv:*)",
       "Bash(find:*)",
       "Bash(mkdir:*)",
-      "Bash(move \"src/components/PDFDownload/UXFramework.pdf\" \"public/UXFramework.pdf\")"
+      "Bash(move \"src/components/PDFDownload/UXFramework.pdf\" \"public/UXFramework.pdf\")",
+      "Bash(curl:*)"
     ],
     "deny": []
   }

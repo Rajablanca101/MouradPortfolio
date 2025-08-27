@@ -1,5 +1,6 @@
 import React from "react";
 import { useDarkMode } from "../../Hooks/useDarkMode";
+import SkipButton from "../../UI/SkipButton/SkipButton";
 import styles from "./GradientAnimatedTextBranding.module.css";
 
 export default function GradientAnimatedTextBranding() {
@@ -21,6 +22,10 @@ Since 53% of visitors leave if a site is hard to use or too slow, prioritizing r
 
         </p>
       </section>
+      
+      <SkipButton href="#video-section">
+        Skip to Video Section
+      </SkipButton>
     </main>
   );
 }

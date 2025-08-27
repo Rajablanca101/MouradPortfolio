@@ -46,6 +46,12 @@ const Footer = (): JSX.Element => {
         return;
       }
 
+      // Check if navigation is happening from BannerElephant - don't interfere
+      if ((window as any).navigatingFromElephant) {
+        console.log("Navigation from BannerElephant in progress - not focusing footer skip link");
+        return;
+      }
+
       // Check if we came from the data sources skip link
       const fromDataSources =
         ((event as any).relatedTarget as any)?.id === "data-sources-skip-link";
@@ -205,7 +211,7 @@ const Footer = (): JSX.Element => {
       {/* WCAG FIXES: Skip footer content link - only visible on focus */}
       <a
         href="#contact-form-section"
-        className={styles.skipContent}
+        className="skipContent"
         onClick={handleSkipToContactForm}
         id="footer-skip-link"
       >

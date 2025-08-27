@@ -8,6 +8,7 @@ import React, {
 import styles from "./Timeline.module.css";
 import TimelineItem from "./TimelineItem";
 import { useDarkMode } from "../../Hooks/useDarkMode";
+import SkipButton from "../../UI/SkipButton/SkipButton";
 
 export default function Timeline() {
   const timelineRef = useRef<HTMLDivElement>(null);
@@ -229,6 +230,10 @@ export default function Timeline() {
 
   return (
     <div className={`${styles.container} ${isDarkMode ? styles.darkMode : ""}`}>
+      <SkipButton href="#slider-phone-right">
+        Skip Timeline - Go to Phone Slider
+      </SkipButton>
+      
       {/* WCAG FIXES: CRITICAL WCAG FIX - Added screen reader only progress announcement */}
       <div className={styles.srOnly} aria-live="polite" aria-atomic="true">
         {currentStep > 0 &&

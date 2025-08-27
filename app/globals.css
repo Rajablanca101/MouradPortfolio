@@ -223,19 +223,72 @@ iframe {
    ACCESSIBILITY CLASSES
    =================================== */
 
-.skip-link {
-  position: absolute;
-  top: -40px;
-  left: 0;
-  background: #000;
-  color: #fff;
-  padding: 8px;
-  text-decoration: none;
-  z-index: 1000;
+/* Ultra-Modern Skip Link Styles - Sleek Glass Morphism Design */
+.skip-link,
+.skipContent {
+  position: fixed !important;
+  left: -9999px !important;
+  top: 20px !important;
+  z-index: 99999 !important;
+  padding: 14px 24px !important;
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.95) 0%, 
+    rgba(255, 255, 255, 0.85) 50%,
+    rgba(245, 247, 250, 0.9) 100%) !important;
+  backdrop-filter: blur(20px) saturate(1.8) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.8) !important;
+  color: #1f2937 !important;
+  text-decoration: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.4) !important;
+  border-radius: 12px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif !important;
+  white-space: nowrap !important;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.08),
+    0 8px 24px rgba(0, 0, 0, 0.04),
+    0 1px 3px rgba(0, 0, 0, 0.02),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.02) !important;
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  letter-spacing: 0.025em !important;
+  text-align: center !important;
+  min-width: 160px !important;
+  text-transform: uppercase !important;
+  transform: translateY(0) scale(1) !important;
 }
 
-.skip-link:focus {
-  top: 0;
+/* Show skip link when focused - positioned at extreme left */
+.skip-link:focus,
+.skipContent:focus {
+  left: 8px !important;
+  transform: translateY(0) !important;
+  opacity: 1 !important;
+}
+
+/* Premium hover effect with enhanced glass morphism */
+.skip-link:hover,
+.skipContent:hover {
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.98) 0%, 
+    rgba(255, 255, 255, 0.92) 50%,
+    rgba(240, 245, 251, 0.95) 100%) !important;
+  border-color: rgba(255, 255, 255, 0.8) !important;
+  color: #111827 !important;
+  transform: translateY(-4px) scale(1.05) !important;
+  box-shadow: 
+    0 25px 50px rgba(0, 0, 0, 0.12),
+    0 12px 30px rgba(0, 0, 0, 0.06),
+    0 4px 12px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.04) !important;
+  backdrop-filter: blur(24px) saturate(2) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(2) !important;
 }
 
 /* ===================================
@@ -278,7 +331,7 @@ body.dark-mode .paragraph {
 }
 
 /* ===================================
-   FOCUS STATES - KEYBOARD ONLY
+   FOCUS STATES - COMPLETE REBUILD
    =================================== */
 
 /* Remove ALL default browser outlines */
@@ -286,185 +339,106 @@ body.dark-mode .paragraph {
   outline: none;
 }
 
-/* Universal glowing focus style ONLY for keyboard navigation (focus-visible) */
+/* UNIVERSAL BLUE GLOW FOCUS - All focusable elements get blue glow */
 *:focus-visible {
-  outline: none;
-  border: 2px solid #2563eb !important;
-  border-radius: 4px;
-  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1), 
-              0 0 20px rgba(37, 99, 235, 0.4), 
-              0 0 40px rgba(37, 99, 235, 0.2), 
-              inset 0 0 15px rgba(37, 99, 235, 0.1);
-  animation: glowPulse 2s ease-in-out infinite;
-}
-
-/* Remove pseudo-element focus styles since we're using glowing borders */
-*:focus-visible::after {
-  display: none;
-}
-
-/* Skip buttons keep the old bottom border style */
-.skip-link:focus-visible,
-.skipContent:focus-visible,
-[class*="skip"]:focus-visible {
-  border: none !important; /* Remove the full border */
+  outline: none !important;
+  border: 2px solid #0066ff !important;
+  border-radius: 6px !important;
+  box-shadow: 0 0 0 4px rgba(0, 102, 255, 0.2), 
+              0 0 20px rgba(0, 102, 255, 0.5), 
+              0 0 40px rgba(0, 102, 255, 0.3), 
+              inset 0 0 15px rgba(0, 102, 255, 0.1) !important;
+  animation: globalGlowPulse 2s ease-in-out infinite !important;
   position: relative;
-}
-
-/* Create bottom border using pseudo-element for skip buttons only */
-.skip-link:focus-visible::after,
-.skipContent:focus-visible::after,
-[class*="skip"]:focus-visible::after {
-  content: "";
-  position: absolute;
-  bottom: -6px;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: #1d45c7;
-  animation: focusSlideIn 0.3s ease-out;
-  pointer-events: none;
-  z-index: 9999;
-  display: block !important; /* Override the global display: none */
-}
-
-/* Remove focus styles from arrow navigation buttons */
-.navArrow:focus-visible::after,
-[class*="arrow"]:focus-visible::after,
-[class*="Arrow"]:focus-visible::after,
-button[class*="prev"]:focus-visible::after,
-button[class*="next"]:focus-visible::after,
-button[class*="left"]:focus-visible::after,
-button[class*="right"]:focus-visible::after {
-  display: none;
+  z-index: 10;
 }
 
 /* CRITICAL: Remove focus effects for mouse clicks - only show for keyboard navigation */
 *:focus:not(:focus-visible) {
   outline: none;
+  border: none;
+  box-shadow: none;
+  animation: none;
 }
 
-*:focus:not(:focus-visible)::after {
-  display: none;
-}
-
-/* Dark mode focus states for glowing borders */
+/* DARK MODE FOCUS STATES */
 body.dark-mode *:focus-visible,
 .darkMode *:focus-visible,
 [class*="darkMode"] *:focus-visible {
-  border: 2px solid #03eeff !important;
-  box-shadow: 0 0 0 4px rgba(3, 238, 255, 0.1), 
-              0 0 20px rgba(3, 238, 255, 0.4), 
-              0 0 40px rgba(3, 238, 255, 0.2), 
-              inset 0 0 15px rgba(3, 238, 255, 0.1);
-  animation: glowPulseDark 2s ease-in-out infinite;
+  border: 2px solid #00aaff !important;
+  box-shadow: 0 0 0 4px rgba(0, 170, 255, 0.2), 
+              0 0 20px rgba(0, 170, 255, 0.5), 
+              0 0 40px rgba(0, 170, 255, 0.3), 
+              inset 0 0 15px rgba(0, 170, 255, 0.1) !important;
+  animation: darkGlowPulse 2s ease-in-out infinite !important;
 }
 
-/* Dark mode focus states for skip buttons (pseudo-element) */
-body.dark-mode .skip-link:focus-visible::after,
-body.dark-mode .skipContent:focus-visible::after,
-body.dark-mode [class*="skip"]:focus-visible::after,
-.darkMode .skip-link:focus-visible::after,
-.darkMode .skipContent:focus-visible::after,
-.darkMode [class*="skip"]:focus-visible::after,
-[class*="darkMode"] .skip-link:focus-visible::after,
-[class*="darkMode"] .skipContent:focus-visible::after,
-[class*="darkMode"] [class*="skip"]:focus-visible::after {
-  background: #6172f8;
+/* Ultra-modern dark mode skip link styles */
+body.dark-mode .skip-link,
+body.dark-mode .skipContent,
+.darkMode .skip-link,
+.darkMode .skipContent {
+  background: linear-gradient(135deg, 
+    rgba(17, 24, 39, 0.95) 0%, 
+    rgba(31, 41, 55, 0.9) 50%,
+    rgba(15, 23, 42, 0.92) 100%) !important;
+  color: #f9fafb !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.24),
+    0 8px 24px rgba(0, 0, 0, 0.12),
+    0 1px 3px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1) !important;
+  backdrop-filter: blur(20px) saturate(1.8) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.8) !important;
 }
 
-/* Special handling for toggle button - full border instead of bottom border */
-/* .toggleButton:focus-visible,
-[class*="toggleButton"]:focus-visible {
-  outline: 2px solid #667eea !important;
-  outline-offset: 3px !important;
-  border-radius: 20px;
-} */
-
-/* Remove the bottom border for toggle button */
-.toggleButton:focus-visible::after,
-[class*="toggleButton"]:focus-visible::after {
-  display: none !important;
+body.dark-mode .skip-link:hover,
+body.dark-mode .skipContent:hover,
+.darkMode .skip-link:hover,
+.darkMode .skipContent:hover {
+  background: linear-gradient(135deg, 
+    rgba(31, 41, 55, 0.98) 0%, 
+    rgba(37, 47, 63, 0.95) 50%,
+    rgba(25, 35, 55, 0.97) 100%) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+  transform: translateY(-4px) scale(1.05) !important;
+  box-shadow: 
+    0 25px 50px rgba(0, 0, 0, 0.35),
+    0 12px 30px rgba(0, 0, 0, 0.18),
+    0 4px 12px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.15) !important;
+  backdrop-filter: blur(24px) saturate(2) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(2) !important;
 }
 
-/* Input and textarea focus - use glowing style consistent with other elements */
-input:focus-visible,
-textarea:focus-visible,
-select:focus-visible {
-  outline: none !important;
-  border: 2px solid #2563eb !important;
-  border-radius: 4px !important;
-  background-image: none !important;
-  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1), 
-              0 0 20px rgba(37, 99, 235, 0.4), 
-              0 0 40px rgba(37, 99, 235, 0.2), 
-              inset 0 0 15px rgba(37, 99, 235, 0.1);
-  animation: glowPulse 2s ease-in-out infinite;
-}
-
-/* Dark mode for inputs */
-body.dark-mode input:focus-visible,
-body.dark-mode textarea:focus-visible,
-body.dark-mode select:focus-visible,
-.darkMode input:focus-visible,
-.darkMode textarea:focus-visible,
-.darkMode select:focus-visible {
-  border: 2px solid #03eeff !important;
-  box-shadow: 0 0 0 4px rgba(3, 238, 255, 0.1), 
-              0 0 20px rgba(3, 238, 255, 0.4), 
-              0 0 40px rgba(3, 238, 255, 0.2), 
-              inset 0 0 15px rgba(3, 238, 255, 0.1);
-  animation: glowPulseDark 2s ease-in-out infinite;
-}
-
-input:focus-visible::after,
-textarea:focus-visible::after,
-select:focus-visible::after {
-  display: none; /* Remove pseudo-element for form inputs */
-}
-
-/* Animation for focus bottom border */
-@keyframes focusSlideIn {
-  from {
-    width: 0;
-    opacity: 0;
-    left: 50%;
-    transform: translateX(-50%);
-  }
-  to {
-    width: 100%;
-    opacity: 1;
-    left: 0;
-    transform: translateX(0);
-  }
-}
-
-/* Glow animations for focus states */
-@keyframes glowPulse {
-  0%,
-  100% {
-    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1),
-      0 0 20px rgba(37, 99, 235, 0.4), 0 0 40px rgba(37, 99, 235, 0.2),
-      inset 0 0 15px rgba(37, 99, 235, 0.1);
+/* NEW FOCUS ANIMATIONS */
+@keyframes globalGlowPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 4px rgba(0, 102, 255, 0.2),
+      0 0 20px rgba(0, 102, 255, 0.5), 0 0 40px rgba(0, 102, 255, 0.3),
+      inset 0 0 15px rgba(0, 102, 255, 0.1);
   }
   50% {
-    box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.15),
-      0 0 30px rgba(37, 99, 235, 0.6), 0 0 50px rgba(37, 99, 235, 0.3),
-      inset 0 0 20px rgba(37, 99, 235, 0.15);
+    box-shadow: 0 0 0 6px rgba(0, 102, 255, 0.3),
+      0 0 30px rgba(0, 102, 255, 0.7), 0 0 60px rgba(0, 102, 255, 0.4),
+      inset 0 0 20px rgba(0, 102, 255, 0.2);
   }
 }
 
-@keyframes glowPulseDark {
-  0%,
-  100% {
-    box-shadow: 0 0 0 4px rgba(3, 238, 255, 0.1),
-      0 0 20px rgba(3, 238, 255, 0.4), 0 0 40px rgba(3, 238, 255, 0.2),
-      inset 0 0 15px rgba(3, 238, 255, 0.1);
+@keyframes darkGlowPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 4px rgba(0, 170, 255, 0.2),
+      0 0 20px rgba(0, 170, 255, 0.5), 0 0 40px rgba(0, 170, 255, 0.3),
+      inset 0 0 15px rgba(0, 170, 255, 0.1);
   }
   50% {
-    box-shadow: 0 0 0 6px rgba(3, 238, 255, 0.15),
-      0 0 30px rgba(3, 238, 255, 0.6), 0 0 50px rgba(3, 238, 255, 0.3),
-      inset 0 0 20px rgba(3, 238, 255, 0.15);
+    box-shadow: 0 0 0 6px rgba(0, 170, 255, 0.3),
+      0 0 30px rgba(0, 170, 255, 0.7), 0 0 60px rgba(0, 170, 255, 0.4),
+      inset 0 0 20px rgba(0, 170, 255, 0.2);
   }
 }
 
@@ -591,6 +565,55 @@ body.dark-mode .paragraph,
   background: none;
 }
 
+/* ACCESSIBILITY PAGE FOCUS GLOW */
+.accessibilityFocusVisible {
+  outline: 4px solid rgba(29, 69, 199, 0.5) !important;
+  outline-offset: 4px !important;
+  border-radius: 8px !important;
+  box-shadow: 0 0 20px rgba(29, 69, 199, 0.5), 
+              0 0 40px rgba(29, 69, 199, 0.3),
+              inset 0 0 15px rgba(29, 69, 199, 0.1) !important;
+  animation: accessibilityGlowPulse 2s ease-in-out infinite !important;
+  transition: all 0.3s ease !important;
+}
+
+/* Dark mode accessibility focus glow */
+body.dark-mode .accessibilityFocusVisible,
+.darkMode .accessibilityFocusVisible,
+[data-theme="dark"] .accessibilityFocusVisible {
+  outline-color: rgba(0, 170, 255, 0.5) !important;
+  box-shadow: 0 0 20px rgba(0, 170, 255, 0.5), 
+              0 0 40px rgba(0, 170, 255, 0.3),
+              inset 0 0 15px rgba(0, 170, 255, 0.1) !important;
+  animation: accessibilityDarkGlowPulse 2s ease-in-out infinite !important;
+}
+
+@keyframes accessibilityGlowPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 4px rgba(29, 69, 199, 0.2),
+      0 0 20px rgba(29, 69, 199, 0.5), 0 0 40px rgba(29, 69, 199, 0.3),
+      inset 0 0 15px rgba(29, 69, 199, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(29, 69, 199, 0.3),
+      0 0 30px rgba(29, 69, 199, 0.7), 0 0 60px rgba(29, 69, 199, 0.4),
+      inset 0 0 20px rgba(29, 69, 199, 0.2);
+  }
+}
+
+@keyframes accessibilityDarkGlowPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 4px rgba(0, 170, 255, 0.2),
+      0 0 20px rgba(0, 170, 255, 0.5), 0 0 40px rgba(0, 170, 255, 0.3),
+      inset 0 0 15px rgba(0, 170, 255, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(0, 170, 255, 0.3),
+      0 0 30px rgba(0, 170, 255, 0.7), 0 0 60px rgba(0, 170, 255, 0.4),
+      inset 0 0 20px rgba(0, 170, 255, 0.2);
+  }
+}
+
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   * {
@@ -598,5 +621,16 @@ body.dark-mode .paragraph,
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  
+  /* Disable focus animations for reduced motion users but keep the visual outline */
+  *:focus-visible {
+    animation: none !important;
+  }
+  
+  body.dark-mode *:focus-visible,
+  .darkMode *:focus-visible,
+  [class*="darkMode"] *:focus-visible {
+    animation: none !important;
   }
 }

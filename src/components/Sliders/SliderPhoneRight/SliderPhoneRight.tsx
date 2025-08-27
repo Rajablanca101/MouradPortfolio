@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { useDarkMode } from "../../Hooks/useDarkMode";
+import SkipButton from "../../UI/SkipButton/SkipButton";
 import oceaniaData from "./OceaniaPrototypeBook.json";
 import styles from "./SliderPhoneRight.module.css";
 
@@ -238,14 +239,13 @@ const SliderPhoneRight: React.FC = () => {
     >
       {/* Skip link - hidden until Tab is pressed */}
       {showSkipLink && (
-        <a
+        <SkipButton
           href="#slider-phone-left"
-          className={styles.skipContent}
           id="slider-right-skip-link"
           onClick={handleSliderSkip}
         >
           Skip to whale tracking section
-        </a>
+        </SkipButton>
       )}
 
       {/* Main content wrapper */}

@@ -542,16 +542,16 @@ const DesignCardSlider = () => {
   // Enhanced skip link handler for swiping cards
   const handleSwipingCardsSkip = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
-    const videoSection = (document as any).getElementById("video-section");
-    if (videoSection) {
-      videoSection.scrollIntoView({ behavior: "smooth", block: "start" });
-      (videoSection as any).focus();
+    const gradientTextSection = (document as any).getElementById("gradient-animated-text");
+    if (gradientTextSection) {
+      gradientTextSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      (gradientTextSection as any).focus();
 
       // After focusing the section, focus the skip link inside it
       setTimeout(() => {
-        const videoSkipLink = (document as any).getElementById("video-skip-link");
-        if (videoSkipLink) {
-          (videoSkipLink as any).focus();
+        const gradientSkipLink = (document as any).getElementById("gradient-text-skip-link");
+        if (gradientSkipLink) {
+          (gradientSkipLink as any).focus();
         }
       }, 300); // Give time for smooth scroll to complete
     }
@@ -590,7 +590,7 @@ const DesignCardSlider = () => {
       {/* Skip link for this component */}
       <a
         ref={skipLinkRef}
-        href="#video-section"
+        href="#gradient-animated-text"
         className={styles.skipContent}
         id="swiping-cards-skip-link"
         onClick={handleSwipingCardsSkip}
@@ -601,7 +601,7 @@ const DesignCardSlider = () => {
           (blurTarget as any).style.left = "-9999px";
         }}
       >
-        Skip the collections content
+        Skip to Gradient Text
       </a>
       {/* WCAG FIXES: CRITICAL WCAG FIX - Added proper modal with focus management and ARIA attributes */}
       {enlargedImage && (

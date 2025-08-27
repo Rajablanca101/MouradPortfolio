@@ -24,6 +24,7 @@ import SVGBranding from "../../src/components/SVGS/SVGBranding/SVGBranding";
 import BannerResponsive from "../../src/components/Banner/BannerResponsive/BannerResponsive";
 import SVGTypo from "@/components/SVGS/SVGTypo/SVGTypo";
 import TimeLineBranding from "../../src/components/Text/TimeLineBranding/TimeLineBranding";
+import SkipButton from "../../src/components/UI/SkipButton/SkipButton";
 
 
 const Branding = React.memo(function Branding() {
@@ -34,39 +35,43 @@ const Branding = React.memo(function Branding() {
       {/* <div id="svg-branding">
         <SVGBranding />
       </div> */}
-       <div id="text-skewed-branding">
+       <div id="text-skewed-branding" tabIndex={-1} role="region" aria-label="Text Skewed Branding Section">
         <TextSkewedBranding />
       </div>
-      <div id="timeline-ux">
+      
+      <div id="timeline-ux" tabIndex={-1} role="region" aria-label="Timeline Section">
+        <SkipButton href="#swipping-cards">
+          Skip Timeline - Go to Design Gallery
+        </SkipButton>
         <TimeLineBranding />
       </div>
-      <div id="swipping-cards">
+      <div id="swipping-cards" tabIndex={-1} role="region" aria-label="Design Gallery Section">
         <SwippingCards />
       </div>
       {/* Target for skip gallery link */}
       <div
         id="after-gallery"
+        tabIndex={-1}
         role="region"
         aria-label="Content after design gallery"
       ></div>
      
-     <div>
-
+     <div tabIndex={-1} role="region" aria-label="Banner Section">
       <BannerResponsive/>
      </div>
-      <div id="gradient-animated-text">
+      <div id="gradient-animated-text" tabIndex={-1} role="region" aria-label="Gradient Text Section">
         <GradientAnimatedTextBranding />
       </div>
-      <div id="svg-typo">
+      <div id="svg-typo" tabIndex={-1} role="region" aria-label="SVG Typography Section">
         <SVGTypo />
       </div>
-      <div id="the-heading">
+      <div id="the-heading" tabIndex={-1} role="region" aria-label="Heading Section">
         <TheHeadingBranding />
       </div>
-      <div id="text-lower-third">
+      <div id="text-lower-third" tabIndex={-1} role="region" aria-label="Text Lower Third Section">
         <TextLowerThird />
       </div>
-      <div id="video-section" className={styles.videoSection}>
+      <div id="video-section" className={styles.videoSection} tabIndex={-1} role="region" aria-label="Video Section">
         <BannerVideo />
       </div>
       {/* <div id="fun-facts-branding" tabIndex={-1}>

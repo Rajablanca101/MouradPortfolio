@@ -1,6 +1,11 @@
 /* Skip content styles moved to globals.css */
 /* Focus styles moved to globals.css */
 
+/* Import global skip content styles into CSS module */
+.skipContent {
+  composes: skipContent from global;
+}
+
 /* Dark Mode Base Styles */
 .darkModeBody {
   background: linear-gradient(

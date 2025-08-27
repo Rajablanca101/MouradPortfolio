@@ -1,1 +1,6 @@
 /* SkipButton component styles have been moved to globals.css */
+
+/* Import global skip content styles into CSS module */
+.skipContent {
+  composes: skipContent from global;
+}

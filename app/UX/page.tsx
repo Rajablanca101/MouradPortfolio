@@ -24,7 +24,7 @@ const UX = React.memo(function UX() {
         <SVGUXComp />
       </div>
 
-      <div id="timeline">
+      <div id="timeline" tabIndex={-1} role="region" aria-label="Timeline Section">
         <Timeline />
       </div>
 
@@ -46,13 +46,13 @@ const UX = React.memo(function UX() {
       <div id="gallery">
         <Gallery />
       </div>
-      <div id="slider-phone-right">
+      <div id="slider-phone-right" tabIndex={-1} role="region" aria-label="Phone Slider Right Section">
         <SliderPhoneRight />
       </div>
-      <div id="slider-phone-left">
+      <div id="slider-phone-left" tabIndex={-1} role="region" aria-label="Phone Slider Left Section">
         <SliderPhoneLeft />
       </div>
-      <div id="ux-analytics">
+      <div id="ux-analytics" tabIndex={-1} role="region" aria-label="UX Analytics Section">
         <FanFactsUX />
       </div>
     </div>

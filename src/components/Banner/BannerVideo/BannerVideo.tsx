@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useDarkMode } from "../../Hooks/useDarkMode";
+import SkipButton from "../../UI/SkipButton/SkipButton";
 import styles from "./BannerVideo.module.css";
 
 declare const window: any;
@@ -442,6 +443,11 @@ const BannerVideo = () => {
       <h2 id="video-heading" className={styles.visuallyHidden} tabIndex={-1}>
         Educational Video Content
       </h2>
+
+      {/* Skip Video Button */}
+      <SkipButton href="#footer-section" className={styles.skipVideoButton}>
+        Skip Video
+      </SkipButton>
 
       <div
         ref={containerRef}

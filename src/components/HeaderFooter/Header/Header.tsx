@@ -17,6 +17,7 @@ const Header = (): JSX.Element => {
   const pathname = usePathname();
   const isAccessibilityPage = pathname === "/Accessibility";
   const isUXPage = pathname === "/UX" || pathname === "/ux";
+  const isBrandingPage = pathname === "/Branding" || pathname === "/branding";
   const isArtPage = pathname === "/Art" || pathname === "/art";
 
   // Set client-side flag
@@ -261,14 +262,24 @@ const Header = (): JSX.Element => {
         }, 500); // Wait for scroll to complete
       }
     } else if (isAccessibilityPage) {
-      const dataSourcesElement = document.getElementById("sources-heading");
-      if (dataSourcesElement) {
-        dataSourcesElement.scrollIntoView({
+      const bannerElephantSection = document.getElementById("banner-elephant");
+      if (bannerElephantSection) {
+        bannerElephantSection.scrollIntoView({
           behavior: "smooth",
           block: "start",
         });
-        // Focus on the data sources button
-        dataSourcesElement.focus();
+        
+        setTimeout(() => {
+          bannerElephantSection.setAttribute("tabindex", "-1");
+          bannerElephantSection.focus();
+          
+          // Apply glow effect
+          bannerElephantSection.classList.add("accessibilityFocusVisible");
+          
+          setTimeout(() => {
+            bannerElephantSection.classList.remove("accessibilityFocusVisible");
+          }, 1300);
+        }, 500);
       }
     } else if (pathname === "/") {
       // For home page, skip to textbox-home-container
@@ -283,20 +294,36 @@ const Header = (): JSX.Element => {
           textBoxHomeElement.focus();
         }, 100);
       }
-    } else if (isUXPage) {
-      // For UX page, skip to SliderUXFramework instead of gallery
-      const sliderUXElement = document.getElementById("slider-ux-framework");
-      if (sliderUXElement) {
-        sliderUXElement.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else if (isBrandingPage) {
+      // For Branding page, skip to TimelineBranding
+      const timelineElement = document.getElementById("timeline-ux");
+      if (timelineElement) {
+        timelineElement.scrollIntoView({ behavior: "smooth", block: "start" });
         // Small delay to ensure scroll completes before focusing
         setTimeout(() => {
           // Make the element focusable
-          sliderUXElement.setAttribute("tabindex", "-1");
-          sliderUXElement.focus();
+          timelineElement.setAttribute("tabindex", "-1");
+          timelineElement.focus();
 
           // Trigger a focus event to ensure our handler runs
           const focusEvent = new Event("focus", { bubbles: true });
-          sliderUXElement.dispatchEvent(focusEvent);
+          timelineElement.dispatchEvent(focusEvent);
+        }, 500);
+      }
+    } else if (isUXPage) {
+      // For UX page, skip to Timeline
+      const timelineElement = document.getElementById("timeline");
+      if (timelineElement) {
+        timelineElement.scrollIntoView({ behavior: "smooth", block: "start" });
+        // Small delay to ensure scroll completes before focusing
+        setTimeout(() => {
+          // Make the element focusable
+          timelineElement.setAttribute("tabindex", "-1");
+          timelineElement.focus();
+
+          // Trigger a focus event to ensure our handler runs
+          const focusEvent = new Event("focus", { bubbles: true });
+          timelineElement.dispatchEvent(focusEvent);
         }, 500);
       }
     } else {
@@ -315,13 +342,16 @@ const Header = (): JSX.Element => {
       return "Skip to footer";
     }
     if (isAccessibilityPage) {
-      return "Skip to Skills";
+      return "Skip to main content";
     }
     if (pathname === "/") {
       return "Skip to main content";
     }
+    if (isBrandingPage) {
+      return "Skip to timeline";
+    }
     if (isUXPage) {
-      return "Skip to UX framework";
+      return "Skip to timeline";
     }
     return "Skip to main content";
   };
@@ -332,13 +362,16 @@ const Header = (): JSX.Element => {
       return "#footer-section";
     }
     if (isAccessibilityPage) {
-      return "#sources-heading";
+      return "#banner-elephant";
     }
     if (pathname === "/") {
       return "#textbox-home-container";
     }
+    if (isBrandingPage) {
+      return "#timeline-ux";
+    }
     if (isUXPage) {
-      return "#slider-ux-framework";
+      return "#timeline";
     }
     return "#main";
   };
