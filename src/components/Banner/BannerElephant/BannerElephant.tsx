@@ -14,17 +14,14 @@ const HighlightedText = ({ text, isDarkMode }: { text: string; isDarkMode: boole
     { word: "keyboard accessibility", color: isDarkMode ? "#b3c3ff" : "#6276cc" },
     { word: "semantic HTML", color: isDarkMode ? "#b3c3ff" : "#6276cc" },
     { word: "color contrast", color: isDarkMode ? "#b3c3ff" : "#6276cc" },
+    { word: "closed captions (CC)", color: isDarkMode ? "#b3c3ff" : "#6276cc" },
     { word: "graphs", color: isDarkMode ? "#b3c3ff" : "#6276cc" },
     { word: "images", color: isDarkMode ? "#b3c3ff" : "#6276cc" },
-    { word: "visual", color: isDarkMode ? "#b3c3ff" : "#6276cc" },
-    { word: "hearing", color: isDarkMode ? "#b3c3ff" : "#6276cc" },
-    { word: "physical", color: isDarkMode ? "#b3c3ff" : "#6276cc" },
-    { word: "motor", color: isDarkMode ? "#b3c3ff" : "#6276cc" },
-    { word: "cognitive or learning impairment", color: isDarkMode ? "#b3c3ff" : "#6276cc" },
-    { word: "flashing content", color: isDarkMode ? "#b3c3ff" : "#6276cc" },
     { word: "(ADA)", color: isDarkMode ? "#b3c3ff" : "#6276cc" },
     { word: "Section 508", color: isDarkMode ? "#b3c3ff" : "#6276cc" },
-    { word: "(WCAG)", color: isDarkMode ? "#b3c3ff" : "#6276cc" }
+    { word: "(WCAG)", color: isDarkMode ? "#b3c3ff" : "#6276cc" },
+    { word: "Word", color: isDarkMode ? "#b3c3ff" : "#6276cc" },
+    { word: "PowerPoint", color: isDarkMode ? "#b3c3ff" : "#6276cc" }
   ];
 
   const createRegexPattern = () => {
@@ -173,7 +170,7 @@ export default function BannerElephant({ imageAlt = "Elephant illustration" }) {
           <HighlightedText text="To create inclusive and compliant designs, it's important to understand standards such as the Americans with Disabilities Act (ADA), Section 508, and the Web Content Accessibility Guidelines (WCAG)." isDarkMode={isDarkMode} />
           <br />
           <br />
-          <HighlightedText text="This includes the proper use of ARIA roles, ensuring keyboard accessibility, employing semantic HTML elements, maintaining sufficient color contrast, and using visuals like graphs and images appropriately—all while respecting the needs of users with visual, hearing, physical, motor, and cognitive or learning impairments, as well as those sensitive to flashing content." isDarkMode={isDarkMode} />
+          <HighlightedText text="This includes the proper use of ARIA roles, ensuring keyboard accessibility, employing semantic HTML elements, maintaining sufficient color contrast, providing closed captions (CC) for videos, and using visuals like graphs and images appropriately." isDarkMode={isDarkMode} />
         </p>
       </div>
       <div
