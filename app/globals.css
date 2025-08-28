@@ -353,6 +353,19 @@ body.dark-mode .paragraph {
   z-index: 10;
 }
 
+/* Remove glowing focus effects from form inputs */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  animation: none !important;
+  position: static;
+  z-index: auto;
+}
+
 /* CRITICAL: Remove focus effects for mouse clicks - only show for keyboard navigation */
 *:focus:not(:focus-visible) {
   outline: none;
@@ -371,6 +384,25 @@ body.dark-mode *:focus-visible,
               0 0 40px rgba(0, 170, 255, 0.3), 
               inset 0 0 15px rgba(0, 170, 255, 0.1) !important;
   animation: darkGlowPulse 2s ease-in-out infinite !important;
+}
+
+/* Remove glowing focus effects from form inputs in dark mode */
+body.dark-mode input:focus-visible,
+body.dark-mode textarea:focus-visible,
+body.dark-mode select:focus-visible,
+.darkMode input:focus-visible,
+.darkMode textarea:focus-visible,
+.darkMode select:focus-visible,
+[class*="darkMode"] input:focus-visible,
+[class*="darkMode"] textarea:focus-visible,
+[class*="darkMode"] select:focus-visible {
+  outline: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  animation: none !important;
+  position: static;
+  z-index: auto;
 }
 
 /* Ultra-modern dark mode skip link styles */

@@ -79,12 +79,31 @@
   font-size: 0.85rem;
   font-family: roboto, Arial, sans-serif;
   transition: all 0.3s ease;
+  outline: none;
 }
 
 .formGroup input::placeholder,
 .formGroup textarea::placeholder {
   color: rgba(255, 255, 255, 0.4);
   transition: all 0.3s ease;
+}
+
+/* Focus animation - similar to SwippingCards search input */
+.formGroup input:focus,
+.formGroup textarea:focus {
+  border-bottom: 2px solid transparent;
+  background-image: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 2px;
+  background-position: 0 100%;
+  transition: all 0.3s ease;
+}
+
+.formGroup input:focus::placeholder,
+.formGroup textarea:focus::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+  transform: translateY(-2px);
+  transition: transform 0.3s ease;
 }
 
 /* Form input focus styles moved to globals.css */
