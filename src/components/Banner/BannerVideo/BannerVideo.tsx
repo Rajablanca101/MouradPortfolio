@@ -53,7 +53,7 @@ interface VideoTranscript {
 // Inline transcript data
 const videoTranscript: VideoTranscript = {
   title: "US Road Signs Guide",
-  videoId: "kzL-nXvusYI",
+  videoId: "C1LCqmpxOYE",
   duration: "8:45",
   language: "en",
   chapters: [
@@ -518,7 +518,7 @@ const BannerVideo = () => {
               <ul>
                 <li>This video includes synchronized captions</li>
                 <li>
-                  To enable captions, click the CC button in the video player
+                  To enable captions, click the captions button in the video player
                 </li>
                 <li>
                   For keyboard navigation: Tab to focus, Space to play/pause
