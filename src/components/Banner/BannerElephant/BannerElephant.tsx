@@ -20,8 +20,11 @@ const HighlightedText = ({ text, isDarkMode }: { text: string; isDarkMode: boole
     { word: "(ADA)", color: isDarkMode ? "#b3c3ff" : "#6276cc" },
     { word: "Section 508", color: isDarkMode ? "#b3c3ff" : "#6276cc" },
     { word: "(WCAG)", color: isDarkMode ? "#b3c3ff" : "#6276cc" },
+    { word: "webpage", color: isDarkMode ? "#b3c3ff" : "#6276cc" },
+    { word: "video", color: isDarkMode ? "#b3c3ff" : "#6276cc" },
     { word: "Word", color: isDarkMode ? "#b3c3ff" : "#6276cc" },
-    { word: "PowerPoint", color: isDarkMode ? "#b3c3ff" : "#6276cc" }
+    { word: "PowerPoint", color: isDarkMode ? "#b3c3ff" : "#6276cc" },
+    { word: "PDF", color: isDarkMode ? "#b3c3ff" : "#6276cc" }
   ];
 
   const createRegexPattern = () => {
@@ -164,7 +167,7 @@ export default function BannerElephant({ imageAlt = "Elephant illustration" }) {
           It&rsquo;s Time to Address the Elephant in the Room
         </h1>
         <p className="paragraph">
-          <HighlightedText text="Whether you're working with a webpage, Word document, PowerPoint presentation, or PDF, accessibility is the key to effective communication with all audiences." isDarkMode={isDarkMode} />
+          <HighlightedText text="Whether you're working with a webpage, video content, Word document, PowerPoint presentation, or PDF, accessibility is the key to effective communication with all audiences." isDarkMode={isDarkMode} />
           <br />
           <br />
           <HighlightedText text="To create inclusive and compliant designs, it's important to understand standards such as the Americans with Disabilities Act (ADA), Section 508, and the Web Content Accessibility Guidelines (WCAG)." isDarkMode={isDarkMode} />
