@@ -72,7 +72,7 @@ const ArtLincoln = () => {
         <h3 className={styles.subtitle}>Oil On Canvas: 36 x 48 Inches</h3>
         <div className={styles.decorativeLine} aria-hidden="true"></div>
         <p className={styles.textContent}>
-          This artwork serves as a tribute to Abraham ArtLincoln, a pivotal
+          This artwork serves as a tribute to Abraham Lincoln, a pivotal
           figure in ending slavery in the United States. Using black and white
           oil paint, my aim was to emphasize the theme of the suffering endured
           by enslaved individuals.
@@ -80,12 +80,12 @@ const ArtLincoln = () => {
           <br />
           The deliberate choice of a monochromatic palette symbolizes the stark
           contrast between oppression and liberation, representing the
-          historical burden and the hope of emancipation under ArtLincoln&apos;s
+          historical burden and the hope of emancipation under Lincoln&apos;s
           leadership. Each brushstroke reflects the tension between darkness and
           light, evoking the weight of injustice and the promise of freedom. The
           absence of color strips away distraction, inviting the viewer to
           confront the raw emotion of this chapter in history. Through this
-          piece, I seek not only to honor ArtLincoln&apos;s legacy, but also to echo
+          piece, I seek not only to honor Lincoln&apos;s legacy, but also to echo
           the voices of those who endured unimaginable hardship.
         </p>
       </div>

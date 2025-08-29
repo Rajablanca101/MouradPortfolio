@@ -52,7 +52,7 @@ const SVGArt = () => {
             <br />
             <br />
             For me, painting is more than a passion; it&apos;s a means of
-            translating ArtDreams into 2D and sometimes 3D shapes. Every time I
+            translating art dreams into 2D and sometimes 3D shapes. Every time I
             pick up my palette knife or brush, I find myself pondering Kazimir
             Malevich&apos;s theory of the &ldquo;death of art.&rdquo; As long as
             this theory remains theoretical and not a reality, I believe
