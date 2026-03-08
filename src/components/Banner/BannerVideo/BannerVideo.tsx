@@ -336,9 +336,7 @@ const BannerVideo = () => {
         // Remove the glow class after a delay
         setTimeout(() => {
           if (containerRef.current) {
-            (containerRef.current as any).classList.remove(
-              styles.maintainGlow
-            );
+            (containerRef.current as any).classList.remove(styles.maintainGlow);
           }
         }, 2000); // Keep glow for 2 seconds
       }, 100);
@@ -431,14 +429,12 @@ const BannerVideo = () => {
     ));
   };
 
-
   return (
     <section
       className={`${styles.BannerVideo} ${isDarkMode ? styles.darkMode : ""}`}
       aria-labelledby="video-heading"
       data-theme={isDarkMode ? "dark" : "light"}
     >
-
       {/* Hidden heading for semantic structure and focus management */}
       <h2 id="video-heading" className={styles.visuallyHidden} tabIndex={-1}>
         Educational Video Content
@@ -469,17 +465,15 @@ const BannerVideo = () => {
         )}
 
         <iframe
-          // Force caption display and hide YouTube UI elements
-          src={`https://www.youtube.com/embed/${videoId}?cc_load_policy=1&hl=en&cc_lang_pref=en&modestbranding=1&rel=0&showinfo=0&controls=1&disablekb=0&fs=0&iv_load_policy=3&autohide=1&wmode=transparent`}
+          src={`https://www.youtube.com/embed/${videoId}?cc_load_policy=1&hl=en&cc_lang_pref=en&modestbranding=1&rel=0&showinfo=0&controls=1&disablekb=0&iv_load_policy=3&autohide=1&wmode=transparent`}
           title={`${videoTranscript.title} - Educational video with captions`}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen={false}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+          allowFullScreen
           className={styles.videoIframe}
           aria-label="YouTube video player - Captions available through video controls"
-          // Add error handling
           onError={() => setVideoError(true)}
           loading="lazy"
-          referrerPolicy="no-referrer"
+          referrerPolicy="strict-origin-when-cross-origin"
         />
 
         {/* Fallback content for iframe failures */}
@@ -518,7 +512,8 @@ const BannerVideo = () => {
               <ul>
                 <li>This video includes synchronized captions</li>
                 <li>
-                  To enable captions, click the captions button in the video player
+                  To enable captions, click the captions button in the video
+                  player
                 </li>
                 <li>
                   For keyboard navigation: Tab to focus, Space to play/pause
