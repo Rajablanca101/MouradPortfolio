@@ -24,7 +24,10 @@
       "Bash(find:*)",
       "Bash(mkdir:*)",
       "Bash(move \"src/components/PDFDownload/UXFramework.pdf\" \"public/UXFramework.pdf\")",
-      "Bash(curl:*)"
+      "Bash(curl:*)",
+      "Read(//Users/mousa/Desktop/HHR_analytics/**)",
+      "Bash(mkdir -p /Users/mousa/Desktop/MouradPortfolio/public/Private)",
+      "Bash(cp \"/Users/mousa/Desktop/HHR_analytics/HHR Space Analytics.html\" \"/Users/mousa/Desktop/MouradPortfolio/public/Private/index.html\")"
     ],
     "deny": []
   }
