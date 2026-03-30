@@ -1447,6 +1447,7 @@
         margin-top: 20px;
       }
 
+      /* ── TABLET ── */
       @media (max-width: 900px) {
         .main {
           padding: 20px;
@@ -1466,6 +1467,87 @@
         .nav-tabs {
           padding: 12px 20px 0;
         }
+        [style*="grid-template-columns: repeat(4"],
+        [style*="grid-template-columns:repeat(4"],
+        [style*="grid-template-columns: repeat(5"],
+        [style*="grid-template-columns:repeat(5"] {
+          grid-template-columns: repeat(2, 1fr) !important;
+        }
+        [style*="grid-template-columns: 2fr 3fr"],
+        [style*="grid-template-columns:2fr 3fr"] {
+          grid-template-columns: 1fr !important;
+        }
+        .card:has(.ranked-table) {
+          overflow: visible;
+        }
+        .ranked-table {
+          display: block;
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+        }
+        table[style*="border-collapse"] {
+          display: block;
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+        }
+        svg[width="220"] {
+          width: 180px !important;
+          height: 180px !important;
+        }
+      }
+
+      /* ── SMALL TABLET / LARGE PHONE ── */
+      @media (max-width: 680px) {
+        .main { padding: 16px; }
+        .header { padding: 16px; }
+        .card { padding: 18px; }
+        .cards-row { gap: 14px; margin-bottom: 32px; }
+        [style*="grid-template-columns: repeat(3"],
+        [style*="grid-template-columns:repeat(3"],
+        [style*="grid-template-columns: repeat(2"],
+        [style*="grid-template-columns:repeat(2"],
+        [style*="grid-template-columns: 1fr 1fr"],
+        [style*="grid-template-columns:1fr 1fr"],
+        [style*="grid-template-columns: repeat(4"],
+        [style*="grid-template-columns:repeat(4"],
+        [style*="grid-template-columns: repeat(5"],
+        [style*="grid-template-columns:repeat(5"] {
+          grid-template-columns: 1fr !important;
+        }
+        svg[width="220"] { width: 160px !important; height: 160px !important; }
+        [style*="min-width:180px"],
+        [style*="min-width: 180px"],
+        [style*="min-width:140px"],
+        [style*="min-width: 140px"] {
+          min-width: 0 !important;
+        }
+        [style*="font-size:52px"],
+        [style*="font-size: 52px"] { font-size: 36px !important; }
+        [style*="font-size:36px"],
+        [style*="font-size: 36px"] { font-size: 28px !important; }
+        [style*="font-size:32px"],
+        [style*="font-size: 32px"] { font-size: 24px !important; }
+        [style*="font-size:26px"],
+        [style*="font-size: 26px"] { font-size: 20px !important; }
+        [style*="font-size:24px"],
+        [style*="font-size: 24px"] { font-size: 18px !important; }
+        .tab-btn { padding: 10px 14px; font-size: 13px; }
+        .nav-tabs { margin-bottom: 60px; }
+      }
+
+      /* ── MOBILE ── */
+      @media (max-width: 480px) {
+        .main { padding: 12px; }
+        .header { padding: 12px; }
+        .card { padding: 14px; border-radius: 8px; }
+        .cards-row { gap: 10px; margin-bottom: 24px; }
+        .nav-tabs { gap: 2px; padding: 8px 12px 0; margin-bottom: 40px; }
+        .tab-btn { padding: 8px 10px; font-size: 12px; }
+        svg[width="220"] { width: 140px !important; height: 140px !important; }
+        [style*="font-size:52px"],
+        [style*="font-size: 52px"] { font-size: 28px !important; }
+        [style*="font-size:36px"],
+        [style*="font-size: 36px"] { font-size: 22px !important; }
       }
 
       /* ── PRINT STYLES: 17×11 in landscape, graphs never cut ── */
@@ -6127,7 +6209,7 @@
                       margin-top: 2px;
                     "
                   >
-                    661 bookings · 9.0% of total slots for the entire year
+                    652 bookings · 8.9% of total slots for the entire year
                   </div>
                 </div>
                 <div
@@ -6160,7 +6242,7 @@
                       margin-top: 2px;
                     "
                   >
-                    244 bookings · 40.7% occupancy rate for the entire year
+                    227 bookings · 37.8% occupancy rate for the entire year
                   </div>
                 </div>
                 <div
@@ -6193,7 +6275,7 @@
                       margin-top: 2px;
                     "
                   >
-                    116 bookings · 19.3% occupancy rate for the entire year
+                    109 bookings · 18.2% occupancy rate for the entire year
                   </div>
                 </div>
               </div>
@@ -6294,452 +6376,222 @@
                 <tbody>
                   <tr>
                     <td class="rank-num">1</td>
-                    <td
-                      style="
-                        max-width: 160px;
-                        white-space: nowrap;
-                        overflow: hidden;
-                        text-overflow: ellipsis;
-                      "
-                    >
-                      Francisco Garcia
+                    <td style="max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                      Valerie A Sacchetti
                     </td>
                     <td>
-                      <span
-                        class="dept-badge"
-                        style="
-                          background: #f7c94f22;
-                          color: #f7c94f;
-                          font-size: 13px;
-                          padding: 3px 10px;
-                        "
-                        >FAA</span
-                      >
+                      <span class="dept-badge" style="background:#f7724f22;color:#f7724f;font-size:13px;padding:3px 10px;">HRC</span>
                     </td>
                     <td>
                       <div class="inline-bar">
                         <div class="inline-bar-track">
-                          <div
-                            class="inline-bar-fill"
-                            style="width: 100%; background: #f7c94f"
-                          ></div>
+                          <div class="inline-bar-fill" style="width:100%;background:#f7724f"></div>
                         </div>
                       </div>
                     </td>
-                    <td
-                      style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text)"
-                    >
-                      90
+                    <td style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text)">
+                      82
                     </td>
-                    <td
-                      style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#f7724f"
-                    >
+                    <td style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#f7724f">
                       20
                     </td>
                   </tr>
                   <tr>
                     <td class="rank-num">2</td>
-                    <td
-                      style="
-                        max-width: 160px;
-                        white-space: nowrap;
-                        overflow: hidden;
-                        text-overflow: ellipsis;
-                      "
-                    >
-                      Patrick W Conlan
-                    </td>
-                    <td>
-                      <span
-                        class="dept-badge"
-                        style="
-                          background: #ff64d722;
-                          color: #ff64d7;
-                          font-size: 13px;
-                          padding: 3px 10px;
-                        "
-                        >TAO</span
-                      >
-                    </td>
-                    <td>
-                      <div class="inline-bar">
-                        <div class="inline-bar-track">
-                          <div
-                            class="inline-bar-fill"
-                            style="width: 93%; background: #ff64d7"
-                          ></div>
-                        </div>
-                      </div>
-                    </td>
-                    <td
-                      style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text)"
-                    >
-                      84
-                    </td>
-                    <td
-                      style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#f7724f"
-                    >
-                      6
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="rank-num">3</td>
-                    <td
-                      style="
-                        max-width: 160px;
-                        white-space: nowrap;
-                        overflow: hidden;
-                        text-overflow: ellipsis;
-                      "
-                    >
-                      Ms Stephanie M Cambra
-                    </td>
-                    <td>
-                      <span
-                        class="dept-badge"
-                        style="
-                          background: #80baff22;
-                          color: #80baff;
-                          font-size: 13px;
-                          padding: 3px 10px;
-                        "
-                        >LER</span
-                      >
-                    </td>
-                    <td>
-                      <div class="inline-bar">
-                        <div class="inline-bar-track">
-                          <div
-                            class="inline-bar-fill"
-                            style="width: 88%; background: #80baff"
-                          ></div>
-                        </div>
-                      </div>
-                    </td>
-                    <td
-                      style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text)"
-                    >
-                      79
-                    </td>
-                    <td
-                      style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#f7724f"
-                    >
-                      7
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="rank-num">4</td>
-                    <td
-                      style="
-                        max-width: 160px;
-                        white-space: nowrap;
-                        overflow: hidden;
-                        text-overflow: ellipsis;
-                      "
-                    >
-                      Valerie A Sacchetti
-                    </td>
-                    <td>
-                      <span
-                        class="dept-badge"
-                        style="
-                          background: #f7724f22;
-                          color: #f7724f;
-                          font-size: 13px;
-                          padding: 3px 10px;
-                        "
-                        >HRC</span
-                      >
-                    </td>
-                    <td>
-                      <div class="inline-bar">
-                        <div class="inline-bar-track">
-                          <div
-                            class="inline-bar-fill"
-                            style="width: 88%; background: #f7724f"
-                          ></div>
-                        </div>
-                      </div>
-                    </td>
-                    <td
-                      style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text)"
-                    >
-                      79
-                    </td>
-                    <td
-                      style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#f7724f"
-                    >
-                      20
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="rank-num">5</td>
-                    <td
-                      style="
-                        max-width: 160px;
-                        white-space: nowrap;
-                        overflow: hidden;
-                        text-overflow: ellipsis;
-                      "
-                    >
+                    <td style="max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
                       Marybeth Godwin
                     </td>
                     <td>
-                      <span
-                        class="dept-badge"
-                        style="
-                          background: #ff64d722;
-                          color: #ff64d7;
-                          font-size: 13px;
-                          padding: 3px 10px;
-                        "
-                        >TAO</span
-                      >
+                      <span class="dept-badge" style="background:#ff64d722;color:#ff64d7;font-size:13px;padding:3px 10px;">TAO</span>
                     </td>
                     <td>
                       <div class="inline-bar">
                         <div class="inline-bar-track">
-                          <div
-                            class="inline-bar-fill"
-                            style="width: 81%; background: #ff64d7"
-                          ></div>
+                          <div class="inline-bar-fill" style="width:91%;background:#ff64d7"></div>
                         </div>
                       </div>
                     </td>
-                    <td
-                      style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text)"
-                    >
-                      73
+                    <td style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text)">
+                      75
                     </td>
-                    <td
-                      style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#f7724f"
-                    >
+                    <td style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#f7724f">
                       32
                     </td>
                   </tr>
                   <tr>
-                    <td class="rank-num">6</td>
-                    <td
-                      style="
-                        max-width: 160px;
-                        white-space: nowrap;
-                        overflow: hidden;
-                        text-overflow: ellipsis;
-                      "
-                    >
+                    <td class="rank-num">3</td>
+                    <td style="max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
                       Erica L Barnes
                     </td>
                     <td>
-                      <span
-                        class="dept-badge"
-                        style="
-                          background: #f7724f22;
-                          color: #f7724f;
-                          font-size: 13px;
-                          padding: 3px 10px;
-                        "
-                        >HRC</span
-                      >
+                      <span class="dept-badge" style="background:#f7724f22;color:#f7724f;font-size:13px;padding:3px 10px;">HRC</span>
                     </td>
                     <td>
                       <div class="inline-bar">
                         <div class="inline-bar-track">
-                          <div
-                            class="inline-bar-fill"
-                            style="width: 78%; background: #f7724f"
-                          ></div>
+                          <div class="inline-bar-fill" style="width:85%;background:#f7724f"></div>
                         </div>
                       </div>
                     </td>
-                    <td
-                      style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text)"
-                    >
+                    <td style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text)">
                       70
                     </td>
-                    <td
-                      style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#f7724f"
-                    >
+                    <td style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#f7724f">
                       14
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="rank-num">4</td>
+                    <td style="max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                      Kerry A. Bonner
+                    </td>
+                    <td>
+                      <span class="dept-badge" style="background:#80baff22;color:#80baff;font-size:13px;padding:3px 10px;">LER</span>
+                    </td>
+                    <td>
+                      <div class="inline-bar">
+                        <div class="inline-bar-track">
+                          <div class="inline-bar-fill" style="width:83%;background:#80baff"></div>
+                        </div>
+                      </div>
+                    </td>
+                    <td style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text)">
+                      68
+                    </td>
+                    <td style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#f7724f">
+                      14
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="rank-num">5</td>
+                    <td style="max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                      Patrick W Conlan
+                    </td>
+                    <td>
+                      <span class="dept-badge" style="background:#ff64d722;color:#ff64d7;font-size:13px;padding:3px 10px;">TAO</span>
+                    </td>
+                    <td>
+                      <div class="inline-bar">
+                        <div class="inline-bar-track">
+                          <div class="inline-bar-fill" style="width:82%;background:#ff64d7"></div>
+                        </div>
+                      </div>
+                    </td>
+                    <td style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text)">
+                      67
+                    </td>
+                    <td style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#f7724f">
+                      5
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="rank-num">6</td>
+                    <td style="max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                      Bridget Snead
+                    </td>
+                    <td>
+                      <span class="dept-badge" style="background:#ff64d722;color:#ff64d7;font-size:13px;padding:3px 10px;">TAO</span>
+                    </td>
+                    <td>
+                      <div class="inline-bar">
+                        <div class="inline-bar-track">
+                          <div class="inline-bar-fill" style="width:77%;background:#ff64d7"></div>
+                        </div>
+                      </div>
+                    </td>
+                    <td style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text)">
+                      63
+                    </td>
+                    <td style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#f7724f">
+                      24
                     </td>
                   </tr>
                   <tr>
                     <td class="rank-num">7</td>
-                    <td
-                      style="
-                        max-width: 160px;
-                        white-space: nowrap;
-                        overflow: hidden;
-                        text-overflow: ellipsis;
-                      "
-                    >
-                      Kerry A. Bonner
-                    </td>
-                    <td>
-                      <span
-                        class="dept-badge"
-                        style="
-                          background: #80baff22;
-                          color: #80baff;
-                          font-size: 13px;
-                          padding: 3px 10px;
-                        "
-                        >LER</span
-                      >
-                    </td>
-                    <td>
-                      <div class="inline-bar">
-                        <div class="inline-bar-track">
-                          <div
-                            class="inline-bar-fill"
-                            style="width: 73%; background: #80baff"
-                          ></div>
-                        </div>
-                      </div>
-                    </td>
-                    <td
-                      style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text)"
-                    >
-                      66
-                    </td>
-                    <td
-                      style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#f7724f"
-                    >
-                      14
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="rank-num">8</td>
-                    <td
-                      style="
-                        max-width: 160px;
-                        white-space: nowrap;
-                        overflow: hidden;
-                        text-overflow: ellipsis;
-                      "
-                    >
+                    <td style="max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
                       Carole H Bradford
                     </td>
                     <td>
-                      <span
-                        class="dept-badge"
-                        style="
-                          background: #f7724f22;
-                          color: #f7724f;
-                          font-size: 13px;
-                          padding: 3px 10px;
-                        "
-                        >HRC</span
-                      >
+                      <span class="dept-badge" style="background:#f7724f22;color:#f7724f;font-size:13px;padding:3px 10px;">HRC</span>
                     </td>
                     <td>
                       <div class="inline-bar">
                         <div class="inline-bar-track">
-                          <div
-                            class="inline-bar-fill"
-                            style="width: 67%; background: #f7724f"
-                          ></div>
+                          <div class="inline-bar-fill" style="width:74%;background:#f7724f"></div>
                         </div>
                       </div>
                     </td>
-                    <td
-                      style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text)"
-                    >
-                      60
+                    <td style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text)">
+                      61
                     </td>
-                    <td
-                      style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#f7724f"
-                    >
+                    <td style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#f7724f">
                       10
                     </td>
                   </tr>
                   <tr>
-                    <td class="rank-num">9</td>
-                    <td
-                      style="
-                        max-width: 160px;
-                        white-space: nowrap;
-                        overflow: hidden;
-                        text-overflow: ellipsis;
-                      "
-                    >
+                    <td class="rank-num">8</td>
+                    <td style="max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
                       Melissa W. Brown
                     </td>
                     <td>
-                      <span
-                        class="dept-badge"
-                        style="
-                          background: #4f8ef722;
-                          color: #4f8ef7;
-                          font-size: 13px;
-                          padding: 3px 10px;
-                        "
-                        >CWD</span
-                      >
+                      <span class="dept-badge" style="background:#4f8ef722;color:#4f8ef7;font-size:13px;padding:3px 10px;">CWD</span>
                     </td>
                     <td>
                       <div class="inline-bar">
                         <div class="inline-bar-track">
-                          <div
-                            class="inline-bar-fill"
-                            style="width: 67%; background: #4f8ef7"
-                          ></div>
+                          <div class="inline-bar-fill" style="width:73%;background:#4f8ef7"></div>
                         </div>
                       </div>
                     </td>
-                    <td
-                      style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text)"
-                    >
+                    <td style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text)">
                       60
                     </td>
-                    <td
-                      style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#f7724f"
-                    >
+                    <td style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#f7724f">
                       8
                     </td>
                   </tr>
                   <tr>
-                    <td class="rank-num">10</td>
-                    <td
-                      style="
-                        max-width: 160px;
-                        white-space: nowrap;
-                        overflow: hidden;
-                        text-overflow: ellipsis;
-                      "
-                    >
+                    <td class="rank-num">9</td>
+                    <td style="max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
                       Justin Crim
                     </td>
                     <td>
-                      <span
-                        class="dept-badge"
-                        style="
-                          background: #4f8ef722;
-                          color: #4f8ef7;
-                          font-size: 13px;
-                          padding: 3px 10px;
-                        "
-                        >CWD</span
-                      >
+                      <span class="dept-badge" style="background:#4f8ef722;color:#4f8ef7;font-size:13px;padding:3px 10px;">CWD</span>
                     </td>
                     <td>
                       <div class="inline-bar">
                         <div class="inline-bar-track">
-                          <div
-                            class="inline-bar-fill"
-                            style="width: 63%; background: #4f8ef7"
-                          ></div>
+                          <div class="inline-bar-fill" style="width:71%;background:#4f8ef7"></div>
                         </div>
                       </div>
                     </td>
-                    <td
-                      style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text)"
-                    >
-                      57
+                    <td style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text)">
+                      58
                     </td>
-                    <td
-                      style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#f7724f"
-                    >
+                    <td style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#f7724f">
                       6
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="rank-num">10</td>
+                    <td style="max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                      Brian M Thibeault
+                    </td>
+                    <td>
+                      <span class="dept-badge" style="background:#ff64d722;color:#ff64d7;font-size:13px;padding:3px 10px;">TAO</span>
+                    </td>
+                    <td>
+                      <div class="inline-bar">
+                        <div class="inline-bar-track">
+                          <div class="inline-bar-fill" style="width:68%;background:#ff64d7"></div>
+                        </div>
+                      </div>
+                    </td>
+                    <td style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text)">
+                      56
+                    </td>
+                    <td style="text-align:right;font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#f7724f">
+                      12
                     </td>
                   </tr>
                 </tbody>
@@ -6883,41 +6735,41 @@
           <!-- DONUT: Confirmed vs Cancellations -->
           <div class="card" style="margin-bottom:20px;display:flex;align-items:center;justify-content:center;gap:48px;padding:28px 40px;">
             <svg width="220" height="220" viewBox="0 0 220 220">
-              <!-- Confirmed: 80.1% -->
+              <!-- Confirmed: 79.8% -->
               <circle cx="110" cy="110" r="90" fill="none" stroke="var(--surface2)" stroke-width="20"></circle>
               <circle cx="110" cy="110" r="90" fill="none" stroke="#8df78b" stroke-width="20"
-                stroke-dasharray="452.93 112.84" stroke-linecap="butt"
+                stroke-dasharray="451.20 114.29" stroke-linecap="butt"
                 transform="rotate(-90 110 110)"></circle>
-              <!-- Manual: 12.9% -->
+              <!-- Manual: 13.2% -->
               <circle cx="110" cy="110" r="90" fill="none" stroke="#f7724f" stroke-width="20"
-                stroke-dasharray="73.01 492.76" stroke-linecap="butt"
+                stroke-dasharray="74.80 490.69" stroke-linecap="butt"
                 transform="rotate(-90 110 110)"
-                stroke-dashoffset="-452.93"></circle>
+                stroke-dashoffset="-451.20"></circle>
               <!-- Automatic: 7.0% -->
               <circle cx="110" cy="110" r="90" fill="none" stroke="#b56eff" stroke-width="20"
-                stroke-dasharray="39.58 526.19" stroke-linecap="butt"
+                stroke-dasharray="39.49 525.99" stroke-linecap="butt"
                 transform="rotate(-90 110 110)"
-                stroke-dashoffset="-525.94"></circle>
-              <text x="110" y="102" text-anchor="middle" font-family="Arial, sans-serif" font-size="36" font-weight="900" fill="var(--text-svg, white)">2,726</text>
+                stroke-dashoffset="-525.99"></circle>
+              <text x="110" y="102" text-anchor="middle" font-family="Arial, sans-serif" font-size="36" font-weight="900" fill="var(--text-svg, white)">2,563</text>
               <text x="110" y="126" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="900" fill="#c0c8de">TOTAL REQUESTS</text>
             </svg>
             <div style="display:flex;flex-direction:column;gap:16px;">
               <div style="display:flex;align-items:center;gap:12px;">
                 <div style="width:14px;height:14px;border-radius:3px;background:#8df78b;flex-shrink:0;"></div>
                 <span style="font-family:'DM Mono',monospace;font-size:14px;color:var(--text);min-width:180px;">Confirmed Bookings</span>
-                <span style="font-family:'DM Mono',monospace;font-size:15px;font-weight:600;color:#8df78b;min-width:60px;text-align:right;">2,183</span>
-                <span style="font-family:'DM Mono',monospace;font-size:13px;color:#c0c8de;min-width:50px;text-align:right;">80.1%</span>
+                <span style="font-family:'DM Mono',monospace;font-size:15px;font-weight:600;color:#8df78b;min-width:60px;text-align:right;">2,045</span>
+                <span style="font-family:'DM Mono',monospace;font-size:13px;color:#c0c8de;min-width:50px;text-align:right;">79.8%</span>
               </div>
               <div style="display:flex;align-items:center;gap:12px;">
                 <div style="width:14px;height:14px;border-radius:3px;background:#f7724f;flex-shrink:0;"></div>
                 <span style="font-family:'DM Mono',monospace;font-size:14px;color:var(--text);min-width:180px;">Manual Cancellations</span>
-                <span style="font-family:'DM Mono',monospace;font-size:15px;font-weight:600;color:#f7724f;min-width:60px;text-align:right;">352</span>
-                <span style="font-family:'DM Mono',monospace;font-size:13px;color:#c0c8de;min-width:50px;text-align:right;">12.9%</span>
+                <span style="font-family:'DM Mono',monospace;font-size:15px;font-weight:600;color:#f7724f;min-width:60px;text-align:right;">339</span>
+                <span style="font-family:'DM Mono',monospace;font-size:13px;color:#c0c8de;min-width:50px;text-align:right;">13.2%</span>
               </div>
               <div style="display:flex;align-items:center;gap:12px;">
                 <div style="width:14px;height:14px;border-radius:3px;background:#b56eff;flex-shrink:0;"></div>
                 <span style="font-family:'DM Mono',monospace;font-size:14px;color:var(--text);min-width:180px;">Automatic Cancellations</span>
-                <span style="font-family:'DM Mono',monospace;font-size:15px;font-weight:600;color:#b56eff;min-width:60px;text-align:right;">191</span>
+                <span style="font-family:'DM Mono',monospace;font-size:15px;font-weight:600;color:#b56eff;min-width:60px;text-align:right;">179</span>
                 <span style="font-family:'DM Mono',monospace;font-size:13px;color:#c0c8de;min-width:50px;text-align:right;">7.0%</span>
               </div>
             </div>
@@ -6933,7 +6785,7 @@
                 <div class="bar-item">
                   <div class="bar-meta">
                     <span class="bar-name">TAO</span>
-                    <span class="bar-value" style="color: #f7c94f">14.6%</span>
+                    <span class="bar-value" style="color: #f7c94f">26.6%</span>
                   </div>
                   <div
                     class="bar-track"
@@ -6942,7 +6794,7 @@
                     <div
                       class="bar-fill"
                       style="
-                        width: 14.6%;
+                        width: 26.6%;
                         background: #f7c94f;
                         height: 12px;
                         border-radius: 6px;
@@ -6953,7 +6805,7 @@
                 <div class="bar-item">
                   <div class="bar-meta">
                     <span class="bar-name">HRC</span>
-                    <span class="bar-value" style="color: #f7c94f">14.2%</span>
+                    <span class="bar-value" style="color: #f7c94f">29.3%</span>
                   </div>
                   <div
                     class="bar-track"
@@ -6962,7 +6814,7 @@
                     <div
                       class="bar-fill"
                       style="
-                        width: 14.2%;
+                        width: 29.3%;
                         background: #f7c94f;
                         height: 12px;
                         border-radius: 6px;
@@ -6973,7 +6825,7 @@
                 <div class="bar-item">
                   <div class="bar-meta">
                     <span class="bar-name">LER</span>
-                    <span class="bar-value" style="color: #f7c94f">14.3%</span>
+                    <span class="bar-value" style="color: #f7c94f">8.5%</span>
                   </div>
                   <div
                     class="bar-track"
@@ -6982,7 +6834,7 @@
                     <div
                       class="bar-fill"
                       style="
-                        width: 14.3%;
+                        width: 8.5%;
                         background: #f7c94f;
                         height: 12px;
                         border-radius: 6px;
@@ -6993,7 +6845,7 @@
                 <div class="bar-item">
                   <div class="bar-meta">
                     <span class="bar-name">FAA</span>
-                    <span class="bar-value" style="color: #f7c94f">10.2%</span>
+                    <span class="bar-value" style="color: #f7c94f">12.5%</span>
                   </div>
                   <div
                     class="bar-track"
@@ -7002,7 +6854,7 @@
                     <div
                       class="bar-fill"
                       style="
-                        width: 10.2%;
+                        width: 12.5%;
                         background: #f7c94f;
                         height: 12px;
                         border-radius: 6px;
@@ -7013,7 +6865,7 @@
                 <div class="bar-item">
                   <div class="bar-meta">
                     <span class="bar-name">CWD</span>
-                    <span class="bar-value" style="color: #80baff">10.2%</span>
+                    <span class="bar-value" style="color: #80baff">22.0%</span>
                   </div>
                   <div
                     class="bar-track"
@@ -7022,7 +6874,7 @@
                     <div
                       class="bar-fill"
                       style="
-                        width: 10.2%;
+                        width: 22.0%;
                         background: #80baff;
                         height: 12px;
                         border-radius: 6px;
@@ -7042,14 +6894,14 @@
                   line-height: 1.6;
                 "
               >
-                Manual cancellations: <strong style="color: var(--text)">352</strong> <strong style="color: #f5e642;margin-left:50px">(64.8%)</strong><br>
-                Automatic cancellations: <strong style="color: var(--text)">191</strong> <strong style="color: #5ef5ec;margin-left:50px">(35.2%)</strong>
+                Manual cancellations: <strong style="color: var(--text)">339</strong> <strong style="color: #f5e642;margin-left:50px">(65.4%)</strong><br>
+                Automatic cancellations: <strong style="color: var(--text)">179</strong> <strong style="color: #5ef5ec;margin-left:50px">(34.6%)</strong>
               </div>
             </div>
             <div class="card" style="flex:0 0 60%;min-width:0">
               <h3>Top 10 Employees by Number of Cancellations</h3>
               <p class="subtitle">
-                Each employee's share of the global cancellation count (543 total)
+                Each employee's share of the global cancellation count (518 total)
               </p>
               <table class="ranked-table" id="emp-cancel-table">
                 <thead>
@@ -7447,64 +7299,6 @@
                 <div class="bar-meta">
                   <span
                     style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text);min-width:90px"
-                    >3374 <span style="color:#39ff14">East</span></span
-                  >
-                  <div style="flex: 1; margin: 0 12px">
-                    <div
-                      class="bar-track"
-                      style="height: 10px; border-radius: 4px"
-                    >
-                      <div
-                        style="
-                          width: 100%;
-                          height: 10px;
-                          border-radius: 4px;
-                          background: hsl(215, 60%, 62%);
-                          transition: width 0.5s ease;
-                        "
-                      ></div>
-                    </div>
-                  </div>
-                  <span
-                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:140px;text-align:right"
-                  >
-                    71.3% · 174 days
-                  </span>
-                </div>
-              </div>
-              <div class="bar-item">
-                <div class="bar-meta">
-                  <span
-                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text);min-width:90px"
-                    >3360 <span style="color:#fb923c">South</span></span
-                  >
-                  <div style="flex: 1; margin: 0 12px">
-                    <div
-                      class="bar-track"
-                      style="height: 10px; border-radius: 4px"
-                    >
-                      <div
-                        style="
-                          width: 93.13%;
-                          height: 10px;
-                          border-radius: 4px;
-                          background: hsl(218, 60%, 61.2%);
-                          transition: width 0.5s ease;
-                        "
-                      ></div>
-                    </div>
-                  </div>
-                  <span
-                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:140px;text-align:right"
-                  >
-                    66.4% · 162 days
-                  </span>
-                </div>
-              </div>
-              <div class="bar-item">
-                <div class="bar-meta">
-                  <span
-                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text);min-width:90px"
                     >3394 <span style="color:#39ff14">East</span></span
                   >
                   <div style="flex: 1; margin: 0 12px">
@@ -7514,10 +7308,10 @@
                     >
                       <div
                         style="
-                          width: 77%;
+                          width: 100.0%;
                           height: 10px;
                           border-radius: 4px;
-                          background: hsl(221, 60%, 60.4%);
+                          background: hsl(215, 60%, 62.0%);
                           transition: width 0.5s ease;
                         "
                       ></div>
@@ -7526,36 +7320,7 @@
                   <span
                     style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:140px;text-align:right"
                   >
-                    54.9% · 134 days
-                  </span>
-                </div>
-              </div>
-              <div class="bar-item">
-                <div class="bar-meta">
-                  <span
-                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text);min-width:90px"
-                    >3386 <span style="color:#39ff14">East</span></span
-                  >
-                  <div style="flex: 1; margin: 0 12px">
-                    <div
-                      class="bar-track"
-                      style="height: 10px; border-radius: 4px"
-                    >
-                      <div
-                        style="
-                          width: 67.32%;
-                          height: 10px;
-                          border-radius: 4px;
-                          background: hsl(224, 60%, 59.6%);
-                          transition: width 0.5s ease;
-                        "
-                      ></div>
-                    </div>
-                  </div>
-                  <span
-                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:140px;text-align:right"
-                  >
-                    48% · 117 days
+                    47.5% · 116 days
                   </span>
                 </div>
               </div>
@@ -7572,155 +7337,10 @@
                     >
                       <div
                         style="
-                          width: 62.69%;
+                          width: 80.17%;
                           height: 10px;
                           border-radius: 4px;
-                          background: hsl(227, 60%, 58.8%);
-                          transition: width 0.5s ease;
-                        "
-                      ></div>
-                    </div>
-                  </div>
-                  <span
-                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:140px;text-align:right"
-                  >
-                    44.7% · 109 days
-                  </span>
-                </div>
-              </div>
-              <div class="bar-item">
-                <div class="bar-meta">
-                  <span
-                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text);min-width:90px"
-                    >3390 <span style="color:#39ff14">East</span></span
-                  >
-                  <div style="flex: 1; margin: 0 12px">
-                    <div
-                      class="bar-track"
-                      style="height: 10px; border-radius: 4px"
-                    >
-                      <div
-                        style="
-                          width: 62.13%;
-                          height: 10px;
-                          border-radius: 4px;
-                          background: hsl(230, 60%, 58%);
-                          transition: width 0.5s ease;
-                        "
-                      ></div>
-                    </div>
-                  </div>
-                  <span
-                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:140px;text-align:right"
-                  >
-                    44.3% · 108 days
-                  </span>
-                </div>
-              </div>
-              <div class="bar-item">
-                <div class="bar-meta">
-                  <span
-                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text);min-width:90px"
-                    >3326 <span style="color:#7dd3fc">West</span></span
-                  >
-                  <div style="flex: 1; margin: 0 12px">
-                    <div
-                      class="bar-track"
-                      style="height: 10px; border-radius: 4px"
-                    >
-                      <div
-                        style="
-                          width: 59.75%;
-                          height: 10px;
-                          border-radius: 4px;
-                          background: hsl(233, 60%, 57.2%);
-                          transition: width 0.5s ease;
-                        "
-                      ></div>
-                    </div>
-                  </div>
-                  <span
-                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:140px;text-align:right"
-                  >
-                    42.6% · 104 days
-                  </span>
-                </div>
-              </div>
-              <div class="bar-item">
-                <div class="bar-meta">
-                  <span
-                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text);min-width:90px"
-                    >3334 <span style="color:#7dd3fc">West</span></span
-                  >
-                  <div style="flex: 1; margin: 0 12px">
-                    <div
-                      class="bar-track"
-                      style="height: 10px; border-radius: 4px"
-                    >
-                      <div
-                        style="
-                          width: 56.38%;
-                          height: 10px;
-                          border-radius: 4px;
-                          background: hsl(236, 60%, 56.4%);
-                          transition: width 0.5s ease;
-                        "
-                      ></div>
-                    </div>
-                  </div>
-                  <span
-                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:140px;text-align:right"
-                  >
-                    40.2% · 98 days
-                  </span>
-                </div>
-              </div>
-              <div class="bar-item">
-                <div class="bar-meta">
-                  <span
-                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text);min-width:90px"
-                    >3344 <span style="color:#7dd3fc">West</span></span
-                  >
-                  <div style="flex: 1; margin: 0 12px">
-                    <div
-                      class="bar-track"
-                      style="height: 10px; border-radius: 4px"
-                    >
-                      <div
-                        style="
-                          width: 56.38%;
-                          height: 10px;
-                          border-radius: 4px;
-                          background: hsl(239, 60%, 55.6%);
-                          transition: width 0.5s ease;
-                        "
-                      ></div>
-                    </div>
-                  </div>
-                  <span
-                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:140px;text-align:right"
-                  >
-                    40.2% · 98 days
-                  </span>
-                </div>
-              </div>
-              <div class="bar-item">
-                <div class="bar-meta">
-                  <span
-                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text);min-width:90px"
-                    >3336 <span style="color:#7dd3fc">West</span></span
-                  >
-                  <div style="flex: 1; margin: 0 12px">
-                    <div
-                      class="bar-track"
-                      style="height: 10px; border-radius: 4px"
-                    >
-                      <div
-                        style="
-                          width: 53.44%;
-                          height: 10px;
-                          border-radius: 4px;
-                          background: hsl(242, 60%, 54.8%);
+                          background: hsl(217, 60%, 61.3%);
                           transition: width 0.5s ease;
                         "
                       ></div>
@@ -7737,7 +7357,7 @@
                 <div class="bar-meta">
                   <span
                     style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text);min-width:90px"
-                    >3346 <span style="color:#7dd3fc">West</span></span
+                    >3334 <span style="color:#7dd3fc">West</span></span
                   >
                   <div style="flex: 1; margin: 0 12px">
                     <div
@@ -7746,10 +7366,10 @@
                     >
                       <div
                         style="
-                          width: 52.88%;
+                          width: 78.45%;
                           height: 10px;
                           border-radius: 4px;
-                          background: hsl(245, 60%, 54%);
+                          background: hsl(218, 60%, 60.7%);
                           transition: width 0.5s ease;
                         "
                       ></div>
@@ -7758,7 +7378,7 @@
                   <span
                     style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:140px;text-align:right"
                   >
-                    37.7% · 92 days
+                    37.3% · 91 days
                   </span>
                 </div>
               </div>
@@ -7766,7 +7386,7 @@
                 <div class="bar-meta">
                   <span
                     style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text);min-width:90px"
-                    >3388 <span style="color:#39ff14">East</span></span
+                    >3386 <span style="color:#39ff14">East</span></span
                   >
                   <div style="flex: 1; margin: 0 12px">
                     <div
@@ -7775,10 +7395,10 @@
                     >
                       <div
                         style="
-                          width: 51.19%;
+                          width: 76.72%;
                           height: 10px;
                           border-radius: 4px;
-                          background: hsl(248, 60%, 53.2%);
+                          background: hsl(220, 60%, 60.0%);
                           transition: width 0.5s ease;
                         "
                       ></div>
@@ -7795,7 +7415,7 @@
                 <div class="bar-meta">
                   <span
                     style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text);min-width:90px"
-                    >3332 <span style="color:#7dd3fc">West</span></span
+                    >3346 <span style="color:#7dd3fc">West</span></span
                   >
                   <div style="flex: 1; margin: 0 12px">
                     <div
@@ -7804,10 +7424,10 @@
                     >
                       <div
                         style="
-                          width: 50.63%;
+                          width: 71.55%;
                           height: 10px;
                           border-radius: 4px;
-                          background: hsl(251, 60%, 52.4%);
+                          background: hsl(222, 60%, 59.3%);
                           transition: width 0.5s ease;
                         "
                       ></div>
@@ -7816,7 +7436,7 @@
                   <span
                     style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:140px;text-align:right"
                   >
-                    36.1% · 88 days
+                    34.0% · 83 days
                   </span>
                 </div>
               </div>
@@ -7824,7 +7444,7 @@
                 <div class="bar-meta">
                   <span
                     style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text);min-width:90px"
-                    >3362 <span style="color:#fb923c">South</span></span
+                    >3390 <span style="color:#39ff14">East</span></span
                   >
                   <div style="flex: 1; margin: 0 12px">
                     <div
@@ -7833,10 +7453,10 @@
                     >
                       <div
                         style="
-                          width: 50.07%;
+                          width: 71.55%;
                           height: 10px;
                           border-radius: 4px;
-                          background: hsl(254, 60%, 51.6%);
+                          background: hsl(223, 60%, 58.7%);
                           transition: width 0.5s ease;
                         "
                       ></div>
@@ -7845,7 +7465,7 @@
                   <span
                     style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:140px;text-align:right"
                   >
-                    35.7% · 87 days
+                    34.0% · 83 days
                   </span>
                 </div>
               </div>
@@ -7853,7 +7473,7 @@
                 <div class="bar-meta">
                   <span
                     style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text);min-width:90px"
-                    >3367 <span style="color:#ff00ff">Inner</span></span
+                    >3326 <span style="color:#7dd3fc">West</span></span
                   >
                   <div style="flex: 1; margin: 0 12px">
                     <div
@@ -7862,10 +7482,10 @@
                     >
                       <div
                         style="
-                          width: 50.07%;
+                          width: 69.83%;
                           height: 10px;
                           border-radius: 4px;
-                          background: hsl(257, 60%, 50.8%);
+                          background: hsl(225, 60%, 58.0%);
                           transition: width 0.5s ease;
                         "
                       ></div>
@@ -7874,7 +7494,65 @@
                   <span
                     style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:140px;text-align:right"
                   >
-                    35.7% · 87 days
+                    33.2% · 81 days
+                  </span>
+                </div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-meta">
+                  <span
+                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text);min-width:90px"
+                    >3344 <span style="color:#7dd3fc">West</span></span
+                  >
+                  <div style="flex: 1; margin: 0 12px">
+                    <div
+                      class="bar-track"
+                      style="height: 10px; border-radius: 4px"
+                    >
+                      <div
+                        style="
+                          width: 68.97%;
+                          height: 10px;
+                          border-radius: 4px;
+                          background: hsl(227, 60%, 57.3%);
+                          transition: width 0.5s ease;
+                        "
+                      ></div>
+                    </div>
+                  </div>
+                  <span
+                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:140px;text-align:right"
+                  >
+                    32.8% · 80 days
+                  </span>
+                </div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-meta">
+                  <span
+                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text);min-width:90px"
+                    >3388 <span style="color:#39ff14">East</span></span
+                  >
+                  <div style="flex: 1; margin: 0 12px">
+                    <div
+                      class="bar-track"
+                      style="height: 10px; border-radius: 4px"
+                    >
+                      <div
+                        style="
+                          width: 68.97%;
+                          height: 10px;
+                          border-radius: 4px;
+                          background: hsl(228, 60%, 56.7%);
+                          transition: width 0.5s ease;
+                        "
+                      ></div>
+                    </div>
+                  </div>
+                  <span
+                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:140px;text-align:right"
+                  >
+                    32.8% · 80 days
                   </span>
                 </div>
               </div>
@@ -7891,10 +7569,10 @@
                     >
                       <div
                         style="
-                          width: 47.69%;
+                          width: 67.24%;
                           height: 10px;
                           border-radius: 4px;
-                          background: hsl(260, 60%, 50%);
+                          background: hsl(230, 60%, 56.0%);
                           transition: width 0.5s ease;
                         "
                       ></div>
@@ -7903,7 +7581,7 @@
                   <span
                     style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:140px;text-align:right"
                   >
-                    34% · 83 days
+                    32.0% · 78 days
                   </span>
                 </div>
               </div>
@@ -7911,7 +7589,7 @@
                 <div class="bar-meta">
                   <span
                     style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text);min-width:90px"
-                    >3382 <span style="color:#39ff14">East</span></span
+                    >3336 <span style="color:#7dd3fc">West</span></span
                   >
                   <div style="flex: 1; margin: 0 12px">
                     <div
@@ -7920,10 +7598,10 @@
                     >
                       <div
                         style="
-                          width: 47.69%;
+                          width: 66.38%;
                           height: 10px;
                           border-radius: 4px;
-                          background: hsl(263, 60%, 49.2%);
+                          background: hsl(232, 60%, 55.3%);
                           transition: width 0.5s ease;
                         "
                       ></div>
@@ -7932,7 +7610,36 @@
                   <span
                     style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:140px;text-align:right"
                   >
-                    34% · 83 days
+                    31.6% · 77 days
+                  </span>
+                </div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-meta">
+                  <span
+                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text);min-width:90px"
+                    >3360 <span style="color:#fb923c">South</span></span
+                  >
+                  <div style="flex: 1; margin: 0 12px">
+                    <div
+                      class="bar-track"
+                      style="height: 10px; border-radius: 4px"
+                    >
+                      <div
+                        style="
+                          width: 65.52%;
+                          height: 10px;
+                          border-radius: 4px;
+                          background: hsl(233, 60%, 54.7%);
+                          transition: width 0.5s ease;
+                        "
+                      ></div>
+                    </div>
+                  </div>
+                  <span
+                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:140px;text-align:right"
+                  >
+                    31.1% · 76 days
                   </span>
                 </div>
               </div>
@@ -7949,126 +7656,10 @@
                     >
                       <div
                         style="
-                          width: 47.69%;
+                          width: 65.52%;
                           height: 10px;
                           border-radius: 4px;
-                          background: hsl(266, 60%, 48.4%);
-                          transition: width 0.5s ease;
-                        "
-                      ></div>
-                    </div>
-                  </div>
-                  <span
-                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:140px;text-align:right"
-                  >
-                    34% · 83 days
-                  </span>
-                </div>
-              </div>
-              <div class="bar-item">
-                <div class="bar-meta">
-                  <span
-                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text);min-width:90px"
-                    >3352 <span style="color:#7dd3fc">West</span></span
-                  >
-                  <div style="flex: 1; margin: 0 12px">
-                    <div
-                      class="bar-track"
-                      style="height: 10px; border-radius: 4px"
-                    >
-                      <div
-                        style="
-                          width: 46.56%;
-                          height: 10px;
-                          border-radius: 4px;
-                          background: hsl(269, 60%, 47.6%);
-                          transition: width 0.5s ease;
-                        "
-                      ></div>
-                    </div>
-                  </div>
-                  <span
-                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:140px;text-align:right"
-                  >
-                    33.2% · 81 days
-                  </span>
-                </div>
-              </div>
-              <div class="bar-item">
-                <div class="bar-meta">
-                  <span
-                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text);min-width:90px"
-                    >3364 <span style="color:#fb923c">South</span></span
-                  >
-                  <div style="flex: 1; margin: 0 12px">
-                    <div
-                      class="bar-track"
-                      style="height: 10px; border-radius: 4px"
-                    >
-                      <div
-                        style="
-                          width: 46.56%;
-                          height: 10px;
-                          border-radius: 4px;
-                          background: hsl(272, 60%, 46.8%);
-                          transition: width 0.5s ease;
-                        "
-                      ></div>
-                    </div>
-                  </div>
-                  <span
-                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:140px;text-align:right"
-                  >
-                    33.2% · 81 days
-                  </span>
-                </div>
-              </div>
-              <div class="bar-item">
-                <div class="bar-meta">
-                  <span
-                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text);min-width:90px"
-                    >3366 <span style="color:#fb923c">South</span></span
-                  >
-                  <div style="flex: 1; margin: 0 12px">
-                    <div
-                      class="bar-track"
-                      style="height: 10px; border-radius: 4px"
-                    >
-                      <div
-                        style="
-                          width: 46.56%;
-                          height: 10px;
-                          border-radius: 4px;
-                          background: hsl(275, 60%, 46%);
-                          transition: width 0.5s ease;
-                        "
-                      ></div>
-                    </div>
-                  </div>
-                  <span
-                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:140px;text-align:right"
-                  >
-                    33.2% · 81 days
-                  </span>
-                </div>
-              </div>
-              <div class="bar-item">
-                <div class="bar-meta">
-                  <span
-                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text);min-width:90px"
-                    >3348 <span style="color:#7dd3fc">West</span></span
-                  >
-                  <div style="flex: 1; margin: 0 12px">
-                    <div
-                      class="bar-track"
-                      style="height: 10px; border-radius: 4px"
-                    >
-                      <div
-                        style="
-                          width: 43.62%;
-                          height: 10px;
-                          border-radius: 4px;
-                          background: hsl(278, 60%, 45.2%);
+                          background: hsl(235, 60%, 54.0%);
                           transition: width 0.5s ease;
                         "
                       ></div>
@@ -8085,7 +7676,7 @@
                 <div class="bar-meta">
                   <span
                     style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text);min-width:90px"
-                    >3368 <span style="color:#fb923c">South</span></span
+                    >3374 <span style="color:#39ff14">East</span></span
                   >
                   <div style="flex: 1; margin: 0 12px">
                     <div
@@ -8094,39 +7685,10 @@
                     >
                       <div
                         style="
-                          width: 43.62%;
+                          width: 64.66%;
                           height: 10px;
                           border-radius: 4px;
-                          background: hsl(281, 60%, 44.4%);
-                          transition: width 0.5s ease;
-                        "
-                      ></div>
-                    </div>
-                  </div>
-                  <span
-                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:140px;text-align:right"
-                  >
-                    31.1% · 76 days
-                  </span>
-                </div>
-              </div>
-              <div class="bar-item">
-                <div class="bar-meta">
-                  <span
-                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text);min-width:90px"
-                    >3376 <span style="color:#39ff14">East</span></span
-                  >
-                  <div style="flex: 1; margin: 0 12px">
-                    <div
-                      class="bar-track"
-                      style="height: 10px; border-radius: 4px"
-                    >
-                      <div
-                        style="
-                          width: 43.06%;
-                          height: 10px;
-                          border-radius: 4px;
-                          background: hsl(284, 60%, 43.599999999999994%);
+                          background: hsl(237, 60%, 53.3%);
                           transition: width 0.5s ease;
                         "
                       ></div>
@@ -8143,7 +7705,7 @@
                 <div class="bar-meta">
                   <span
                     style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text);min-width:90px"
-                    >3357 <span style="color:#ff00ff">Inner</span></span
+                    >3332 <span style="color:#7dd3fc">West</span></span
                   >
                   <div style="flex: 1; margin: 0 12px">
                     <div
@@ -8152,10 +7714,10 @@
                     >
                       <div
                         style="
-                          width: 41.94%;
+                          width: 62.93%;
                           height: 10px;
                           border-radius: 4px;
-                          background: hsl(287, 60%, 42.8%);
+                          background: hsl(238, 60%, 52.7%);
                           transition: width 0.5s ease;
                         "
                       ></div>
@@ -8172,6 +7734,296 @@
                 <div class="bar-meta">
                   <span
                     style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text);min-width:90px"
+                    >3362 <span style="color:#fb923c">South</span></span
+                  >
+                  <div style="flex: 1; margin: 0 12px">
+                    <div
+                      class="bar-track"
+                      style="height: 10px; border-radius: 4px"
+                    >
+                      <div
+                        style="
+                          width: 62.07%;
+                          height: 10px;
+                          border-radius: 4px;
+                          background: hsl(240, 60%, 52.0%);
+                          transition: width 0.5s ease;
+                        "
+                      ></div>
+                    </div>
+                  </div>
+                  <span
+                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:140px;text-align:right"
+                  >
+                    29.5% · 72 days
+                  </span>
+                </div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-meta">
+                  <span
+                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text);min-width:90px"
+                    >3352 <span style="color:#7dd3fc">West</span></span
+                  >
+                  <div style="flex: 1; margin: 0 12px">
+                    <div
+                      class="bar-track"
+                      style="height: 10px; border-radius: 4px"
+                    >
+                      <div
+                        style="
+                          width: 61.21%;
+                          height: 10px;
+                          border-radius: 4px;
+                          background: hsl(242, 60%, 51.3%);
+                          transition: width 0.5s ease;
+                        "
+                      ></div>
+                    </div>
+                  </div>
+                  <span
+                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:140px;text-align:right"
+                  >
+                    29.1% · 71 days
+                  </span>
+                </div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-meta">
+                  <span
+                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text);min-width:90px"
+                    >3382 <span style="color:#39ff14">East</span></span
+                  >
+                  <div style="flex: 1; margin: 0 12px">
+                    <div
+                      class="bar-track"
+                      style="height: 10px; border-radius: 4px"
+                    >
+                      <div
+                        style="
+                          width: 61.21%;
+                          height: 10px;
+                          border-radius: 4px;
+                          background: hsl(243, 60%, 50.7%);
+                          transition: width 0.5s ease;
+                        "
+                      ></div>
+                    </div>
+                  </div>
+                  <span
+                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:140px;text-align:right"
+                  >
+                    29.1% · 71 days
+                  </span>
+                </div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-meta">
+                  <span
+                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text);min-width:90px"
+                    >3366 <span style="color:#fb923c">South</span></span
+                  >
+                  <div style="flex: 1; margin: 0 12px">
+                    <div
+                      class="bar-track"
+                      style="height: 10px; border-radius: 4px"
+                    >
+                      <div
+                        style="
+                          width: 56.03%;
+                          height: 10px;
+                          border-radius: 4px;
+                          background: hsl(245, 60%, 50.0%);
+                          transition: width 0.5s ease;
+                        "
+                      ></div>
+                    </div>
+                  </div>
+                  <span
+                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:140px;text-align:right"
+                  >
+                    26.6% · 65 days
+                  </span>
+                </div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-meta">
+                  <span
+                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text);min-width:90px"
+                    >3348 <span style="color:#7dd3fc">West</span></span
+                  >
+                  <div style="flex: 1; margin: 0 12px">
+                    <div
+                      class="bar-track"
+                      style="height: 10px; border-radius: 4px"
+                    >
+                      <div
+                        style="
+                          width: 55.17%;
+                          height: 10px;
+                          border-radius: 4px;
+                          background: hsl(247, 60%, 49.3%);
+                          transition: width 0.5s ease;
+                        "
+                      ></div>
+                    </div>
+                  </div>
+                  <span
+                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:140px;text-align:right"
+                  >
+                    26.2% · 64 days
+                  </span>
+                </div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-meta">
+                  <span
+                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text);min-width:90px"
+                    >3376 <span style="color:#39ff14">East</span></span
+                  >
+                  <div style="flex: 1; margin: 0 12px">
+                    <div
+                      class="bar-track"
+                      style="height: 10px; border-radius: 4px"
+                    >
+                      <div
+                        style="
+                          width: 54.31%;
+                          height: 10px;
+                          border-radius: 4px;
+                          background: hsl(248, 60%, 48.7%);
+                          transition: width 0.5s ease;
+                        "
+                      ></div>
+                    </div>
+                  </div>
+                  <span
+                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:140px;text-align:right"
+                  >
+                    25.8% · 63 days
+                  </span>
+                </div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-meta">
+                  <span
+                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text);min-width:90px"
+                    >3368 <span style="color:#fb923c">South</span></span
+                  >
+                  <div style="flex: 1; margin: 0 12px">
+                    <div
+                      class="bar-track"
+                      style="height: 10px; border-radius: 4px"
+                    >
+                      <div
+                        style="
+                          width: 50.86%;
+                          height: 10px;
+                          border-radius: 4px;
+                          background: hsl(250, 60%, 48.0%);
+                          transition: width 0.5s ease;
+                        "
+                      ></div>
+                    </div>
+                  </div>
+                  <span
+                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:140px;text-align:right"
+                  >
+                    24.2% · 59 days
+                  </span>
+                </div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-meta">
+                  <span
+                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text);min-width:90px"
+                    >3367 <span style="color:#ff00ff">Inner</span></span
+                  >
+                  <div style="flex: 1; margin: 0 12px">
+                    <div
+                      class="bar-track"
+                      style="height: 10px; border-radius: 4px"
+                    >
+                      <div
+                        style="
+                          width: 50.0%;
+                          height: 10px;
+                          border-radius: 4px;
+                          background: hsl(252, 60%, 47.3%);
+                          transition: width 0.5s ease;
+                        "
+                      ></div>
+                    </div>
+                  </div>
+                  <span
+                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:140px;text-align:right"
+                  >
+                    23.8% · 58 days
+                  </span>
+                </div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-meta">
+                  <span
+                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text);min-width:90px"
+                    >3357 <span style="color:#ff00ff">Inner</span></span
+                  >
+                  <div style="flex: 1; margin: 0 12px">
+                    <div
+                      class="bar-track"
+                      style="height: 10px; border-radius: 4px"
+                    >
+                      <div
+                        style="
+                          width: 49.14%;
+                          height: 10px;
+                          border-radius: 4px;
+                          background: hsl(253, 60%, 46.7%);
+                          transition: width 0.5s ease;
+                        "
+                      ></div>
+                    </div>
+                  </div>
+                  <span
+                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:140px;text-align:right"
+                  >
+                    23.4% · 57 days
+                  </span>
+                </div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-meta">
+                  <span
+                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text);min-width:90px"
+                    >3364 <span style="color:#fb923c">South</span></span
+                  >
+                  <div style="flex: 1; margin: 0 12px">
+                    <div
+                      class="bar-track"
+                      style="height: 10px; border-radius: 4px"
+                    >
+                      <div
+                        style="
+                          width: 47.41%;
+                          height: 10px;
+                          border-radius: 4px;
+                          background: hsl(255, 60%, 46.0%);
+                          transition: width 0.5s ease;
+                        "
+                      ></div>
+                    </div>
+                  </div>
+                  <span
+                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:140px;text-align:right"
+                  >
+                    22.5% · 55 days
+                  </span>
+                </div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-meta">
+                  <span
+                    style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:var(--text);min-width:90px"
                     >3355 <span style="color:#ff00ff">Inner</span></span
                   >
                   <div style="flex: 1; margin: 0 12px">
@@ -8181,10 +8033,10 @@
                     >
                       <div
                         style="
-                          width: 28.75%;
+                          width: 37.93%;
                           height: 10px;
                           border-radius: 4px;
-                          background: hsl(290, 60%, 42%);
+                          background: hsl(257, 60%, 45.3%);
                           transition: width 0.5s ease;
                         "
                       ></div>
@@ -8193,7 +8045,7 @@
                   <span
                     style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:140px;text-align:right"
                   >
-                    20.5% · 50 days
+                    18.0% · 44 days
                   </span>
                 </div>
               </div>
@@ -8210,10 +8062,10 @@
                     >
                       <div
                         style="
-                          width: 27.07%;
+                          width: 37.07%;
                           height: 10px;
                           border-radius: 4px;
-                          background: hsl(293, 60%, 42%);
+                          background: hsl(258, 60%, 44.7%);
                           transition: width 0.5s ease;
                         "
                       ></div>
@@ -8222,7 +8074,7 @@
                   <span
                     style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:140px;text-align:right"
                   >
-                    19.3% · 47 days
+                    17.6% · 43 days
                   </span>
                 </div>
               </div>
@@ -8239,10 +8091,10 @@
                     >
                       <div
                         style="
-                          width: 20.06%;
+                          width: 27.59%;
                           height: 10px;
                           border-radius: 4px;
-                          background: hsl(296, 60%, 42%);
+                          background: hsl(260, 60%, 44.0%);
                           transition: width 0.5s ease;
                         "
                       ></div>
@@ -8251,7 +8103,7 @@
                   <span
                     style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:140px;text-align:right"
                   >
-                    14.3% · 35 days
+                    13.1% · 32 days
                   </span>
                 </div>
               </div>
@@ -8268,10 +8120,10 @@
                     >
                       <div
                         style="
-                          width: 10.94%;
+                          width: 12.07%;
                           height: 10px;
                           border-radius: 4px;
-                          background: hsl(299, 60%, 42%);
+                          background: hsl(262, 60%, 43.3%);
                           transition: width 0.5s ease;
                         "
                       ></div>
@@ -8280,7 +8132,7 @@
                   <span
                     style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:140px;text-align:right"
                   >
-                    7.8% · 19 days
+                    5.7% · 14 days
                   </span>
                 </div>
               </div>
@@ -8297,10 +8149,10 @@
                     >
                       <div
                         style="
-                          width: 9.82%;
+                          width: 6.9%;
                           height: 10px;
                           border-radius: 4px;
-                          background: hsl(302, 60%, 42%);
+                          background: hsl(263, 60%, 42.7%);
                           transition: width 0.5s ease;
                         "
                       ></div>
@@ -8309,7 +8161,7 @@
                   <span
                     style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:140px;text-align:right"
                   >
-                    7% · 17 days
+                    3.3% · 8 days
                   </span>
                 </div>
               </div>
@@ -8801,7 +8653,7 @@
               <div
                 style="font-size:12px;color:#c0c8de;margin-top:8px;font-family:&#39;DM Mono&#39;,monospace;"
               >
-                244 bookings · 40.7%<br>600 possible slots (30 × 20 days)
+                227 bookings · 37.8%<br>600 possible slots (30 × 20 days)
               </div>
             </div>
             <div class="card" style="text-align: center; padding: 32px 20px">
@@ -8823,7 +8675,7 @@
               <div
                 style="font-size:12px;color:#c0c8de;margin-top:8px;font-family:&#39;DM Mono&#39;,monospace;"
               >
-                116 bookings · 19.3%<br>600 possible slots (30 × 20 days)
+                109 bookings · 18.2%<br>600 possible slots (30 × 20 days)
               </div>
             </div>
             <div class="card" style="text-align: center; padding: 32px 20px">
@@ -8840,12 +8692,12 @@
                   line-height: 1;
                 "
               >
-                30.5%
+                28.2%
               </div>
               <div
                 style="font-size:12px;color:#c0c8de;margin-top:8px;font-family:&#39;DM Mono&#39;,monospace;"
               >
-                2,196 of 7,200 possible slots
+                2,027 of 7,200 possible slots
               </div>
             </div>
           </div>
@@ -8904,14 +8756,14 @@
                     >
                       <div
                         style="
-                          width: 32.3%;
+                          width: 29.8%;
                           height: 100%;
                           background: #4f8ef7;
                           border-radius: 4px;
                         "
                       ></div>
                     </div>
-                    <span style="font-family:&#39;DM Mono&#39;,monospace;font-size:15.6px;font-weight:700;color:#4f8ef7;min-width:44px;text-align:right;">32.3%</span><span style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:36px;text-align:right;">194</span>
+                    <span style="font-family:&#39;DM Mono&#39;,monospace;font-size:15.6px;font-weight:700;color:#4f8ef7;min-width:44px;text-align:right;">29.8%</span><span style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:36px;text-align:right;">179</span>
                   </div>
                   <div
                     style="
@@ -8937,14 +8789,14 @@
                     >
                       <div
                         style="
-                          width: 30.7%;
+                          width: 28.5%;
                           height: 100%;
                           background: #4f8ef7;
                           border-radius: 4px;
                         "
                       ></div>
                     </div>
-                    <span style="font-family:&#39;DM Mono&#39;,monospace;font-size:15.6px;font-weight:700;color:#4f8ef7;min-width:44px;text-align:right;">30.7%</span><span style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:36px;text-align:right;">184</span>
+                    <span style="font-family:&#39;DM Mono&#39;,monospace;font-size:15.6px;font-weight:700;color:#4f8ef7;min-width:44px;text-align:right;">28.5%</span><span style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:36px;text-align:right;">171</span>
                   </div>
                   <div
                     style="
@@ -8970,14 +8822,14 @@
                     >
                       <div
                         style="
-                          width: 34.0%;
+                          width: 32.3%;
                           height: 100%;
                           background: #4f8ef7;
                           border-radius: 4px;
                         "
                       ></div>
                     </div>
-                    <span style="font-family:&#39;DM Mono&#39;,monospace;font-size:15.6px;font-weight:700;color:#4f8ef7;min-width:44px;text-align:right;">34.0%</span><span style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:36px;text-align:right;">204</span>
+                    <span style="font-family:&#39;DM Mono&#39;,monospace;font-size:15.6px;font-weight:700;color:#4f8ef7;min-width:44px;text-align:right;">32.3%</span><span style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:36px;text-align:right;">194</span>
                   </div>
                   <div
                     style="
@@ -9003,14 +8855,14 @@
                     >
                       <div
                         style="
-                          width: 40.7%;
+                          width: 37.8%;
                           height: 100%;
                           background: #4ef97e;
                           border-radius: 4px;
                         "
                       ></div>
                     </div>
-                    <span style="font-family:&#39;DM Mono&#39;,monospace;font-size:15.6px;font-weight:700;color:#4ef97e;min-width:44px;text-align:right;">40.7%</span><span style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:36px;text-align:right;">244</span>
+                    <span style="font-family:&#39;DM Mono&#39;,monospace;font-size:15.6px;font-weight:700;color:#4ef97e;min-width:44px;text-align:right;">37.8%</span><span style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:36px;text-align:right;">227</span>
                   </div>
                   <div
                     style="
@@ -9024,138 +8876,6 @@
                     <span
                       style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;font-weight:600;color:#eceef4;min-width:32px;"
                       >May</span
-                    >
-                    <div
-                      style="
-                        flex: 1;
-                        height: 8px;
-                        background: #1c3560;
-                        border-radius: 4px;
-                        overflow: hidden;
-                      "
-                    >
-                      <div
-                        style="
-                          width: 34.7%;
-                          height: 100%;
-                          background: #4f8ef7;
-                          border-radius: 4px;
-                        "
-                      ></div>
-                    </div>
-                    <span style="font-family:&#39;DM Mono&#39;,monospace;font-size:15.6px;font-weight:700;color:#4f8ef7;min-width:44px;text-align:right;">34.7%</span><span style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:36px;text-align:right;">208</span>
-                  </div>
-                  <div
-                    style="
-                      display: flex;
-                      align-items: center;
-                      gap: 12px;
-                      padding: 5px 0;
-                      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-                    "
-                  >
-                    <span
-                      style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;font-weight:600;color:#eceef4;min-width:32px;"
-                      >Jun</span
-                    >
-                    <div
-                      style="
-                        flex: 1;
-                        height: 8px;
-                        background: #1c3560;
-                        border-radius: 4px;
-                        overflow: hidden;
-                      "
-                    >
-                      <div
-                        style="
-                          width: 35.5%;
-                          height: 100%;
-                          background: #4f8ef7;
-                          border-radius: 4px;
-                        "
-                      ></div>
-                    </div>
-                    <span style="font-family:&#39;DM Mono&#39;,monospace;font-size:15.6px;font-weight:700;color:#4f8ef7;min-width:44px;text-align:right;">35.5%</span><span style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:36px;text-align:right;">213</span>
-                  </div>
-                  <div
-                    style="
-                      display: flex;
-                      align-items: center;
-                      gap: 12px;
-                      padding: 5px 0;
-                      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-                    "
-                  >
-                    <span
-                      style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;font-weight:600;color:#eceef4;min-width:32px;"
-                      >Jul</span
-                    >
-                    <div
-                      style="
-                        flex: 1;
-                        height: 8px;
-                        background: #1c3560;
-                        border-radius: 4px;
-                        overflow: hidden;
-                      "
-                    >
-                      <div
-                        style="
-                          width: 30.8%;
-                          height: 100%;
-                          background: #4f8ef7;
-                          border-radius: 4px;
-                        "
-                      ></div>
-                    </div>
-                    <span style="font-family:&#39;DM Mono&#39;,monospace;font-size:15.6px;font-weight:700;color:#4f8ef7;min-width:44px;text-align:right;">30.8%</span><span style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:36px;text-align:right;">185</span>
-                  </div>
-                  <div
-                    style="
-                      display: flex;
-                      align-items: center;
-                      gap: 12px;
-                      padding: 5px 0;
-                      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-                    "
-                  >
-                    <span
-                      style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;font-weight:600;color:#eceef4;min-width:32px;"
-                      >Aug</span
-                    >
-                    <div
-                      style="
-                        flex: 1;
-                        height: 8px;
-                        background: #1c3560;
-                        border-radius: 4px;
-                        overflow: hidden;
-                      "
-                    >
-                      <div
-                        style="
-                          width: 21.7%;
-                          height: 100%;
-                          background: #4f8ef7;
-                          border-radius: 4px;
-                        "
-                      ></div>
-                    </div>
-                    <span style="font-family:&#39;DM Mono&#39;,monospace;font-size:15.6px;font-weight:700;color:#4f8ef7;min-width:44px;text-align:right;">21.7%</span><span style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:36px;text-align:right;">130</span>
-                  </div>
-                  <div
-                    style="
-                      display: flex;
-                      align-items: center;
-                      gap: 12px;
-                      padding: 5px 0;
-                      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-                    "
-                  >
-                    <span
-                      style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;font-weight:600;color:#eceef4;min-width:32px;"
-                      >Sep</span
                     >
                     <div
                       style="
@@ -9188,6 +8908,138 @@
                   >
                     <span
                       style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;font-weight:600;color:#eceef4;min-width:32px;"
+                      >Jun</span
+                    >
+                    <div
+                      style="
+                        flex: 1;
+                        height: 8px;
+                        background: #1c3560;
+                        border-radius: 4px;
+                        overflow: hidden;
+                      "
+                    >
+                      <div
+                        style="
+                          width: 31.8%;
+                          height: 100%;
+                          background: #4f8ef7;
+                          border-radius: 4px;
+                        "
+                      ></div>
+                    </div>
+                    <span style="font-family:&#39;DM Mono&#39;,monospace;font-size:15.6px;font-weight:700;color:#4f8ef7;min-width:44px;text-align:right;">31.8%</span><span style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:36px;text-align:right;">191</span>
+                  </div>
+                  <div
+                    style="
+                      display: flex;
+                      align-items: center;
+                      gap: 12px;
+                      padding: 5px 0;
+                      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+                    "
+                  >
+                    <span
+                      style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;font-weight:600;color:#eceef4;min-width:32px;"
+                      >Jul</span
+                    >
+                    <div
+                      style="
+                        flex: 1;
+                        height: 8px;
+                        background: #1c3560;
+                        border-radius: 4px;
+                        overflow: hidden;
+                      "
+                    >
+                      <div
+                        style="
+                          width: 29.0%;
+                          height: 100%;
+                          background: #4f8ef7;
+                          border-radius: 4px;
+                        "
+                      ></div>
+                    </div>
+                    <span style="font-family:&#39;DM Mono&#39;,monospace;font-size:15.6px;font-weight:700;color:#4f8ef7;min-width:44px;text-align:right;">29.0%</span><span style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:36px;text-align:right;">174</span>
+                  </div>
+                  <div
+                    style="
+                      display: flex;
+                      align-items: center;
+                      gap: 12px;
+                      padding: 5px 0;
+                      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+                    "
+                  >
+                    <span
+                      style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;font-weight:600;color:#eceef4;min-width:32px;"
+                      >Aug</span
+                    >
+                    <div
+                      style="
+                        flex: 1;
+                        height: 8px;
+                        background: #1c3560;
+                        border-radius: 4px;
+                        overflow: hidden;
+                      "
+                    >
+                      <div
+                        style="
+                          width: 20.0%;
+                          height: 100%;
+                          background: #4f8ef7;
+                          border-radius: 4px;
+                        "
+                      ></div>
+                    </div>
+                    <span style="font-family:&#39;DM Mono&#39;,monospace;font-size:15.6px;font-weight:700;color:#4f8ef7;min-width:44px;text-align:right;">20.0%</span><span style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:36px;text-align:right;">120</span>
+                  </div>
+                  <div
+                    style="
+                      display: flex;
+                      align-items: center;
+                      gap: 12px;
+                      padding: 5px 0;
+                      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+                    "
+                  >
+                    <span
+                      style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;font-weight:600;color:#eceef4;min-width:32px;"
+                      >Sep</span
+                    >
+                    <div
+                      style="
+                        flex: 1;
+                        height: 8px;
+                        background: #1c3560;
+                        border-radius: 4px;
+                        overflow: hidden;
+                      "
+                    >
+                      <div
+                        style="
+                          width: 28.8%;
+                          height: 100%;
+                          background: #4f8ef7;
+                          border-radius: 4px;
+                        "
+                      ></div>
+                    </div>
+                    <span style="font-family:&#39;DM Mono&#39;,monospace;font-size:15.6px;font-weight:700;color:#4f8ef7;min-width:44px;text-align:right;">28.8%</span><span style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:36px;text-align:right;">173</span>
+                  </div>
+                  <div
+                    style="
+                      display: flex;
+                      align-items: center;
+                      gap: 12px;
+                      padding: 5px 0;
+                      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+                    "
+                  >
+                    <span
+                      style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;font-weight:600;color:#eceef4;min-width:32px;"
                       >Oct</span
                     >
                     <div
@@ -9201,14 +9053,14 @@
                     >
                       <div
                         style="
-                          width: 28.7%;
+                          width: 26.7%;
                           height: 100%;
                           background: #4f8ef7;
                           border-radius: 4px;
                         "
                       ></div>
                     </div>
-                    <span style="font-family:&#39;DM Mono&#39;,monospace;font-size:15.6px;font-weight:700;color:#4f8ef7;min-width:44px;text-align:right;">28.7%</span><span style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:36px;text-align:right;">172</span>
+                    <span style="font-family:&#39;DM Mono&#39;,monospace;font-size:15.6px;font-weight:700;color:#4f8ef7;min-width:44px;text-align:right;">26.7%</span><span style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:36px;text-align:right;">160</span>
                   </div>
                   <div
                     style="
@@ -9234,14 +9086,14 @@
                     >
                       <div
                         style="
-                          width: 19.3%;
+                          width: 18.2%;
                           height: 100%;
                           background: #f7724f;
                           border-radius: 4px;
                         "
                       ></div>
                     </div>
-                    <span style="font-family:&#39;DM Mono&#39;,monospace;font-size:15.6px;font-weight:700;color:#f7724f;min-width:44px;text-align:right;">19.3%</span><span style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:36px;text-align:right;">116</span>
+                    <span style="font-family:&#39;DM Mono&#39;,monospace;font-size:15.6px;font-weight:700;color:#f7724f;min-width:44px;text-align:right;">18.2%</span><span style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:36px;text-align:right;">109</span>
                   </div>
                   <div
                     style="
@@ -9266,14 +9118,14 @@
                     >
                       <div
                         style="
-                          width: 25.8%;
+                          width: 23.0%;
                           height: 100%;
                           background: #4f8ef7;
                           border-radius: 4px;
                         "
                       ></div>
                     </div>
-                    <span style="font-family:&#39;DM Mono&#39;,monospace;font-size:15.6px;font-weight:700;color:#4f8ef7;min-width:44px;text-align:right;">25.8%</span><span style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:36px;text-align:right;">155</span>
+                    <span style="font-family:&#39;DM Mono&#39;,monospace;font-size:15.6px;font-weight:700;color:#4f8ef7;min-width:44px;text-align:right;">23.0%</span><span style="font-family:&#39;DM Mono&#39;,monospace;font-size:13px;color:#c0c8de;min-width:36px;text-align:right;">138</span>
                   </div>
                 </div>
               </div>
@@ -43395,30 +43247,30 @@
       const DATA = {
         // All figures scoped to Dynamic Offices only · confirmed bookings · Harvard working days only
         // Rate = bookings ÷ total slots (30 offices × 244 working days = 7,320)
-        floor_usage: { total: 30, booked: 30, unbooked: 0, pct_used: 29.8 },
+        floor_usage: { total: 30, booked: 30, unbooked: 0, pct_used: 27.7 },
         dept_share: {
-          HRC: 9.0,
-          TAO: 7.3,
-          CWD: 7.5,
-          LER: 3.1,
-          FAA: 2.8,
+          HRC: 8.9,
+          TAO: 6.7,
+          CWD: 7.3,
+          LER: 2.6,
+          FAA: 2.1,
         },
         dept_floor_pct: {
-          HRC: 9.0,
-          TAO: 7.3,
-          CWD: 7.5,
-          LER: 3.1,
-          FAA: 2.8,
+          HRC: 8.9,
+          TAO: 6.7,
+          CWD: 7.3,
+          LER: 2.6,
+          FAA: 2.1,
         },
         dept_bookings: {
-          HRC: 661,
-          TAO: 537,
-          CWD: 548,
-          LER: 225,
-          FAA: 205,
+          HRC: 652,
+          TAO: 488,
+          CWD: 538,
+          LER: 189,
+          FAA: 154,
         },
-        weekday_pct: { Mon: 17.4, Tue: 41.0, Wed: 48.4, Thu: 21.5, Fri: 3.3 },
-        weekday_counts: { Mon: 240, Tue: 677, Wed: 871, Thu: 368, Fri: 26 },
+        weekday_pct: { Mon: 16.4, Tue: 38.8, Wed: 43.7, Thu: 20.2, Fri: 3.3 },
+        weekday_counts: { Mon: 227, Tue: 641, Wed: 787, Thu: 345, Fri: 26 },
         weekday_slots: {
           Mon: 1380,
           Tue: 1650,
@@ -43429,65 +43281,65 @@
         assigned_count: 19,
         dynamic_count: 30,
         top_employees: [
-          { name: "Francisco Garcia", dept: "FAA", count: 92, cancels: 20 },
-          { name: "Patrick W Conlan", dept: "TAO", count: 81, cancels: 6 },
-          { name: "Ms Stephanie M Cambra", dept: "LER", count: 74, cancels: 7 },
           { name: "Valerie A Sacchetti", dept: "HRC", count: 62, cancels: 20 },
-          { name: "Marybeth Godwin", dept: "TAO", count: 43, cancels: 32 },
+          { name: "Patrick W Conlan", dept: "TAO", count: 61, cancels: 5 },
           { name: "Erica L Barnes", dept: "HRC", count: 56, cancels: 14 },
-          { name: "Kerry A. Bonner", dept: "LER", count: 56, cancels: 14 },
-          { name: "Carole H Bradford", dept: "HRC", count: 51, cancels: 10 },
-          { name: "Melissa W. Brown", dept: "CWD", count: 52, cancels: 8 },
+          { name: "Kerry A. Bonner", dept: "LER", count: 54, cancels: 14 },
           { name: "Justin Crim", dept: "CWD", count: 52, cancels: 6 },
+          { name: "Melissa W. Brown", dept: "CWD", count: 52, cancels: 8 },
+          { name: "Carole H Bradford", dept: "HRC", count: 51, cancels: 10 },
+          { name: "Ellie Galligan", dept: "HRC", count: 50, cancels: 2 },
+          { name: "Audrey Harmon", dept: "HRC", count: 50, cancels: 3 },
+          { name: "Francisco Garcia", dept: "FAA", count: 46, cancels: 10 },
         ],
         top_depts: {
-          HRC: 668,
-          CWD: 551,
-          TAO: 540,
-          LER: 225,
-          FAA: 212,
+          HRC: 803,
+          CWD: 651,
+          TAO: 626,
+          LER: 232,
+          FAA: 219,
         },
         dept_cancel_rate: {
-          HRC:  28.9,
-          TAO:  26.3,
-          CWD:  21.5,
-          FAA:  14.4,
-          LER:   8.8,
+          HRC:  29.4,
+          TAO:  26.8,
+          CWD:  22.0,
+          FAA:  12.6,
+          LER:   8.4,
         },
         dept_cancels: {
-          HRC:  157,
-          TAO:  143,
-          CWD:  117,
-          FAA:  78,
-          LER:  48,
+          HRC:  151,
+          TAO:  138,
+          CWD:  113,
+          FAA:  65,
+          LER:  43,
         },
         emp_cancel: [
-          { name: "Marybeth Godwin",     rate: 15.0, cancels: 32, bookings: 75 },
-          { name: "Patty St. Amand",     rate: 12.6, cancels: 27, bookings: 54 },
-          { name: "Bridget Snead",       rate: 11.2, cancels: 24, bookings: 63 },
-          { name: "Traci A McBurnie",    rate: 11.2, cancels: 24, bookings: 42 },
-          { name: "Jack Wilcox",         rate:  9.8, cancels: 21, bookings: 55 },
-          { name: "Francisco Garcia",    rate:  9.3, cancels: 20, bookings: 112 },
-          { name: "Valerie A Sacchetti", rate:  9.3, cancels: 20, bookings: 82 },
-          { name: "Paula Barros",        rate:  8.4, cancels: 18, bookings: 39 },
-          { name: "Erica L Barnes",      rate:  6.5, cancels: 14, bookings: 70 },
-          { name: "Kerry A. Bonner",     rate:  6.5, cancels: 14, bookings: 70 },
+          { name: "Marybeth Godwin",     rate: 6.2, cancels: 32, bookings: 75 },
+          { name: "Patty St. Amand",     rate: 5.1, cancels: 26, bookings: 52 },
+          { name: "Bridget Snead",       rate: 4.7, cancels: 24, bookings: 63 },
+          { name: "Traci A McBurnie",    rate: 4.7, cancels: 24, bookings: 42 },
+          { name: "Jack Wilcox",         rate: 4.1, cancels: 21, bookings: 55 },
+          { name: "Valerie A Sacchetti", rate: 3.9, cancels: 20, bookings: 82 },
+          { name: "Paula Barros",        rate: 3.5, cancels: 18, bookings: 39 },
+          { name: "Erica L Barnes",      rate: 2.7, cancels: 14, bookings: 70 },
+          { name: "Kerry A. Bonner",     rate: 2.7, cancels: 14, bookings: 68 },
+          { name: "Mr Brian Magner",     rate: 2.3, cancels: 12, bookings: 52 },
         ],
         top_offices: {
-          3374: 152,
-          3360: 150,
           3394: 116,
           3384: 93,
           3334: 91,
           3386: 89,
+          3346: 83,
           3390: 83,
-          3346: 82,
           3326: 81,
+          3344: 80,
           3388: 80,
-          3344: 79,
           3378: 78,
           3336: 77,
+          3360: 76,
           3392: 76,
+          3374: 75,
           3332: 73,
         },
         unbooked_spaces: [],
@@ -44005,34 +43857,34 @@
           color: "var(--accent1)",
           accentRgb: "79,142,247",
           data: {
-            "3374 East": { count: 152, pct: 62.3 },
-            "3360 South": { count: 150, pct: 61.5 },
+            "3374 East": { count: 75, pct: 30.7 },
+            "3360 South": { count: 76, pct: 31.1 },
             "3394 East": { count: 116, pct: 47.5 },
             "3386 East": { count: 89, pct: 36.5 },
             "3384 East": { count: 93, pct: 38.1 },
             "3390 East": { count: 83, pct: 34.0 },
             "3326 West": { count: 81, pct: 33.2 },
             "3334 West": { count: 91, pct: 37.3 },
-            "3344 West": { count: 79, pct: 32.4 },
+            "3344 West": { count: 80, pct: 32.8 },
             "3336 West": { count: 77, pct: 31.6 },
-            "3346 West": { count: 82, pct: 33.6 },
+            "3346 West": { count: 83, pct: 34.0 },
             "3388 East": { count: 80, pct: 32.8 },
             "3332 West": { count: 73, pct: 29.9 },
-            "3362 South": { count: 71, pct: 29.1 },
+            "3362 South": { count: 72, pct: 29.5 },
             "3367 Inner": { count: 58, pct: 23.8 },
             "3378 East": { count: 78, pct: 32.0 },
             "3382 East": { count: 71, pct: 29.1 },
             "3392 East": { count: 76, pct: 31.1 },
             "3352 West": { count: 71, pct: 29.1 },
             "3364 South": { count: 55, pct: 22.5 },
-            "3366 South": { count: 64, pct: 26.2 },
-            "3348 West": { count: 66, pct: 27.0 },
-            "3368 South": { count: 58, pct: 23.8 },
+            "3366 South": { count: 65, pct: 26.6 },
+            "3348 West": { count: 64, pct: 26.2 },
+            "3368 South": { count: 59, pct: 24.2 },
             "3376 East": { count: 63, pct: 25.8 },
             "3357 Inner": { count: 57, pct: 23.4 },
             "3355 Inner": { count: 44, pct: 18.0 },
             "3365 Inner": { count: 43, pct: 17.6 },
-            "3375 Inner": { count: 33, pct: 13.5 },
+            "3375 Inner": { count: 32, pct: 13.1 },
             "3377 Inner": { count: 14, pct: 5.7 },
             "3347 Inner": { count: 8, pct: 3.3 },
           },
@@ -44072,8 +43924,8 @@
           accentRgb: "79,214,160",
           data: {
             "3389b": { count: 9, pct: 3.7 },
-            "3383b": { count: 3, pct: 1.2 },
-            "3363a": { count: 2, pct: 0.8 },
+            "3383b": { count: 2, pct: 0.8 },
+            "3363a": { count: 1, pct: 0.4 },
             "3363c": { count: 2, pct: 0.8 },
             "3383a": { count: 2, pct: 0.8 },
             "3389a": { count: 2, pct: 0.8 },
