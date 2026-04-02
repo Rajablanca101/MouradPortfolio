@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROSS Space Analytics</title>
+<style>
+  :root {
+    --bg: #0d1f3c;
+    --surface: #152a4e;
+    --surface2: #1c3560;
+    --border: #264878;
+    --text: #eceef4;
+    --muted: #c0c8de;
+    --accent1: #4f8ef7;
+    --accent2: #f7724f;
+    --accent3: #80baff;
+    --accent4: #ff64d7;
+    --accent5: #f7c94f;
+    --accent6: #8bf88a;
+    --accent7: #1abac6;
+    --grid: rgba(255,255,255,0.03);
+  }
+  body.light {
+    --bg: #f4f5f7;
+    --surface: #ffffff;
+    --surface2: #e8eaf0;
+    --border: #d0d4e0;
+    --text: #0d0e14;
+    --muted: #555e7a;
+    --accent1: #1a4fd6;
+    --accent2: #c43a18;
+    --accent3: #1a5cbf;
+    --accent4: #7020b8;
+    --accent5: #46932c;
+    --accent6: #277a05;
+    --accent7: #1abac6;
+    --grid: rgba(0,0,0,0.04);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+
+  body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 60px; transition: background 0.25s, color 0.25s; }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 24px 7.5%;
+    display: flex;
+    align-items: flex-end;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .header-title h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-title p { font-size: 12px; color: var(--muted); margin-top: 4px; font-family: monospace; }
+  .header-stats { display: flex; gap: 28px; margin-left: auto; flex-wrap: wrap; align-items: flex-end; }
+  .stat-pill { text-align: center; }
+  .stat-pill .num { font-size: 24px; font-weight: 700; color: var(--text); line-height: 1; }
+  .stat-pill .num.accent { color: var(--accent3); }
+  .stat-pill .num.warn { color: var(--accent2); }
+  .stat-pill .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; margin-top: 4px; font-family: monospace; }
+
+  /* ── THEME TOGGLE ── */
+  .theme-toggle { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
+  .toggle-label { font-size: 13px; font-weight: 600; color: var(--text); }
+  .toggle-track { width: 40px; height: 22px; background: #264878; border: 1px solid var(--accent1); border-radius: 11px; position: relative; transition: background 0.25s; }
+  .toggle-thumb { width: 16px; height: 16px; background: var(--accent1); border-radius: 50%; position: absolute; top: 2px; left: 2px; transition: transform 0.25s; }
+  body.light .toggle-thumb { transform: translateX(18px); }
+  body.light .toggle-track { background: #d0d4e0; }
+
+  /* ── UPLOAD SECTION ── */
+  #upload-section {
+    max-width: 600px;
+    margin: 60px auto;
+    padding: 0 20px;
+  }
+  .upload-zone {
+    border: 2px dashed var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    padding: 3rem 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .upload-zone:hover, .upload-zone.drag-over {
+    border-color: var(--accent5);
+    background: var(--surface2);
+  }
+  .upload-zone.drag-over { border-style: solid; }
+  #file-input { display: none; }
+  .upload-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .upload-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .upload-hint { font-size: 12px; color: var(--muted); }
+  .upload-hint span { color: var(--accent5); font-weight: 600; }
+
+  /* ── SAVED MSG ── */
+  #saved-msg {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    background: #0f3320;
+    border: 1.5px solid #27ae60;
+    border-radius: 8px;
+    margin: 12px 7.5% 0;
+    width: fit-content;
+  }
+  #saved-msg.show { display: flex; }
+  .saved-check { width: 28px; height: 28px; background: #27ae60; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 14px; flex-shrink: 0; }
+  .saved-text { font-size: 13px; font-weight: 700; color: #6fcf97; }
+  body.light #saved-msg { background: #fff; border-color: #27ae60; }
+  body.light .saved-text { color: #27ae60; }
+
+  /* ── ERROR ── */
+  .error-box { display: none; padding: 12px 16px; background: #3a0f0f; border: 1px solid #e74c3c; border-radius: 8px; font-size: 13px; color: #e74c3c; margin: 12px 7.5% 0; }
+  .error-box.show { display: block; }
+
+  /* ── MAIN CONTENT ── */
+  #dashboard { display: none; }
+  .main { max-width: 85%; margin: 0 auto; padding: 32px 0; }
+
+  /* ── TABS ── */
+  .tab-bar { display: flex; gap: 4px; margin-bottom: 28px; border-bottom: 2px solid var(--border); }
+  .tab-btn {
+    padding: 10px 22px; font-size: 13px; font-weight: 700; cursor: pointer;
+    background: none; border: none; color: var(--muted); letter-spacing: 0.5px;
+    border-bottom: 3px solid transparent; margin-bottom: -2px; transition: color 0.2s;
+  }
+  .tab-btn.active { color: var(--accent1); border-bottom-color: var(--accent1); }
+  .tab-btn:hover:not(.active) { color: var(--text); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .section-title {
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #5d86de;
+    margin-bottom: 20px;
+  }
+
+  /* ── CARDS ── */
+  .cards-row { display: grid; gap: 18px; margin-bottom: 24px; }
+  .cards-row.cols2 { grid-template-columns: 1fr 1fr; }
+  .cards-row.cols3 { grid-template-columns: 1fr 1fr 1fr; }
+  .cards-row.cols4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+  .cards-row.cols5 { grid-template-columns: 1fr 1fr 1fr 1fr 1fr; }
+  .cards-row.cols21 { grid-template-columns: 2fr 1fr; }
+  .cards-row.cols12 { grid-template-columns: 1fr 2fr; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    position: relative;
+    overflow: hidden;
+  }
+  .card h3 {
+    font-size: 13px;
+    font-weight: 900;
+    color: #ffea83;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+  body.light .card h3 { color: #1a4fd6; }
+  .card .subtitle { font-size: 12px; color: var(--muted); margin-bottom: 18px; }
+
+  /* ── KPI METRIC ── */
+  .kpi-num { font-size: 42px; font-weight: 900; color: var(--text); line-height: 1; margin: 8px 0 4px; }
+  .kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; font-family: monospace; }
+  .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+  /* ── BAR LIST ── */
+  .bar-list { display: flex; flex-direction: column; gap: 10px; }
+  .bar-item { display: flex; flex-direction: column; gap: 4px; }
+  .bar-meta { display: flex; justify-content: space-between; align-items: center; }
+  .bar-name { font-size: 12px; color: var(--text); }
+  .bar-value { font-family: monospace; font-size: 12px; color: var(--muted); }
+  .bar-track { height: 8px; background: var(--surface2); border-radius: 4px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; transition: width 0.7s cubic-bezier(0.4,0,0.2,1); }
+
+  /* ── WEEKDAY CHART ── */
+  .weekday-chart { display: flex; align-items: flex-end; gap: 20px; height: 100%; min-height: 200px; padding-top: 16px; justify-content: center; }
+  .wd-col { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 5px; height: 100%; justify-content: flex-end; }
+  .wd-pct { font-family: monospace; font-size: 11px; color: var(--muted); }
+  .wd-bar { width: 70px; border-radius: 4px 4px 0 0; transition: height 0.7s cubic-bezier(0.4,0,0.2,1); min-height: 3px; }
+  .wd-day { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+  .wd-count { font-family: monospace; font-size: 10px; color: var(--muted); }
+
+  /* ── DONUT ── */
+  .donut-wrap { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .donut-legend { flex: 1; min-width: 160px; }
+  .legend-item { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; font-size: 12px; }
+  .legend-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+  .legend-item .lname { flex: 1; color: var(--text); }
+  .legend-item .lpct { font-family: monospace; font-size: 12px; color: var(--muted); }
+  .legend-item .lcount { font-family: monospace; font-size: 12px; color: var(--muted); min-width: 40px; text-align: right; }
+
+  /* ── MONTHLY CHART ── */
+  .monthly-chart { display: flex; align-items: flex-end; gap: 1px; height: 320px; padding-top: 16px; overflow-x: auto; }
+  .mo-col { flex: 1; min-width: 28px; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+  .mo-bar { width: 37px; border-radius: 4px 4px 0 0; transition: height 0.7s; min-height: 2px; }
+  .mo-label { font-size: 15px; color: var(--muted); font-family: monospace; white-space: nowrap; }
+  .mo-count { font-family: monospace; font-size: 15px; color: var(--muted); }
+
+  /* ── INSIGHT ITEMS ── */
+  .insight-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .insight-item { padding: 14px; background: var(--surface2); border-radius: 8px; border-left: 3px solid var(--accent3); }
+  .insight-label { font-size: 11px; color: var(--muted); font-family: monospace; text-transform: uppercase; letter-spacing: 1px; }
+  .insight-value { font-size: 20px; font-weight: 700; margin-top: 4px; }
+  .insight-desc { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .cards-row.cols4, .cards-row.cols5 { grid-template-columns: 1fr 1fr; }
+    .cards-row.cols3 { grid-template-columns: 1fr 1fr; }
+    .cards-row.cols21, .cards-row.cols12 { grid-template-columns: 1fr; }
+    .main { max-width: 95%; }
+    .header { padding: 20px 4%; }
+    .header-stats { gap: 16px; }
+  }
+  @media (max-width: 600px) {
+    .cards-row.cols2, .cards-row.cols3, .cards-row.cols4, .cards-row.cols5 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-title">
+    <h1><span style="color:#00e64d">ROSS</span> Space Analytics</h1>
+    <p id="header-sub">Based on Robin Data</p>
+  </div>
+  <div class="theme-toggle" onclick="toggleTheme()" style="margin-left:auto">
+    <span class="toggle-label" id="theme-label">Dark</span>
+    <div class="toggle-track"><div class="toggle-thumb"></div></div>
+  </div>
+</div>
+
+<!-- SAVED MSG -->
+<div id="saved-msg">
+  <div class="saved-check">✔</div>
+  <div class="saved-text">File is saved</div>
+</div>
+
+<!-- ERROR -->
+<div class="error-box" id="error-box"></div>
+
+<!-- UPLOAD -->
+<div id="upload-section">
+  <div class="upload-zone" id="drop-zone">
+    <input type="file" id="file-input" accept=".csv">
+    <div class="upload-icon">📂</div>
+    <div class="upload-title">Drop your CSV file here</div>
+    <div class="upload-hint">or <span>click to browse</span> — accepts .csv files</div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+  <div class="main">
+    <div class="section-title" id="dash-title">Usage Overview</div>
+
+    <!-- TABS -->
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('overview')">Overview</button>
+      <button class="tab-btn" onclick="switchTab('toplist')">Top Booked / Cancelled</button>
+    </div>
+
+    <div class="tab-panel active" id="tab-overview">
+
+    <!-- ROW 1: KPIs -->
+    <div class="cards-row" style="grid-template-columns:repeat(4,1fr)" id="kpi-row">
+      <div class="card">
+        <h3>Confirmed Bookings</h3>
+        <div class="kpi-num" id="kpi-total" style="color:#1abac6">—</div>
+        <div class="kpi-label">confirmed reservations</div>
+      </div>
+<div class="card">
+        <h3>Cancellations</h3>
+        <div class="kpi-num" id="kpi-cancel" style="color:#f7724f">—</div>
+        <div class="kpi-label">total cancelled</div>
+      </div>
+      <div class="card">
+        <h3>Cancel Rate</h3>
+        <div class="kpi-num" id="kpi-cancelrate" style="color:#ff64d7">—</div>
+        <div class="kpi-label">of all bookings</div>
+      </div>
+      <div class="card">
+        <h3>Confirmed Booking Rate</h3>
+        <div class="kpi-num" id="kpi-confirmrate" style="color:var(--accent6)">—</div>
+        <div class="kpi-label">of all bookings</div>
+      </div>
+    </div>
+
+    <!-- CANCELLATION BREAKDOWN + BUSIEST WEEK -->
+    <div class="cards-row cols2" id="cancel-type-row">
+      <div class="card">
+        <h3>Booking Status Breakdown</h3>
+        <div class="subtitle">Confirmed vs Manual vs Automatic cancellations</div>
+        <div class="donut-wrap" style="flex-direction:column;align-items:center;gap:20px">
+          <svg id="cancel-donut-svg" width="100%" height="220" viewBox="0 0 220 220" style="max-width:220px"></svg>
+          <div class="donut-legend" id="cancel-donut-legend" style="width:100%"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Busiest Week of the Month</h3>
+        <div class="subtitle">Which week of the month sees the most bookings (Week 1 = days 1–7, etc.)</div>
+        <div class="weekday-chart" id="weekofmonth-chart" style="gap:40px;justify-content:center;height:260px"></div>
+      </div>
+    </div>
+
+<!-- ROW 8: Quick Insights -->
+    <div class="cards-row" style="grid-template-columns:1fr">
+      <div class="card">
+        <h3>Quick Insights</h3>
+        <div class="subtitle" style="margin-bottom:14px">Key findings from the data</div>
+        <div class="insight-list" id="insights"></div>
+      </div>
+    </div>
+
+    <!-- DYNAMIC OCCUPANCY PIES -->
+    <div class="cards-row cols2" id="dynamic-row">
+      <div class="card">
+        <h3>Dynamic Office Occupancy</h3>
+        <div class="subtitle">Hoteled office bookings by group</div>
+        <div class="donut-wrap" style="flex-direction:column;align-items:center;gap:20px">
+          <svg id="dyn-office-svg" width="100%" height="260" viewBox="-20 -20 260 260" style="max-width:260px"></svg>
+          <div class="donut-legend" id="dyn-office-legend" style="width:100%"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Dynamic Cube Occupancy</h3>
+        <div class="subtitle">Hoteled cube bookings by group</div>
+        <div class="donut-wrap" style="flex-direction:column;align-items:center;gap:20px">
+          <svg id="dyn-cube-svg" width="100%" height="280" viewBox="-35 -35 290 290" style="max-width:280px"></svg>
+          <div class="donut-legend" id="dyn-cube-legend" style="width:100%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROW 2: Dept bar + Weekday -->
+    <div class="cards-row cols2">
+      <div class="card">
+        <h3>Bookings by Department</h3>
+        <div class="subtitle">Top departments ranked by reservation count</div>
+        <div class="bar-list" id="dept-bars"></div>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column">
+        <h3>Busiest Day of Week</h3>
+        <div class="subtitle">Bookings by weekday</div>
+        <div class="weekday-chart" id="weekday-chart" style="flex:1"></div>
+      </div>
+    </div>
+
+    <!-- ROW 3: Monthly + Type -->
+    <div class="cards-row cols2">
+      <div class="card">
+        <h3>Monthly Bookings</h3>
+        <div class="subtitle">Reservation count per month</div>
+        <div class="monthly-chart" id="monthly-chart"></div>
+      </div>
+      <div class="card">
+        <h3>Booking Type Distribution</h3>
+        <div class="subtitle">Breakdown by reservation type</div>
+        <div id="type-bars" style="display:flex;align-items:flex-end;justify-content:center;gap:16px;height:320px;padding-top:16px;flex-wrap:wrap"></div>
+      </div>
+    </div>
+
+    <!-- ROW 6: Most Used Spaces + Assigned Offices -->
+    <div class="cards-row cols2">
+      <div class="card">
+        <h3>Most Used Spaces</h3>
+        <div class="subtitle">Top office numbers by booking volume</div>
+        <div id="space-bars" style="padding-top:8px"></div>
+      </div>
+      <div class="card">
+        <h3>Assigned Offices</h3>
+        <div class="subtitle">Offices with Assigned type — excludes hoteled spaces</div>
+        <div class="bar-list" id="assigned-bars"></div>
+      </div>
+    </div>
+    </div><!-- end tab-overview -->
+
+    <!-- TAB: Top Booked / Cancelled -->
+    <div class="tab-panel" id="tab-toplist">
+      <div class="section-title" style="margin-bottom:12px;color:#fff">Top Booked</div>
+      <div class="cards-row cols2">
+        <div class="card">
+          <h3>Most Booked Desks</h3>
+          <div class="subtitle">Top 10 desk numbers by usage</div>
+          <div class="bar-list" id="desk-bars"></div>
+        </div>
+        <div class="card">
+          <h3>Top Bookers</h3>
+          <div class="subtitle">Employees with most reservations</div>
+          <div class="bar-list" id="booker-bars"></div>
+        </div>
+      </div>
+      <div class="section-title" style="margin-bottom:12px;margin-top:100px;color:#fff">Top Cancelled</div>
+      <div class="cards-row cols2">
+        <div class="card">
+          <h3>Cancellations by Department</h3>
+          <div class="subtitle">Which departments cancelled most</div>
+          <div class="bar-list" id="cancel-bars"></div>
+        </div>
+        <div class="card">
+          <h3>Top Cancellers</h3>
+          <div class="subtitle">Employees with most cancellations</div>
+          <div class="bar-list" id="canceller-bars"></div>
+        </div>
+      </div>
+    </div><!-- end tab-toplist -->
+
+  </div>
+</div>
+
+<script>
+// ── TABS ───────────────────────────────────────────────────
+function switchTab(id) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+// ── THEME ──────────────────────────────────────────────────
+function toggleTheme() {
+  document.body.classList.toggle('light');
+  document.getElementById('theme-label').textContent =
+    document.body.classList.contains('light') ? 'Light' : 'Dark';
+  if (window._chartData) renderAllCharts(window._chartData);
+}
+
+// ── UPLOAD ─────────────────────────────────────────────────
+const dropZone  = document.getElementById('drop-zone');
+const fileInput = document.getElementById('file-input');
+
+dropZone.addEventListener('click', () => fileInput.click());
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+dropZone.addEventListener('drop', e => { e.preventDefault(); dropZone.classList.remove('drag-over'); if (e.dataTransfer.files[0]) processFile(e.dataTransfer.files[0]); });
+fileInput.addEventListener('change', () => { if (fileInput.files[0]) processFile(fileInput.files[0]); });
+
+// ── CSV PARSER ─────────────────────────────────────────────
+function parseCSV(text) {
+  const lines = text.split(/\r?\n/);
+  return lines.map(line => {
+    const cells = []; let cur = '', inQ = false;
+    for (let i = 0; i < line.length; i++) {
+      const c = line[i];
+      if (c === '"') { if (inQ && line[i+1] === '"') { cur += '"'; i++; } else inQ = !inQ; }
+      else if (c === ',' && !inQ) { cells.push(cur); cur = ''; }
+      else cur += c;
+    }
+    cells.push(cur);
+    return cells;
+  }).filter(r => r.some(c => c.trim()));
+}
+
+const TARGET_COLS = ['Floor','Desk Name','Start (UTC)','Type','Creator Department','Assignee Name','Canceled At (UTC)'];
+
+function processFile(file) {
+  document.getElementById('error-box').classList.remove('show');
+  if (!file.name.toLowerCase().endsWith('.csv')) { showError('Please upload a .csv file.'); return; }
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const rows = parseCSV(e.target.result);
+      if (rows.length < 2) { showError('File is empty or has no data rows.'); return; }
+      const headers = rows[0];
+      const idxs = TARGET_COLS.map(col => headers.findIndex(h => h.trim() === col));
+      const missing = TARGET_COLS.filter((_, i) => idxs[i] === -1);
+      if (missing.length) { showError('Columns not found: ' + missing.join(', ')); return; }
+      const cancelTypeIdx = headers.findIndex(h => h.trim() === 'Cancellation Type');
+      const deskGroupIdx  = headers.findIndex(h => h.trim() === 'Desk Group');
+
+      const data = [];
+      for (let r = 1; r < rows.length; r++) {
+        const row = rows[r];
+        if (row.every(c => !c.trim())) continue;
+        data.push({
+          floor:        (row[idxs[0]] || '').trim(),
+          desk:         (row[idxs[1]] || '').trim().replace(/\s*-\s*.+$/, ''),
+          start:        (row[idxs[2]] || '').trim(),
+          type:         (row[idxs[3]] || '').trim(),
+          dept:         (row[idxs[4]] || '').trim(),
+          employee:     (row[idxs[5]] || '').trim(),
+          canceledAt:   (row[idxs[6]] || '').trim(),
+          cancelType:   cancelTypeIdx !== -1 ? (row[cancelTypeIdx] || '').trim() : '',
+          deskGroup:    deskGroupIdx  !== -1 ? (row[deskGroupIdx]  || '').trim() : ''
+        });
+      }
+
+      const floor3Data = data.filter(r => /floor\s*3/i.test(r.floor));
+      window._chartData = floor3Data;
+      window._fileName  = file.name;
+      showSaved();
+      renderDashboard(floor3Data, file.name);
+    } catch(err) { showError('Parse error: ' + err.message); }
+  };
+  reader.readAsText(file);
+}
+
+function showError(msg) {
+  const b = document.getElementById('error-box');
+  b.textContent = '⚠ ' + msg;
+  b.classList.add('show');
+}
+function showSaved() {
+  document.getElementById('saved-msg').classList.add('show');
+}
+
+// ── ANALYTICS ──────────────────────────────────────────────
+function count(arr, key) {
+  const m = {};
+  arr.forEach(r => { const v = r[key] || '(blank)'; m[v] = (m[v]||0)+1; });
+  return m;
+}
+function sortedEntries(obj, limit) {
+  return Object.entries(obj).sort((a,b)=>b[1]-a[1]).slice(0, limit||999);
+}
+
+function green() { return document.body.classList.contains('light') ? '#277a05' : '#8bf88a'; }
+function yellow() { return document.body.classList.contains('light') ? '#46932c' : '#f7c94f'; }
+const ACCENT_COLORS = ['#4f8ef7','#f7724f','#8bf88a',yellow(),'#ff64d7','#1abac6','#80baff','#f7a84f','#c084fc','#34d399','#fb923c','#60a5fa'];
+
+function renderDashboard(data, fname) {
+  const floors = [...new Set(data.map(r => r.floor).filter(Boolean))].sort();
+  const title = floors.length === 1 ? floors[0] + ' Usage Overview' : 'Space Usage Overview';
+  document.getElementById('dash-title').textContent = title;
+
+  const cancelled  = data.filter(r => r.canceledAt);
+  const totalRows  = data.length;
+  const confirmedRows = totalRows - cancelled.length;
+  const cancelRate = totalRows ? ((cancelled.length / totalRows) * 100).toFixed(1) + '%' : '0%';
+  const uniqEmps   = new Set(data.map(r => r.employee).filter(Boolean)).size;
+  const uniqDepts  = new Set(data.map(r => r.dept).filter(Boolean)).size;
+
+  // Header stats
+
+  // KPI cards
+  document.getElementById('kpi-total').textContent      = confirmedRows.toLocaleString();
+  document.getElementById('kpi-cancel').textContent     = cancelled.length.toLocaleString();
+  document.getElementById('kpi-cancelrate').textContent  = cancelRate;
+  const confirmRate = totalRows ? ((confirmedRows / totalRows) * 100).toFixed(1) + '%' : '0%';
+  document.getElementById('kpi-confirmrate').textContent = confirmRate;
+
+  renderAllCharts(data);
+
+  // Show dashboard, hide upload
+  document.getElementById('upload-section').style.display = 'none';
+  document.getElementById('dashboard').style.display = 'block';
+}
+
+function renderAllCharts(data) {
+  const isDark = !document.body.classList.contains('light');
+  const textColor = isDark ? '#c0c8de' : '#555e7a';
+
+  // ── Booking Status Breakdown donut ──
+  const manualCount    = data.filter(r => /manual/i.test(r.cancelType)).length;
+  const autoCount      = data.filter(r => /auto/i.test(r.cancelType)).length;
+  const confirmedCount = data.filter(r => !r.canceledAt).length;
+  const statusEntries  = [
+    ['Confirmed',             confirmedCount, green()],
+    ['Manual Cancellation',   manualCount,    '#f7724f'],
+    ['Automatic Cancellation',autoCount,      '#9b59b6']
+  ].filter(([,v]) => v > 0);
+  const statusTotal = statusEntries.reduce((s,[,v])=>s+v, 0);
+  if (statusTotal > 0) {
+    renderStatusDonut(statusEntries, statusTotal);
+    document.getElementById('cancel-type-row').style.display = 'grid';
+  }
+
+  // ── Dynamic Office & Cube Occupancy ──
+  const officeGroups = data.filter(r => r.deskGroup && /office|hoteling|east one/i.test(r.deskGroup) && !/cube/i.test(r.deskGroup));
+  const cubeGroups   = data.filter(r => r.deskGroup && /cube/i.test(r.deskGroup));
+  const officeByGroup = count(officeGroups, 'deskGroup');
+  const cubeByGroup   = count(cubeGroups,   'deskGroup');
+  const officeEntries = sortedEntries(officeByGroup);
+  const cubeEntries   = sortedEntries(cubeByGroup);
+
+  if (officeEntries.length) {
+    const tot = officeEntries.reduce((s,[,v])=>s+v,0);
+    renderPie(officeEntries, tot, 'dyn-office-svg', 'dyn-office-legend');
+  }
+  if (cubeEntries.length) {
+    const tot = cubeEntries.reduce((s,[,v])=>s+v,0);
+    renderGroupDonut(cubeEntries, tot, 'dyn-cube-svg', 'dyn-cube-legend');
+  }
+  document.getElementById('dynamic-row').style.display = (officeEntries.length || cubeEntries.length) ? 'grid' : 'none';
+
+  // ── Dept bars ──
+  const deptCounts = count(data, 'dept');
+  const deptTop = sortedEntries(deptCounts, 12);
+  const deptMax = deptTop[0]?.[1] || 1;
+  document.getElementById('dept-bars').innerHTML = deptTop.map(([name, val], i) => `
+    <div class="bar-item">
+      <div class="bar-meta">
+        <span class="bar-name">${esc(name)}</span>
+        <span class="bar-value">${val.toLocaleString()}</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:${(val/deptMax*100).toFixed(1)}%;background:${ACCENT_COLORS[i%ACCENT_COLORS.length]}"></div>
+      </div>
+    </div>`).join('');
+
+  // ── Type donut ──
+  const typeCounts = count(data, 'type');
+  const typeEntries = sortedEntries(typeCounts, 8);
+  const typeTotal = typeEntries.reduce((s,[,v])=>s+v,0);
+  const typeMax = typeEntries[0]?.[1] || 1;
+  document.getElementById('type-bars').innerHTML = typeEntries.map(([name, val], i) => {
+    const h = Math.max(4, Math.round((val/typeMax)*280));
+    const color = ACCENT_COLORS[i % ACCENT_COLORS.length];
+    return `<div style="display:flex;flex-direction:column;align-items:center;gap:5px;justify-content:flex-end;height:100%">
+      <div style="font-size:14px;color:var(--muted);font-family:monospace">${val.toLocaleString()}</div>
+      <div style="width:100px;height:${h}px;background:${color};min-height:3px;border-radius:4px 4px 0 0"></div>
+      <div style="font-size:14px;color:var(--muted);font-weight:700;text-align:center;max-width:104px;word-break:break-word">${esc(name)}</div>
+    </div>`;
+  }).join('');
+
+  // ── Monthly chart ──
+  const monthly = {};
+  data.forEach(r => {
+    if (!r.start) return;
+    const parts = r.start.split(/[\/ ]/);
+    if (parts.length < 3) return;
+    const mo = parseInt(parts[0], 10);
+    const yr = parseInt(parts[2], 10);
+    if (isNaN(mo) || isNaN(yr)) return;
+    const key = yr + '-' + String(mo).padStart(2,'0');
+    monthly[key] = (monthly[key]||0)+1;
+  });
+  const monthlyEntries = Object.entries(monthly).sort(([a],[b])=>a.localeCompare(b));
+  const moMax = Math.max(...monthlyEntries.map(([,v])=>v), 1);
+  const moNames = ['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const moVals = monthlyEntries.map(([,v])=>v);
+  const moHighest = Math.max(...moVals);
+  const moLowest  = Math.min(...moVals);
+  document.getElementById('monthly-chart').innerHTML = monthlyEntries.map(([key, val]) => {
+    const [yr, moStr] = key.split('-');
+    const moN = parseInt(moStr, 10);
+    const h = Math.max(4, Math.round((val/moMax)*260));
+    const barColor = val === moHighest ? green() : val === moLowest ? '#f7724f' : '#4f8ef7';
+    return `<div class="mo-col">
+      <div class="mo-count" style="color:${barColor};font-weight:${val===moHighest||val===moLowest?'700':'400'}">${val >= 1000 ? (val/1000).toFixed(1)+'k' : val}</div>
+      <div class="mo-bar" style="height:${h}px;background:${barColor}"></div>
+      <div class="mo-label" style="color:${textColor}">${moNames[moN]}<br>${String(yr).slice(2)}</div>
+    </div>`;
+  }).join('');
+
+  // ── Weekday chart ──
+  const wdCounts = {0:0,1:0,2:0,3:0,4:0,5:0,6:0};
+  data.forEach(r => {
+    if (!r.start) return;
+    const parts = r.start.split(/[\/ ]/);
+    if (parts.length < 3) return;
+    const mo = parseInt(parts[0],10)-1, dy = parseInt(parts[1],10), yr = parseInt(parts[2],10);
+    if (isNaN(mo)||isNaN(dy)||isNaN(yr)) return;
+    const d = new Date(yr, mo, dy);
+    wdCounts[d.getDay()]++;
+  });
+  // Merge weekends into weekdays: Sunday(0)→Monday(1), Saturday(6)→Friday(5)
+  wdCounts[1] += wdCounts[0];
+  wdCounts[5] += wdCounts[6];
+  const wdWeekdays = {1: wdCounts[1], 2: wdCounts[2], 3: wdCounts[3], 4: wdCounts[4], 5: wdCounts[5]};
+  const wdMax = Math.max(...Object.values(wdWeekdays), 1);
+  const wdMin = Math.min(...Object.values(wdWeekdays));
+  const wdLabels = {1:'Mon',2:'Tue',3:'Wed',4:'Thu',5:'Fri'};
+  const wdTotal = Object.values(wdWeekdays).reduce((a,b)=>a+b,0);
+  document.getElementById('weekday-chart').innerHTML = Object.entries(wdWeekdays).map(([d, val]) => {
+    const chartH = (document.getElementById('weekday-chart')?.clientHeight || 350);
+    const h = Math.max(4, Math.round((val/wdMax)*chartH));
+    const color = val === wdMax ? green() : val === wdMin ? '#ffb347' : '#4f8ef7';
+    const rate = wdTotal ? ((val / wdTotal) * 100).toFixed(1) + '%' : '0%';
+    return `<div class="wd-col">
+      <div class="wd-pct" style="color:${color};font-size:13px">${rate}</div>
+      <div class="wd-bar" style="height:${h}px;background:${color}"></div>
+      <div class="wd-day" style="color:${textColor};font-size:14px">${wdLabels[d]}</div>
+      <div class="wd-count" style="color:${textColor};font-size:13px">${val.toLocaleString()}</div>
+    </div>`;
+  }).join('');
+
+  // ── Top desks ──
+  const deskCounts = count(data, 'desk');
+  const deskTop = sortedEntries(deskCounts, 10);
+  const deskMax = deskTop[0]?.[1] || 1;
+  document.getElementById('desk-bars').innerHTML = deskTop.map(([name, val], i) => {
+    const color = ACCENT_COLORS[i % ACCENT_COLORS.length];
+    const pct = ((val/deskMax)*100).toFixed(1);
+    return `<div style="display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--border)">
+      <div style="font-size:11px;font-weight:700;color:var(--muted);width:20px;text-align:right;flex-shrink:0">${i+1}</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(name)}</div>
+        <div style="height:3px;background:var(--border);border-radius:2px"><div style="height:3px;width:${pct}%;background:${color};border-radius:2px"></div></div>
+      </div>
+      <div style="font-size:14px;font-weight:700;color:${color};flex-shrink:0">${val.toLocaleString()}</div>
+    </div>`;
+  }).join('');
+
+  // ── Cancellations by dept ──
+  const cancelledData = data.filter(r => r.canceledAt);
+  const cancelDept = count(cancelledData, 'dept');
+  const cancelTop = sortedEntries(cancelDept, 10);
+  const cancelMax = cancelTop[0]?.[1] || 1;
+  document.getElementById('cancel-bars').innerHTML = cancelTop.length
+    ? cancelTop.map(([name, val], i) => {
+        const pct = ((val/cancelMax)*100).toFixed(1);
+        const color = '#f7724f';
+        return `<div style="display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--border)">
+          <div style="font-size:11px;font-weight:700;color:var(--muted);width:20px;text-align:right;flex-shrink:0">${i+1}</div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(name)}</div>
+            <div style="height:3px;background:var(--border);border-radius:2px"><div style="height:3px;width:${pct}%;background:${color};border-radius:2px;opacity:${0.4 + 0.6*(val/cancelMax)}"></div></div>
+          </div>
+          <div style="font-size:14px;font-weight:700;color:${color};flex-shrink:0">${val.toLocaleString()}</div>
+        </div>`;
+      }).join('')
+    : '<div style="color:var(--muted);font-size:13px">No cancellations found.</div>';
+
+  // ── Top Bookers ──
+  const bookerCounts = count(data, 'employee');
+  const bookerTop = sortedEntries(bookerCounts, 10);
+  const bookerMax = bookerTop[0]?.[1] || 1;
+  document.getElementById('booker-bars').innerHTML = bookerTop.map(([name, val], i) => {
+    const pct = ((val/bookerMax)*100).toFixed(1);
+    const color = '#4f8ef7';
+    return `<div style="display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--border)">
+      <div style="font-size:11px;font-weight:700;color:var(--muted);width:20px;text-align:right;flex-shrink:0">${i+1}</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(name)}</div>
+        <div style="height:3px;background:var(--border);border-radius:2px"><div style="height:3px;width:${pct}%;background:${color};border-radius:2px"></div></div>
+      </div>
+      <div style="font-size:14px;font-weight:700;color:${color};flex-shrink:0">${val.toLocaleString()}</div>
+    </div>`;
+  }).join('');
+
+  // ── Top Cancellers ──
+  const cancellerCounts = count(cancelledData, 'employee');
+  const cancellerTop = sortedEntries(cancellerCounts, 10);
+  const cancellerMax = cancellerTop[0]?.[1] || 1;
+  document.getElementById('canceller-bars').innerHTML = cancellerTop.length
+    ? cancellerTop.map(([name, val], i) => {
+        const pct = ((val/cancellerMax)*100).toFixed(1);
+        const color = '#9b59b6';
+        return `<div style="display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--border)">
+          <div style="font-size:11px;font-weight:700;color:var(--muted);width:20px;text-align:right;flex-shrink:0">${i+1}</div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(name)}</div>
+            <div style="height:3px;background:var(--border);border-radius:2px"><div style="height:3px;width:${pct}%;background:${color};border-radius:2px"></div></div>
+          </div>
+          <div style="font-size:14px;font-weight:700;color:${color};flex-shrink:0">${val.toLocaleString()}</div>
+        </div>`;
+      }).join('')
+    : '<div style="color:var(--muted);font-size:13px">No cancellations found.</div>';
+
+  // ── Most Used Spaces (vertical bars) ──
+  const spaceCounts = count(data, 'desk');
+  const spaceTop = sortedEntries(spaceCounts, 10);
+  const spaceMax = spaceTop[0]?.[1] || 1;
+  document.getElementById('space-bars').innerHTML = spaceTop.map(([name, val], i) => {
+    const w = Math.max(4, Math.round((val/spaceMax)*100));
+    const t = spaceTop.length > 1 ? i / (spaceTop.length - 1) : 0;
+    const r = Math.round(0x8b + (0x4f - 0x8b) * t);
+    const g = Math.round(0xf8 + (0x8e - 0xf8) * t);
+    const b = Math.round(0x8a + (0xf7 - 0x8a) * t);
+    const color = `rgb(${r},${g},${b})`;
+    const rate = data.length ? ((val / data.length) * 100).toFixed(1) + '%' : '0%';
+    const countStr = val >= 1000 ? (val/1000).toFixed(1)+'k' : val;
+    return `<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+      <div class="mo-label" style="color:${textColor};width:60px;text-align:right;white-space:nowrap;flex-shrink:0">${esc(name)}</div>
+      <div style="flex:1;min-width:0">
+        <div style="height:14px;width:${w}%;background:${color};border-radius:0 3px 3px 0;min-width:4px"></div>
+      </div>
+      <div style="font-size:13px;color:${color};font-family:monospace;white-space:nowrap;flex-shrink:0">${countStr} <span style="opacity:0.7">${rate}</span></div>
+    </div>`;
+  }).join('');
+
+  // ── Assigned Offices (type = Assigned, unique office → dept) ──
+  const assignedData = data.filter(r => (r.type||'').toLowerCase() === 'assigned');
+  const officeMap = {};
+  assignedData.forEach(r => { if (r.desk) officeMap[r.desk] = r.employee; });
+  const officeList = Object.entries(officeMap).sort((a,b) => a[0].localeCompare(b[0], undefined, {numeric:true}));
+  const half = Math.ceil(officeList.length / 2);
+  const col1 = officeList.slice(0, half);
+  const col2 = officeList.slice(half);
+  const colHtml = col => `<div style="display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center">
+    <div style="font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);font-weight:700">Office</div>
+    <div style="font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);font-weight:700">Employee</div>
+    ${col.map(([desk, employee]) => `
+      <div style="font-family:monospace;font-size:13px;color:${green()};font-weight:700">${esc(desk)}</div>
+      <div style="font-size:12px;color:var(--text)">${esc(employee||'—')}</div>
+    `).join('')}
+  </div>`;
+  document.getElementById('assigned-bars').innerHTML = officeList.length
+    ? `<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">${colHtml(col1)}${colHtml(col2)}</div>`
+    : '<div style="color:var(--muted);font-size:13px">No assigned offices found.</div>';
+
+  // ── Busiest Week of Month ──
+  const womCounts = {1:0, 2:0, 3:0, 4:0, 5:0};
+  data.forEach(r => {
+    if (!r.start) return;
+    const parts = r.start.split(/[\/ ]/);
+    if (parts.length < 3) return;
+    const dy = parseInt(parts[1], 10);
+    if (isNaN(dy)) return;
+    const wk = Math.min(5, Math.ceil(dy / 7));
+    womCounts[wk]++;
+  });
+  const womMax = Math.max(...Object.values(womCounts), 1);
+  const womColors = ['#4f8ef7','#f7724f','#9b59b6',green(),yellow()];
+  document.getElementById('weekofmonth-chart').innerHTML = Object.entries(womCounts).map(([wk, val], i) => {
+    const h = Math.max(4, Math.round((val/womMax)*220));
+    const pct = Math.round((val/womMax)*100);
+    const color = womColors[i % womColors.length];
+    return `<div class="wd-col" style="flex:0 0 auto">
+      <div style="width:46px;height:${h}px;background:${color};border-radius:4px 4px 0 0;min-height:3px;transition:height 0.7s cubic-bezier(0.4,0,0.2,1)"></div>
+      <div class="wd-day" style="color:${textColor};font-size:14px">Wk ${wk}</div>
+      <div class="wd-count" style="color:${textColor};font-size:13px">${val.toLocaleString()}</div>
+    </div>`;
+  }).join('');
+
+  // ── Quick Insights ──
+  const wdArr = Object.entries(wdCounts).sort((a,b)=>b[1]-a[1]);
+  const peakMo = monthlyEntries.length ? [...monthlyEntries].sort((a,b)=>b[1]-a[1])[0] : null;
+  const cancelRate2 = data.length ? ((cancelledData.length/data.length)*100).toFixed(1) : '0';
+
+  const insights = [];
+  if (deptTop.length) insights.push({
+    label: 'Top Department', value: esc(deptTop[0][0]),
+    desc: `${deptTop[0][1].toLocaleString()} bookings — most active department`,
+    color: '#4f8ef7'
+  });
+  if (deskTop.length) insights.push({
+    label: 'Most Booked Office', value: `Office ${esc(deskTop[0][0])}`,
+    desc: `${deskTop[0][1].toLocaleString()} reservations`,
+    color: green()
+  });
+  if (wdArr[0]) insights.push({
+    label: 'Peak Day', value: wdLabels[wdArr[0][0]],
+    desc: `${wdArr[0][1].toLocaleString()} bookings — busiest weekday`,
+    color: '#c845ff'
+  });
+  if (wdArr.length) insights.push({
+    label: 'Quietest Day', value: wdLabels[wdArr[wdArr.length-1][0]],
+    desc: `${wdArr[wdArr.length-1][1].toLocaleString()} bookings — least active weekday`,
+    color: yellow()
+  });
+  if (peakMo) {
+    const [yr, moStr] = peakMo[0].split('-');
+    insights.push({
+      label: 'Peak Month', value: `${moNames[parseInt(moStr,10)]} ${yr}`,
+      desc: `${peakMo[1].toLocaleString()} bookings — highest month`,
+      color: '#1abac6'
+    });
+  }
+  if (cancelTop.length) insights.push({
+    label: 'Top Canceller Dept', value: esc(cancelTop[0][0]),
+    desc: `${cancelTop[0][1].toLocaleString()} cancellations`,
+    color: '#f7724f'
+  });
+  insights.push({
+    label: 'Cancellation Rate', value: `${cancelRate2}%`,
+    desc: `${cancelledData.length.toLocaleString()} of ${data.length.toLocaleString()} bookings cancelled`,
+    color: '#ff64d7'
+  });
+  if (bookerTop.length) insights.push({
+    label: 'Top Booker', value: esc(bookerTop[0][0]),
+    desc: `${bookerTop[0][1].toLocaleString()} reservations made`,
+    color: '#80baff'
+  });
+
+  document.getElementById('insights').innerHTML = insights.map(ins =>
+    `<div class="insight-item" style="border-left-color:${ins.color}">
+      <div class="insight-label">${ins.label}</div>
+      <div class="insight-value" style="color:${ins.color}">${ins.value}</div>
+      <div class="insight-desc">${ins.desc}</div>
+    </div>`
+  ).join('');
+}
+
+function renderDonut(entries, total) {
+  const cx = 110, cy = 110, r = 85, stroke = 30;
+  const circ = 2 * Math.PI * r;
+  let offset = 0;
+  let paths = '';
+  entries.forEach(([name, val], i) => {
+    const pct = val / total;
+    const dash = pct * circ;
+    const gap  = circ - dash;
+    paths += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none"
+      stroke="${ACCENT_COLORS[i%ACCENT_COLORS.length]}"
+      stroke-width="${stroke}"
+      stroke-dasharray="${dash.toFixed(2)} ${gap.toFixed(2)}"
+      stroke-dashoffset="${(-offset * circ).toFixed(2)}"
+      transform="rotate(-90 ${cx} ${cy})"/>`;
+    offset += pct;
+  });
+  // center text
+  paths += `<text x="${cx}" y="${cy-8}" text-anchor="middle" font-size="28" font-weight="900" fill="${document.body.classList.contains('light') ? '#0d0e14' : '#eceef4'}">${total.toLocaleString()}</text>
+  <text x="${cx}" y="${cy+16}" text-anchor="middle" font-size="13" fill="${document.body.classList.contains('light') ? '#555e7a' : '#c0c8de'}">TOTAL</text>`;
+
+  document.getElementById('donut-svg').innerHTML = paths;
+
+  document.getElementById('donut-legend').innerHTML = entries.map(([name, val], i) => {
+    const pct = ((val/total)*100).toFixed(1);
+    return `<div class="legend-item">
+      <div class="legend-dot" style="background:${ACCENT_COLORS[i%ACCENT_COLORS.length]}"></div>
+      <span class="lname">${esc(name)}</span>
+      <span class="lpct">${pct}%</span>
+      <span class="lcount">${val.toLocaleString()}</span>
+    </div>`;
+  }).join('');
+}
+
+
+function renderPie(entries, total, svgId, legendId) {
+  const cx = 110, cy = 110, r = 88, labelR = 114;
+  let angle = -Math.PI / 2, paths = '', labels = '';
+  entries.forEach(([name, val], i) => {
+    const sweep = (val / total) * 2 * Math.PI;
+    const x1 = cx + r * Math.cos(angle), y1 = cy + r * Math.sin(angle);
+    const mid = angle + sweep / 2;
+    angle += sweep;
+    const x2 = cx + r * Math.cos(angle), y2 = cy + r * Math.sin(angle);
+    const large = sweep > Math.PI ? 1 : 0;
+    paths += `<path d="M${cx},${cy} L${x1.toFixed(2)},${y1.toFixed(2)} A${r},${r} 0 ${large},1 ${x2.toFixed(2)},${y2.toFixed(2)} Z"
+      fill="${ACCENT_COLORS[i%ACCENT_COLORS.length]}" opacity="0.9"/>`;
+    if (sweep > 0.15) {
+      const lx = cx + labelR * Math.cos(mid), ly = cy + labelR * Math.sin(mid);
+      const pct = ((val/total)*100).toFixed(1);
+      labels += `<text x="${lx.toFixed(2)}" y="${ly.toFixed(2)}" text-anchor="middle" dominant-baseline="middle"
+        font-size="13" font-weight="700" fill="#fff" stroke="#000" stroke-width="2" paint-order="stroke">${pct}%</text>`;
+    }
+  });
+  document.getElementById(svgId).innerHTML = paths + labels;
+  document.getElementById(legendId).innerHTML = entries.map(([name, val], i) => {
+    const pct = ((val/total)*100).toFixed(1);
+    return `<div class="legend-item">
+      <div class="legend-dot" style="background:${ACCENT_COLORS[i%ACCENT_COLORS.length]}"></div>
+      <span class="lname">${esc(name)}</span>
+      <span class="lpct">${pct}%</span>
+      <span class="lcount">${val.toLocaleString()}</span>
+    </div>`;
+  }).join('');
+}
+
+function renderGroupDonut(entries, total, svgId, legendId) {
+  const cx = 110, cy = 110, r = 85, stroke = 30, labelR = 114;
+  const circ = 2 * Math.PI * r;
+  let offset = 0, paths = '', labels = '';
+  entries.forEach(([name, val], i) => {
+    const pct = val / total, dash = pct * circ, gap = circ - dash;
+    paths += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none"
+      stroke="${ACCENT_COLORS[i%ACCENT_COLORS.length]}" stroke-width="${stroke}"
+      stroke-dasharray="${dash.toFixed(2)} ${gap.toFixed(2)}"
+      stroke-dashoffset="${(-offset * circ).toFixed(2)}"
+      transform="rotate(-90 ${cx} ${cy})"/>`;
+    offset += pct;
+  });
+  const light = document.body.classList.contains('light');
+  paths += `<text x="${cx}" y="${cy-8}" text-anchor="middle" font-size="28" font-weight="900" fill="${light?'#0d0e14':'#eceef4'}">${total.toLocaleString()}</text>
+  <text x="${cx}" y="${cy+16}" text-anchor="middle" font-size="13" fill="${light?'#555e7a':'#c0c8de'}">TOTAL</text>`;
+  document.getElementById(svgId).innerHTML = paths + labels;
+  document.getElementById(legendId).innerHTML = entries.map(([name, val], i) => {
+    const pct = ((val/total)*100).toFixed(1);
+    return `<div class="legend-item">
+      <div class="legend-dot" style="background:${ACCENT_COLORS[i%ACCENT_COLORS.length]}"></div>
+      <span class="lname">${esc(name)}</span>
+      <span class="lpct">${pct}%</span>
+      <span class="lcount">${val.toLocaleString()}</span>
+    </div>`;
+  }).join('');
+}
+
+function renderStatusDonut(entries, total) {
+  const cx = 110, cy = 110, r = 85, stroke = 30;
+  const circ = 2 * Math.PI * r;
+  let offset = 0, paths = '';
+  entries.forEach(([name, val, color]) => {
+    const pct  = val / total;
+    const dash = pct * circ;
+    const gap  = circ - dash;
+    paths += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none"
+      stroke="${color}" stroke-width="${stroke}"
+      stroke-dasharray="${dash.toFixed(2)} ${gap.toFixed(2)}"
+      stroke-dashoffset="${(-offset * circ).toFixed(2)}"
+      transform="rotate(-90 ${cx} ${cy})"/>`;
+    offset += pct;
+  });
+  const light = document.body.classList.contains('light');
+  paths += `<text x="${cx}" y="${cy-8}" text-anchor="middle" font-size="28" font-weight="900" fill="${light?'#0d0e14':'#eceef4'}">${total.toLocaleString()}</text>
+  <text x="${cx}" y="${cy+16}" text-anchor="middle" font-size="13" fill="${light?'#555e7a':'#c0c8de'}">TOTAL</text>`;
+  document.getElementById('cancel-donut-svg').innerHTML = paths;
+  document.getElementById('cancel-donut-legend').innerHTML = entries.map(([name, val, color]) => {
+    const pct = ((val/total)*100).toFixed(1);
+    return `<div class="legend-item">
+      <div class="legend-dot" style="background:${color}"></div>
+      <span class="lname">${esc(name)}</span>
+      <span class="lpct">${pct}%</span>
+      <span class="lcount">${val.toLocaleString()}</span>
+    </div>`;
+  }).join('');
+}
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+</script>
+</body>
+</html>
