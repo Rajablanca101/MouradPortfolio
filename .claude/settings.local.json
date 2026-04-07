@@ -30,7 +30,8 @@
       "Bash(cp \"/Users/mousa/Desktop/HHR_analytics/HHR Space Analytics.html\" \"/Users/mousa/Desktop/MouradPortfolio/public/Private/index.html\")",
       "Bash(./node_modules/.bin/next build:*)",
       "Bash(npx next:*)",
-      "Bash(gh run:*)"
+      "Bash(gh run:*)",
+      "Bash(xxd)"
     ],
     "deny": []
   }
